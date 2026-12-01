@@ -9,20 +9,6 @@ class Init {
         add_filter( 'block_editor_settings_all', [ $this, 'vidgalblk_dynamic_template_lock' ], 10, 2 );
         add_filter( 'block_type_metadata', [ $this, 'vidgalblk_version_block_assets' ] );
     }
-
-    /**
-     * Stamps the plugin's own version onto this block's metadata before
-     * WordPress registers it, so `style`/`editorStyle` get a version that
-     * actually changes on update.
-     *
-     * Without a `version` in block.json, `register_block_style_handle()` (in
-     * wp-includes/blocks.php) only busts a block style's cache via
-     * `filemtime()` when `SCRIPT_DEBUG` is on -- which no real site enables.
-     * Otherwise it falls back to the static `$wp_version`, so the CSS/JS URL
-     * never changes between plugin updates: a browser that already cached
-     * `view.css`/`index.css` keeps serving that cached copy forever, and a
-     * fix that rebuilt correctly can look like it never shipped.
-     */
     function vidgalblk_version_block_assets( $metadata ) {
         if ( isset( $metadata['name'] ) && 0 === strpos( $metadata['name'], 'vgb/' ) ) {
             $metadata['version'] = VIDGALBLK_PLUGIN_VERSION;
@@ -51,17 +37,6 @@ class Init {
 				'item_updated'          => __('Video Gallery Updated', 'video-gallery-block'),
 			],
             'show_in_rest' => true,
-			/*
-			 * Admin-only on purpose.
-			 *
-			 * A Video Gallery is a piece of configuration that gets placed with
-			 * a block or a shortcode, not a page of its own. Registered as
-			 * `public` it behaved like one: galleries turned up in the site's
-			 * own search results, and following the result landed the visitor
-			 * on the front page with a 200 -- a soft 404, which is worse for
-			 * search engines than a real one. `show_ui` keeps the whole editing
-			 * experience exactly as it was.
-			 */
 			'public' => false,
 			'show_ui' => true,
 			'show_in_menu' => true,
@@ -79,8 +54,6 @@ class Init {
 	}
 
 	function vidgalblk_register_blocks() {
-        // VIDGALBLK_DIR_PATH already ends in a separator; the extra one only
-        // ever showed up as a doubled slash in error messages.
         $blocks_path = VIDGALBLK_DIR_PATH . 'build/blocks/';
         $all_blocks  = glob( $blocks_path . '*', GLOB_ONLYDIR );
 
@@ -89,19 +62,6 @@ class Init {
         }
 
         foreach ( $all_blocks as $block_path ) {
-            /*
-             * register_block_type() only treats its argument as a PATH while
-             * that path exists; the moment it does not, the same string is
-             * taken as a block NAME, and a Windows path fails the lowercase
-             * rule with a _doing_it_wrong notice printed before the headers --
-             * which then breaks every admin redirect on the page.
-             *
-             * `npm run build` empties build/ before it rewrites it, so a
-             * request landing mid-build globs a directory that is gone a moment
-             * later. Confirming the metadata is really there closes that
-             * window, and skips any stray folder under build/blocks that was
-             * never a block to begin with.
-             */
             if ( ! file_exists( $block_path . '/block.json' ) ) {
                 continue;
             }

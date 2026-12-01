@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, himur98, freemius
 Tags: video gallery, youtube gallery, vimeo gallery, youtube feed, video playlist
 Tested up to: 7.1
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -42,7 +42,6 @@ Things many video gallery plugins keep for a paid plan, all in the free **Video 
 - **No jQuery, no Isotope:** about 120 KB less JavaScript on the front end than older versions of this plugin.
 - **Rendered on the server:** search engines and visitors see the gallery instantly, and it still works on sites that delay JavaScript (WP Rocket, LiteSpeed, Perfmatters).
 - **Loads only when used:** scripts and styles are added only on pages that contain the block, and a video loads its player only when someone plays it.
-- **Thumbnails from your own site:** YouTube and Vimeo thumbnails are cached in your Media Library, so there is no request to YouTube or Vimeo on every page view.
 
 ### Free Features
 
@@ -52,36 +51,33 @@ Watch how a YouTube or Vimeo channel fills the gallery by itself:
 
 https://youtu.be/mtPZe8Uxd8s
 
-- **Responsive Video Gallery Block:** Clean grid layouts that automatically adapt to desktop, tablet, and mobile screens.
-- **Album & Filter System:** Organize videos into albums and let visitors filter by category.
-- **Responsive Column Layouts:** Set different column numbers for desktop, tablet, and mobile.
+- **Responsive Video Gallery Block:** Clean grid layouts with separate column counts and gaps for desktop, tablet, and mobile.
+- **Album & Filter System:** Organize videos into albums and let visitors filter by category, with a toggle to show or hide the filter bar.
 - **Multiple Video Sources:** Add videos from YouTube, Vimeo, Facebook and your own video files from the Media Library (Wistia is available in most Pro blocks).
 - **Custom Styling Controls:** Adjust spacing, padding, borders, backgrounds, and shadows from the block settings.
 - **Automatic or Custom Thumbnails:** Auto-generate thumbnails or upload custom poster images.
 - **Video Captions:** Add captions or titles to each video in the gallery.
 - **AI helper (optional):** Describe the gallery you want and preview the changes before you apply them, write titles for videos that have none, and sort your videos into albums. It needs WordPress 7.0 or newer and an AI provider connected under Settings > Connectors. Nothing happens until you press a button, and you can undo it.
+- **AI Setup Screen:** Dashboard > AI Setup shows whether AI is ready, lets you pick your provider with one click, and tests the connection.
 - **Lightbox Video Popup:** Play videos in an elegant popup lightbox.
-- **Bulk Import:** Paste a list of video links, one per line, and the gallery fills itself in — titles and posters come from YouTube and Vimeo automatically, with no API key to set up.
+- **Bulk Import:** Paste video links, one per line; titles and posters come from YouTube and Vimeo with no API key.
 - **Thumbnail Shape:** Lay tiles out as 16:9, 4:3, 1:1 or 9:16 for vertical Shorts and Reels, instead of a fixed pixel height.
-- **Ready-Made Section Patterns:** Five fully configured patterns in the inserter — Video gallery with album filters, Course video library, Product demo showcase, Customer video stories, and Portfolio showreel wall — so you start from a finished layout, not a blank block.
-- **Show / Hide Filter Bar:** A dedicated toggle to show or hide the album filter buttons.
-- **Load More Pagination:** Set how many videos show at first; a Load More button reveals the rest, so a large gallery doesn't overwhelm the page on first paint.
+- **Ready-Made Section Patterns:** Five finished patterns in the inserter (album filters, course library, product demo, customer stories, portfolio showreel).
+- **Load More Pagination:** Show a first batch of videos; a Load More button reveals the rest.
 - **YouTube Shorts Filter:** Show every video, hide Shorts, or show only Shorts — detected from the link itself, no API key needed.
-- **Play Icon on Thumbnails:** A play icon over every tile, so it reads as a video before anyone hovers or clicks — color, size, and the hover zoom are all customizable, or turn it off entirely.
-- **Item Border & Shadow:** Round the corners and add a drop shadow to each thumbnail tile, independent of the gallery container's own border and shadow.
+- **Play Icon on Thumbnails:** A customizable play icon over every tile, or turn it off.
+- **Item Border & Shadow:** Round the corners and add a shadow to each thumbnail tile.
 - **Translation Ready:** Fully compatible with multilingual websites.
-- **Sort Order:** Show videos in the order you added them, or automatically sort by Newest First / Oldest First — no need to re-order videos by hand after a Bulk Import.
-- **Row Alignment:** Control how a leftover row (one that doesn't fill every column) lines up — left, center, or right — instead of it always being stretched or left stranded on one side.
-- **Per-Device Column & Row Gap:** Set the spacing between tiles separately for desktop, tablet, and mobile, the same way column counts already work per device.
-- **Facebook Video Support:** Add Facebook videos to the gallery alongside YouTube and Vimeo, using Facebook's public embed — no app or API key required.
-- **YouTube & Vimeo Channel Auto-Feed:** Show a YouTube channel or playlist, or a Vimeo profile, channel, group or showcase. New uploads appear by themselves on the schedule you choose (hourly to daily), or click "Check now". Vimeo needs no key; YouTube needs a free Data API key once, with step-by-step setup in the sidebar.
-- **Feed Alerts:** If a feed stops updating (a wrong or expired key, a used-up quota, a deleted playlist), administrators see a notice that says what is wrong and where to fix it, with an optional email.
+- **Sort Order:** Your order, Newest First or Oldest First.
+- **Row Alignment:** Line up a leftover row left, center, or right.
+- **YouTube & Vimeo Channel Auto-Feed:** New uploads appear on the schedule you choose (hourly to daily), or click "Check now". Vimeo needs no key; YouTube needs a free Data API key once, with setup steps in the sidebar.
+- **Feed Alerts:** If a feed stops updating, administrators see what is wrong and where to fix it, with an optional email.
 - **Channel Name:** Show the channel's name under each title for YouTube and Vimeo feeds.
 - **Play in Place:** Play a video inside its own tile instead of the lightbox.
-- **Add Many Videos at Once:** Pick or upload many videos from the Media Library in one go, or drag video files from your computer — or YouTube and Vimeo links from another browser tab — straight onto the gallery.
+- **Add Many Videos at Once:** Pick many videos from the Media Library, or drag video files, YouTube or Vimeo links onto the gallery.
 - **Drag to Reorder:** Drag videos on the canvas to change their order, or use the Move left / Move right buttons.
 - **Copy a Feed to Your Own List:** Turn a channel's videos into your own list in one click, then reorder or edit them.
-- **Easy, Step-by-Step Settings:** Panels follow the order you work in — Video source, Videos, Layout, Display, Playback, Privacy & SEO — with buttons instead of long dropdowns.
+- **Easy, Step-by-Step Settings:** Panels follow the order you work in, with buttons instead of long dropdowns.
 
 ### Pro Version
 
@@ -100,20 +96,14 @@ https://youtu.be/mtPZe8Uxd8s
 - **Choice of player** [20 Pro blocks]: Pro only. Play YouTube and Vimeo in the bPlugins player or with their own controls, site-wide, in 20 Pro blocks such as Masonry Video Grid, Video Bento Grid and Video Map Gallery.
 - **Video sources:** Free plays YouTube, Vimeo, Facebook and your own files in Video Gallery. Pro adds **Wistia** in 24 Pro blocks, such as Lightbox Video Gallery, Video Slider and Video Playlist Gallery.
 - **Privacy** [all 32 blocks]: Free has GDPR consent in Video Gallery — Pro has it in **every block**.
+- **AI** [all 32 blocks]: Free has the Edit with AI panel in Video Gallery — Pro adds it to **every Pro block**, **Create a page with AI** (a draft page with heading, text and your gallery), and lets **AI apps** such as Claude build and edit pages and galleries, all with a preview and Undo.
 - **Design** [all Pro blocks]: Free has the essential style controls — Pro adds **advanced typography, overlays and per-element styling**.
 - **Support:** Free uses the WordPress.org forum — Pro gets **priority email support**.
 
 **Only in Pro:**
 
 - **31 Premium Video Blocks:** Video Slider, Carousel, Playlist Gallery, Masonry Video Grid, Lightbox Video Gallery, Parallax Row Video Gallery, Slider Autoplay Video, Video Testimonial Section, Video Podcast Episodes, Video Stories, Video Shorts Reel, Video Showcase Wall, Video Curriculum Accordion, Video Hotspot Scene, Video Tabs Gallery, Video Scrollytelling Showcase, Video Timeline Gallery, Video Bento Grid, Video Comparison Gallery, Video Justified Gallery, Video Expanding Panels, Video Wall with Floating Player (PiP), Video Swipe Deck, Video Marquee Wall, Video Flip Cards Gallery, Video Map Gallery, Video Property Tour Gallery, Video Workout Planner, Video Wedding Story Gallery, Video Menu Showcase, and Video Feature Tour.
-- **Masonry & Mixed Ratio Layouts** [Masonry Video Grid, Video Justified Gallery, Video Bento Grid]: Dynamic masonry galleries and mixed aspect ratio grids.
-- **Video Sliders & Carousels** [Video Slider, Video Carousel Gallery, Slider Autoplay Video]: Interactive sliders with autoplay and navigation controls.
-- **Playlist Video Gallery** [Video Playlist Gallery]: Organized playlists with navigation and sequential playback.
-- **Parallax Video Sections** [Parallax Row Video Gallery]: Background video sections with parallax scrolling effects.
-- **Advanced Typography & Overlays** [all Pro blocks]: Customize titles, captions, and overlay effects per video.
-- **Custom Navigation & Player Controls** [Video Slider, Video Carousel Gallery, Slider Autoplay Video, Video Playlist Gallery]: Control slider navigation, autoplay, and player interactions.
 - **WooCommerce Video Product Carousel** [Video Carousel Gallery]: Show product videos in carousel layouts for WooCommerce stores.
-- **Priority Support:** Faster assistance and updates.
 
 [Try the Video Gallery Block](https://bplugins.com/products/video-gallery-block/pricing/) – Unlock all premium features now!
 
@@ -352,6 +342,15 @@ To build the plugin from source:
 Build Tools Used: Webpack, Babel, PostCSS, Gulp.
 
 == Changelog ==
+
+= 1.8.1 - 30 November 2026 =
+* Improvement: Clearer AI Setup screen under Dashboard > AI Setup. A "Use this" button picks the AI provider you want, a status line at the top shows whether AI is ready with a "Test connection" button, and the screen now says whether the MCP Adapter is installed and active.
+* Improvement: Edit with AI panel in the editor shows ready-made example prompts you can click, tells you that Ctrl+Enter previews the change, and the links in it are easier to tap on a phone.
+* Improvement: Better keyboard use and phone layout. You can reach every button of the AI Setup screen and the Edit with AI panel with the Tab key, the focus is clearly visible, and nothing overflows on small screens.
+* Improvement: The dashboard now has a "Read Documentation" button that opens the plugin guide.
+* Tweak: Updated translation template (.pot) for the new texts.
+* Security: Video thumbnails saved to your Media Library are now checked to be real pictures first. The YouTube refresh and upload date lookups in the editor are limited per hour, so they cannot be used to flood your site or your YouTube quota.
+* Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.
 
 = 1.8.0 - 17 November 2026 =
 * New: Edit with AI. Describe the gallery you want and preview the changes before you apply them, write titles for videos that have none, and sort videos into albums. It needs WordPress 7.0 or newer and an AI provider connected under Settings > Connectors; nothing happens until you press a button, and you can undo it.

@@ -5,11 +5,6 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-/**
- * Green "Upgrade" link in the plugin's admin submenu, styled like the Freemius
- * SDK's own. It opens the Pricing tab of the plugin's Help & Demos dashboard, so
- * there is only one pricing page to keep up to date.
- */
 class Pricing {
     const PARENT_SLUG = 'edit.php?post_type=video-gallery-block';
     const PRICING_URL = 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#/pricing';

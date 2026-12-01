@@ -1,20 +1,5 @@
 <?php
-/**
- * Bundled block patterns.
- *
- * The block arrives from the inserter as a single sample video, which is a long
- * way from the gallery, course library or showreel people came here to build.
- * These patterns are those sections, ready made: insert one, swap the videos,
- * done.
- *
- * On the video URL: every pattern points at the same sample clip the block
- * already ships as its own default. Picking arbitrary third-party videos to
- * bundle would be worse — they rot, and they are not ours to feature. The
- * posters, which are what the grid actually shows, are drawn inline so a
- * pattern renders instantly and cannot 404.
- *
- * @package video-gallery-block
- */
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -25,16 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 const VIDGALBLK_PATTERN_VIDEO = 'https://files.vidstack.io/sprite-fight/720p.mp4';
 
-/**
- * An inline poster: a two-tone diagonal composition, 640x360.
- *
- * Drawn rather than fetched, so a freshly inserted pattern never waits on a
- * network request and never shows a broken thumbnail.
- *
- * @param string $back  Background colour.
- * @param string $front Foreground colour.
- * @return string Data URI.
- */
+
 function vidgalblk_pattern_poster( $back, $front ) {
 	return 'data:image/svg+xml;charset=utf-8,'
 		. '%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'640\' height=\'360\'%3E'
@@ -44,15 +20,7 @@ function vidgalblk_pattern_poster( $back, $front ) {
 		. '%3C/svg%3E';
 }
 
-/**
- * One video entry.
- *
- * @param string $caption Caption shown on the thumbnail.
- * @param string $back    Poster background colour.
- * @param string $front   Poster foreground colour.
- * @param array  $albs    Albums this video belongs to.
- * @return array
- */
+
 function vidgalblk_pattern_video( $caption, $back, $front, $albs = array() ) {
 	return array(
 		'video'   => VIDGALBLK_PATTERN_VIDEO,
@@ -62,25 +30,12 @@ function vidgalblk_pattern_video( $caption, $back, $front, $albs = array() ) {
 	);
 }
 
-/**
- * Serialise the gallery block into block markup.
- *
- * The block renders from render.php and saves nothing between its delimiters.
- *
- * @param array $attrs Block attributes.
- * @return string
- */
+
 function vidgalblk_pattern_block( $attrs ) {
 	return '<!-- wp:vgb/video-gallery ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' /-->';
 }
 
-/**
- * A centred core heading.
- *
- * @param string $text  Heading text.
- * @param int    $level Heading level.
- * @return string
- */
+
 function vidgalblk_pattern_heading( $text, $level = 2 ) {
 	$level = (int) $level;
 
@@ -89,24 +44,14 @@ function vidgalblk_pattern_heading( $text, $level = 2 ) {
 		. '<!-- /wp:heading -->';
 }
 
-/**
- * A centred core paragraph.
- *
- * @param string $text Paragraph text.
- * @return string
- */
+
 function vidgalblk_pattern_paragraph( $text ) {
 	return '<!-- wp:paragraph {"align":"center"} -->'
 		. '<p class="has-text-align-center">' . esc_html( $text ) . '</p>'
 		. '<!-- /wp:paragraph -->';
 }
 
-/**
- * A vertical spacer.
- *
- * @param int $px Height in pixels.
- * @return string
- */
+
 function vidgalblk_pattern_spacer( $px = 32 ) {
 	$px = (int) $px;
 
@@ -115,13 +60,7 @@ function vidgalblk_pattern_spacer( $px = 32 ) {
 		. '<!-- /wp:spacer -->';
 }
 
-/**
- * Wrap a pattern's blocks in a group.
- *
- * @param string $inner Inner block markup.
- * @param string $align full, wide or empty.
- * @return string
- */
+
 function vidgalblk_pattern_group( $inner, $align = '' ) {
 	$attrs   = $align ? '{"align":"' . $align . '","layout":{"type":"constrained"}}' : '{"layout":{"type":"constrained"}}';
 	$classes = $align ? 'wp-block-group align' . $align : 'wp-block-group';
@@ -131,11 +70,7 @@ function vidgalblk_pattern_group( $inner, $align = '' ) {
 		. '<!-- /wp:group -->';
 }
 
-/**
- * Register the pattern category and the patterns themselves.
- *
- * @return void
- */
+
 function vidgalblk_register_patterns() {
 	if ( ! function_exists( 'register_block_pattern' ) ) {
 		return;
@@ -331,9 +266,5 @@ function vidgalblk_register_patterns() {
 	}
 }
 
-/**
- * Late on init: register_block_pattern() silently drops a pattern whose blocks
- * are not registered yet, and the block registers on init at the default
- * priority.
- */
+
 add_action( 'init', 'vidgalblk_register_patterns', 20 );

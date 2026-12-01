@@ -36,7 +36,7 @@ export const dashboardInfo = (info) => {
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
       landing: `https://bplugins.com/products/${slug}/`,
-      //   docs: `https://bplugins.com/docs/${slug}/`,
+      docs: `https://bplugins.com/docs/${slug}/`,
       pricing: `https://bplugins.com/products/${slug}/pricing`,
     },
     freemius: {
@@ -202,6 +202,19 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
+    {
+      version: "1.8.1 - 30 November 2026",
+      type: "update",
+      list: [
+        __("<strong>Improvement:</strong> Clearer AI Setup screen under Dashboard > AI Setup. A \"Use this\" button picks the AI provider you want, a status line at the top shows whether AI is ready with a \"Test connection\" button, and the screen now says whether the MCP Adapter is installed and active.", "video-gallery-block"),
+        __("<strong>Improvement:</strong> Edit with AI panel in the editor shows ready-made example prompts you can click, tells you that Ctrl+Enter previews the change, and the links in it are easier to tap on a phone.", "video-gallery-block"),
+        __("<strong>Improvement:</strong> Better keyboard use and phone layout. You can reach every button of the AI Setup screen and the Edit with AI panel with the Tab key, the focus is clearly visible, and nothing overflows on small screens.", "video-gallery-block"),
+        __("<strong>Improvement:</strong> The dashboard now has a \"Read Documentation\" button that opens the plugin guide.", "video-gallery-block"),
+        __("<strong>Tweak:</strong> Updated translation template (.pot) for the new texts.", "video-gallery-block"),
+        __("<strong>Security:</strong> Video thumbnails saved to your Media Library are now checked to be real pictures first. The YouTube refresh and upload date lookups in the editor are limited per hour, so they cannot be used to flood your site or your YouTube quota.", "video-gallery-block"),
+        __("<strong>Fix:</strong> Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.", "video-gallery-block"),
+      ],
+    },
     {
       version: "1.8.0 - 17 November 2026",
       type: "new",

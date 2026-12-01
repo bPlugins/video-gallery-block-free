@@ -1,20 +1,4 @@
 <?php
-/**
- * Critical issue alerts for the YouTube / Vimeo feeds.
- *
- * A feed that stops working fails quietly by design: vidgalblk_feed_get() keeps
- * showing the last list it loaded, so a gallery never empties itself because
- * of a bad hour. The cost is that nobody notices a revoked key or a deleted
- * playlist -- the gallery simply stops getting new videos. This file tells
- * the site's administrators: a notice in the dashboard, and, if they ask for
- * it, an email.
- *
- * Only failures on the live site count -- a page being shown, or a feed being
- * refreshed in the background. A wrong link typed into the editor is already
- * explained there, under the link, and is not an alert.
- *
- * @package video-gallery-block-free
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

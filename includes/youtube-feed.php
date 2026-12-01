@@ -1,40 +1,12 @@
 <?php
-/**
- * YouTube channel / playlist auto-feed (Vimeo's side: vimeo-feed.php).
- *
- * A gallery can take its videos from a YouTube channel or playlist instead of
- * a hand-made list: the owner pastes one link, and new uploads appear on the
- * site by themselves.
- *
- * Why the YouTube Data API, with the site owner's own key, and not a key-less
- * route: YouTube's public RSS feed (`/feeds/videos.xml`) has been returning 404
- * on and off since December 2025 -- for every channel, from every client -- so
- * a gallery built on it would empty itself without warning. Reading the
- * channel's web page instead would break YouTube's terms. The Data API is the
- * supported way, it is free, and one key covers a site many times over: a
- * refresh costs two or three units of the 10,000 a key gets each day.
- *
- * The key lives in a site option (or the `VIDGALBLK_YOUTUBE_API_KEY` constant)
- * and is only ever used here, on the server. It is never sent to the browser.
- *
- * @package video-gallery-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Most videos one feed can show. One API page. */
 const VIDGALBLK_FEED_MAX = 50;
-
-/** Hours a feed may be cached for, as offered in the editor. */
 const VIDGALBLK_FEED_REFRESH_HOURS = array( 1, 6, 12, 24 );
 
-/**
- * The YouTube Data API key, if one has been set.
- *
- * @return string Key, or ''.
- */
 function vidgalblk_feed_api_key() {
 	if ( defined( 'VIDGALBLK_YOUTUBE_API_KEY' ) && VIDGALBLK_YOUTUBE_API_KEY ) {
 		return (string) VIDGALBLK_YOUTUBE_API_KEY;
@@ -43,17 +15,6 @@ function vidgalblk_feed_api_key() {
 	return (string) get_option( 'vidgalblk_youtube_api_key', '' );
 }
 
-/**
- * Work out what a pasted link points at.
- *
- * Accepts every shape people actually copy: a channel by handle
- * (`youtube.com/@name`, with or without a `/videos` or `/shorts` tab, or just
- * `@name`), by id (`/channel/UC…`), the legacy `/user/` and `/c/` URLs, and
- * playlists -- including a watch URL that carries `&list=`.
- *
- * @param string $input Pasted text.
- * @return array|WP_Error `type` (channel_id, handle, username, playlist) and `id`.
- */
 function vidgalblk_feed_parse_url( $input ) {
 	$input = trim( (string) $input );
 
@@ -114,15 +75,7 @@ function vidgalblk_feed_parse_url( $input ) {
 	return new WP_Error( 'vidgalblk_feed_unsupported', __( 'That does not look like a YouTube channel or playlist link.', 'video-gallery-block' ) );
 }
 
-/**
- * One call to the YouTube Data API, with its errors turned into messages a
- * site owner can act on.
- *
- * @param string $endpoint e.g. 'playlistItems'.
- * @param array  $query    Query arguments, without the key.
- * @param string $key      API key; defaults to the saved one.
- * @return array|WP_Error Decoded response.
- */
+
 function vidgalblk_feed_api( $endpoint, $query, $key = null ) {
 	$key = null === $key ? vidgalblk_feed_api_key() : $key;
 
@@ -194,24 +147,7 @@ function vidgalblk_feed_api( $endpoint, $query, $key = null ) {
 	);
 }
 
-/**
- * Fetch a feed from YouTube, uncached.
- *
- * For a channel, the Shorts setting picks which of YouTube's own lists is read
- * -- every upload (UU…), long videos only (UULF…) or Shorts only (UUSH…) -- so
- * hiding Shorts never costs a slot in the count, and works even though a feed
- * gives plain watch links rather than `/shorts/` ones. A playlist has no such
- * lists, so there it is shown as it is.
- *
- * Always asks for a full page (50) -- it costs YouTube the same single unit as
- * asking for one -- and leaves the "Number of videos" setting to whoever shows
- * the list, so changing that number never needs another trip to YouTube.
- *
- * @param string $url    Pasted channel or playlist link.
- * @param string $shorts 'all', 'hide' or 'only'.
- * @return array|WP_Error `title`, `kind` (channel|playlist), `provider`
- *                        (youtube|vimeo), `shortsApplied`, `videos`.
- */
+
 function vidgalblk_feed_fetch( $url, $shorts ) {
 	$parsed = vidgalblk_feed_parse_url( $url );
 	if ( is_wp_error( $parsed ) ) {
@@ -327,32 +263,12 @@ function vidgalblk_feed_fetch( $url, $shorts ) {
 	);
 }
 
-/**
- * The cache key for one feed configuration.
- *
- * @param string $url    Link.
- * @param string $shorts Shorts mode.
- * @return string Transient name.
- */
+
 function vidgalblk_feed_cache_key( $url, $shorts ) {
 	return 'vidgalblk_feed_' . md5( trim( (string) $url ) . '|' . (string) $shorts );
 }
 
-/**
- * A feed, from cache when it is fresh enough.
- *
- * A feed past its refresh time is still served straight away and refreshed in
- * the background (WP-Cron), so no visitor ever waits on YouTube. If YouTube
- * fails -- network, quota, a key that was revoked -- the last good list keeps
- * showing; a gallery never empties itself because of a bad hour.
- *
- * @param string $url     Link.
- * @param string $shorts  Shorts mode.
- * @param int    $refresh Hours between refreshes.
- * @param bool   $force   Skip the cache and ask YouTube now.
- * @return array|WP_Error Feed (see vidgalblk_feed_fetch()) plus `fetchedAt`, and
- *                        `stale` + `error` when an old copy is standing in.
- */
+
 function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false ) {
 	$shorts  = in_array( $shorts, array( 'hide', 'only' ), true ) ? $shorts : 'all';
 	$parsed  = vidgalblk_feed_parse_url( $url );
@@ -381,13 +297,6 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false ) {
 
 	$data = vidgalblk_feed_fetch( $url, $shorts );
 
-	/**
-	 * A fetch from YouTube or Vimeo failed, or worked -- for the critical
-	 * issue alerts (includes/feed-alerts.php).
-	 *
-	 * @param WP_Error|string $data_or_url The error, or the link that loaded.
-	 * @param string          $url         The link (failures only).
-	 */
 	if ( is_wp_error( $data ) ) {
 		do_action( 'vidgalblk_feed_fetch_failed', $data, (string) $url );
 	} else {
@@ -420,15 +329,6 @@ add_action(
 	3
 );
 
-/**
- * Who uploaded a single video, so the editor can offer that creator's whole
- * channel when someone pastes one video's link instead of a list.
- *
- * Uses the public oEmbed endpoints of YouTube and Vimeo, which need no key.
- *
- * @param string $url Pasted video link.
- * @return array|null `url` (channel / profile link) and `name`, or null.
- */
 function vidgalblk_feed_video_owner( $url ) {
 	$url = trim( (string) $url );
 	if ( ! preg_match( '#^https?://#i', $url ) ) {
@@ -480,13 +380,6 @@ function vidgalblk_feed_video_owner( $url ) {
 	return $owner;
 }
 
-/**
- * The videos a block should show from its feed, or null when it has none
- * switched on.
- *
- * @param array $attributes Block attributes.
- * @return array|null Videos (possibly empty) or null.
- */
 function vidgalblk_feed_videos_for_block( $attributes ) {
 	$feed = isset( $attributes['feed'] ) && is_array( $attributes['feed'] ) ? $attributes['feed'] : array();
 
@@ -509,13 +402,6 @@ function vidgalblk_feed_videos_for_block( $attributes ) {
 	return array_slice( $result['videos'], 0, $count );
 }
 
-/*
- * Editor endpoints.
- *
- * `youtube-feed` previews a link while the owner sets the block up; anyone who
- * can edit posts can use it, since all it does is read public YouTube data
- * with the site's key. Saving the key itself is for administrators only.
- */
 add_action(
 	'rest_api_init',
 	function () {
@@ -552,6 +438,10 @@ add_action(
 					),
 				),
 				'callback'            => function ( WP_REST_Request $request ) {
+					// A forced refresh goes straight to YouTube and spends the site's API quota.
+					if ( $request['force'] && function_exists( 'vidgalblk_throttled' ) && vidgalblk_throttled( 'feed_force', 30 ) ) {
+						return new WP_Error( 'vidgalblk_rate', __( 'Too many refreshes. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
+					}
 					// The full list (up to 50): the editor applies "Number of videos" itself,
 					// so moving that slider is instant.
 					$result = vidgalblk_feed_get(

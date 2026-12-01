@@ -11,11 +11,7 @@ class AdminMenu  {
         add_filter('plugin_action_links_' . plugin_basename(VIDGALBLK_DIR_PATH . 'index.php'), [$this, 'actionLinks']);
         add_action('admin_head', [$this, 'highlightHelpDemoMenu']);
     }
-    /**
-     * Color the "Help & Demos" submenu link so it stands out in the sidebar, the same
-     * treatment Image Gallery and Testimonials Block give theirs. One inline <style>
-     * since the sidebar persists across every admin screen.
-     */
+
     function highlightHelpDemoMenu() { ?>
         <style>
             #adminmenu a[href$="page=vgb-help-demo"],
@@ -31,14 +27,6 @@ class AdminMenu  {
         </style>
     <?php }
 
-    /**
-     * A bold, colored "Dashboard!" link under the plugin's name on the Plugins
-     * screen. It opens the plugin's Help & Demos page (docs and every demo) in a
-     * new tab.
-     *
-     * @param array $links The plugin's existing action links.
-     * @return array The links with Dashboard! added.
-     */
     function actionLinks($links){
         $links[] = '<a href="' . esc_url(admin_url('edit.php?post_type=video-gallery-block&page=vgb-help-demo')) . '" target="_blank" rel="noopener" style="font-weight:700;color:#f18500;">' . esc_html__('Dashboard!', 'video-gallery-block') . '</a>';
 

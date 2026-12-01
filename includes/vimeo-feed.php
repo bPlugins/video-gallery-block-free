@@ -1,24 +1,5 @@
 <?php
-/**
- * Vimeo channel / showcase / user auto-feed.
- *
- * The Vimeo side of the channel feed in youtube-feed.php: the same link field,
- * the same cache and the same "last good list keeps showing" fallback, so a
- * gallery behaves the same whichever site its videos come from.
- *
- * Unlike YouTube this needs no key. Vimeo's "Simple API" (vimeo.com/api/v2)
- * still answers without one for public users, channels, groups and showcases,
- * 20 videos a page, 3 pages at most. Vimeo calls that API deprecated, so the
- * channel / user / group RSS feeds -- also key-less -- stand in if it ever
- * stops answering. Vimeo's current API (api.vimeo.com) needs an access token
- * for everything, which is a setup step not worth asking of anyone for public
- * videos.
- *
- * Only public videos come back, from either source: private and unlisted
- * videos never appear in a feed.
- *
- * @package video-gallery-block
- */
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -26,15 +7,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Videos on one page of the Simple API; it serves 3 pages at most. */
 const VIDGALBLK_VIMEO_PAGE = 20;
-
-/**
- * Work out what a pasted Vimeo link points at.
- *
- * @param string $host  Lower-cased host.
- * @param string $path  URL path.
- * @return array|WP_Error `provider` (vimeo), `type` (vimeo_user, vimeo_channel,
- *                        vimeo_group, vimeo_album) and `id`.
- */
 function vidgalblk_vimeo_feed_parse( $host, $path ) {
 	$single = new WP_Error( 'vidgalblk_feed_single_video', __( 'This is a link to one video, not a list. Paste the link of a Vimeo profile (vimeo.com/name), channel (vimeo.com/channels/…) or showcase (vimeo.com/showcase/…) instead.', 'video-gallery-block' ) );
 
@@ -73,13 +45,7 @@ function vidgalblk_vimeo_feed_parse( $host, $path ) {
 	return array( 'provider' => 'vimeo', 'type' => 'vimeo_user', 'id' => $parts[0] );
 }
 
-/**
- * One call to the Simple API.
- *
- * @param string $path e.g. 'channel/staffpicks/videos'.
- * @param array  $query Query arguments.
- * @return array|WP_Error Decoded response.
- */
+
 function vidgalblk_vimeo_feed_api( $path, $query = array() ) {
 	$response = wp_remote_get(
 		add_query_arg( $query, 'https://vimeo.com/api/v2/' . $path . '.json' ),
@@ -110,12 +76,7 @@ function vidgalblk_vimeo_feed_api( $path, $query = array() ) {
 	);
 }
 
-/**
- * A Vimeo date ("2026-06-17 12:41:41", New York time) as a Unix timestamp.
- *
- * @param string $date Date from the Simple API.
- * @return int|false Timestamp.
- */
+
 function vidgalblk_vimeo_feed_time( $date ) {
 	if ( ! $date ) {
 		return false;
@@ -127,20 +88,7 @@ function vidgalblk_vimeo_feed_time( $date ) {
 	}
 }
 
-/**
- * One feed video, shaped like the YouTube ones.
- *
- * The poster comes with it, at 1280px rather than the 640px the API names: the
- * gallery then shows it straight away, the same in the editor and on the page,
- * instead of asking Vimeo for each thumbnail one video at a time.
- *
- * @param string   $id        Vimeo video id.
- * @param string   $title     Title.
- * @param int|bool $timestamp Upload time.
- * @param string   $thumbnail Thumbnail URL.
- * @param array    $extra     Optional: channel, channelUrl.
- * @return array Video.
- */
+
 function vidgalblk_vimeo_feed_video( $id, $title, $timestamp, $thumbnail, $extra = array() ) {
 	$thumbnail = (string) $thumbnail;
 	if ( preg_match( '#^https://i\.vimeocdn\.com/#', $thumbnail ) ) {
@@ -159,12 +107,7 @@ function vidgalblk_vimeo_feed_video( $id, $title, $timestamp, $thumbnail, $extra
 	) + vidgalblk_vimeo_feed_details( $extra );
 }
 
-/**
- * The channel a Vimeo source gave, cleaned; empty ones left out.
- *
- * @param array $extra channel, channelUrl.
- * @return array
- */
+
 function vidgalblk_vimeo_feed_details( $extra ) {
 	$out = array();
 	if ( ! empty( $extra['channel'] ) ) {
@@ -176,14 +119,7 @@ function vidgalblk_vimeo_feed_details( $extra ) {
 	return $out;
 }
 
-/**
- * The same list from the RSS feed, for when the Simple API does not answer.
- *
- * Showcases have no RSS feed, so there is nothing to fall back to for them.
- *
- * @param array $parsed From vidgalblk_vimeo_feed_parse().
- * @return array|WP_Error `title` and `videos`.
- */
+
 function vidgalblk_vimeo_feed_rss( $parsed ) {
 	$paths = array(
 		'vimeo_user'    => '%s/videos/rss',
@@ -241,12 +177,7 @@ function vidgalblk_vimeo_feed_rss( $parsed ) {
 	);
 }
 
-/**
- * Fetch a Vimeo feed, uncached.
- *
- * @param array $parsed From vidgalblk_vimeo_feed_parse().
- * @return array|WP_Error Same shape as vidgalblk_feed_fetch().
- */
+
 function vidgalblk_vimeo_feed_fetch( $parsed ) {
 	$prefixes = array(
 		'vimeo_user'    => '',

@@ -1,15 +1,5 @@
 <?php
-/**
- * "Show upload time": when each video was uploaded, looked up once in the
- * editor and kept on the video (`uploadDate`), so the page never asks again.
- *
- *  - YouTube: the Data API, with the site's YouTube key (the channel feed's).
- *  - Vimeo:   its public oEmbed answer, no key needed.
- *  - A video from the Media Library: the day it was uploaded there.
- *
- * Editors only. Only ids are sent on (never a link someone typed), and
- * answers are cached for a week.
- */
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -75,6 +65,9 @@ if ( ! function_exists( 'vidgalblk_upload_dates_source' ) ) {
 
 if ( ! function_exists( 'vidgalblk_upload_dates_rest' ) ) {
 	function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
+		if ( function_exists( 'vidgalblk_throttled' ) && vidgalblk_throttled( 'upload_dates', 120 ) ) {
+			return new WP_Error( 'vidgalblk_rate', __( 'Too many requests. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
+		}
 		$urls  = array_slice( array_values( (array) $request->get_param( 'urls' ) ), 0, 50 );
 		$out   = array();
 		$fresh = array(); // index => source still to look up.

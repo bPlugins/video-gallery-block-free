@@ -1,14 +1,4 @@
 <?php
-/**
- * Read-only "abilities" for AI agents (WordPress 6.9+ Abilities API).
- *
- * Lets an AI app such as Claude or ChatGPT, connected to the site through the
- * MCP Adapter, look at the site's video galleries: which pages have one, what
- * is in it, and whether its YouTube / Vimeo feed is healthy. Nothing here
- * changes anything, and nothing here ever returns the YouTube API key.
- *
- * Each ability checks the capability of the user the agent acts as.
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -168,6 +158,45 @@ class VidGalBlk_Abilities {
 				'meta'                => self::readonly_meta(),
 			)
 		);
+
+		wp_register_ability(
+			'video-gallery-block/find-video',
+			array(
+				'label'               => __( 'Find where a video is used', 'video-gallery-block' ),
+				'description'         => __( 'Searches the video galleries for a word in a video\'s title or in its link, and says on which pages it appears. Use it for questions like "which page has the pricing video?".', 'video-gallery-block' ),
+				'category'            => self::CATEGORY,
+				'input_schema'        => array(
+					'type'                 => 'object',
+					'properties'           => array(
+						'search' => array(
+							'type'        => 'string',
+							'minLength'   => 2,
+							'maxLength'   => 100,
+							'description' => __( 'Part of the video\'s title or link.', 'video-gallery-block' ),
+						),
+					),
+					'required'             => array( 'search' ),
+					'additionalProperties' => false,
+				),
+				'output_schema'       => array(
+					'type'  => 'array',
+					'items' => array(
+						'type'       => 'object',
+						'properties' => array(
+							'post_id'  => array( 'type' => 'integer' ),
+							'title'    => array( 'type' => 'string' ),
+							'edit_url' => array( 'type' => 'string' ),
+							'videos'   => array( 'type' => 'array' ),
+						),
+					),
+				),
+				'execute_callback'    => array( __CLASS__, 'find_video' ),
+				'permission_callback' => static function (): bool {
+					return current_user_can( 'edit_posts' );
+				},
+				'meta'                => self::readonly_meta(),
+			)
+		);
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -229,11 +258,9 @@ class VidGalBlk_Abilities {
 			$args[]  = '%' . $wpdb->esc_like( '<!-- wp:' . $prefix ) . '%';
 		}
 		$args[] = $limit * 3; // Read a few extra: some pages may not be editable by this user.
-
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
 		$ids = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts} WHERE post_status NOT IN ('trash','auto-draft','inherit') AND post_type NOT IN ('revision','nav_menu_item') AND (" . implode( ' OR ', $likes ) . ') ORDER BY post_modified DESC LIMIT %d', // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT ID FROM {$wpdb->posts} WHERE post_status NOT IN ('trash','auto-draft','inherit') AND post_type NOT IN ('revision','nav_menu_item') AND (" . implode( ' OR ', $likes ) . ') ORDER BY post_modified DESC LIMIT %d', 
 				$args
 			)
 		);
@@ -256,6 +283,63 @@ class VidGalBlk_Abilities {
 				'galleries' => self::find_galleries( parse_blocks( $post->post_content ), false ),
 			);
 			if ( count( $out ) >= $limit ) {
+				break;
+			}
+		}
+		return $out;
+	}
+
+	public static function find_video( $input = array() ) {
+		global $wpdb;
+
+		$needle = is_array( $input ) && isset( $input['search'] ) ? trim( wp_strip_all_tags( (string) $input['search'] ) ) : '';
+		if ( mb_strlen( $needle ) < 2 ) {
+			return new WP_Error( 'video_gallery_bad_search', __( 'Give at least two characters to search for.', 'video-gallery-block' ) );
+		}
+		$needle = mb_substr( $needle, 0, 100 );
+
+		// The block comment is where the videos live, so look at the newest pages that have one and match in PHP
+		// (the saved link has escaped slashes, which a LIKE on the text would miss).
+		$likes = array();
+		$args  = array();
+		foreach ( self::block_prefixes() as $prefix ) {
+			$likes[] = 'post_content LIKE %s';
+			$args[]  = '%' . $wpdb->esc_like( '<!-- wp:' . $prefix ) . '%';
+		}
+		$args[] = 200;
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+		$ids = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT ID FROM {$wpdb->posts} WHERE post_status NOT IN ('trash','auto-draft','inherit') AND post_type NOT IN ('revision','nav_menu_item') AND (" . implode( ' OR ', $likes ) . ') ORDER BY post_modified DESC LIMIT %d', // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$args
+			)
+		);
+
+		$out = array();
+		foreach ( (array) $ids as $id ) {
+			$id   = (int) $id;
+			$post = current_user_can( 'edit_post', $id ) ? get_post( $id ) : null;
+			if ( ! $post ) {
+				continue;
+			}
+			$hits = array();
+			foreach ( self::find_galleries( parse_blocks( $post->post_content ), true ) as $gallery ) {
+				foreach ( $gallery['videos'] as $video ) {
+					if ( false !== mb_stripos( $video['title'] . ' ' . $video['url'], $needle ) ) {
+						$hits[] = $video;
+					}
+				}
+			}
+			if ( $hits ) {
+				$out[] = array(
+					'post_id'  => $id,
+					'title'    => html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, 'UTF-8' ),
+					'edit_url' => (string) get_edit_post_link( $id, 'raw' ),
+					'videos'   => $hits,
+				);
+			}
+			if ( count( $out ) >= self::MAX_LIST ) {
 				break;
 			}
 		}

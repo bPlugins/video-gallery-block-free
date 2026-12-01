@@ -1,23 +1,5 @@
 <?php
-/**
- * "Edit with AI" for the Video Gallery block.
- *
- * The user describes the gallery they want ("3 columns, dark, round corners")
- * and the AI answers with changes to a short, fixed list of settings. Nothing
- * is applied here: the editor shows the changes first and the user presses
- * Apply (and can Undo).
- *
- * Uses WordPress's own AI Client (WP 7.0+), so the site owner's provider and
- * key (Settings > Connectors) are used and this plugin never sees a key.
- *
- * Safety:
- *  - Only the settings listed in fields() can change. Every value the AI
- *    returns is checked against that list (type, range, allowed values) and
- *    anything else is dropped. The AI never returns HTML, URLs (except a
- *    YouTube / Vimeo link) or code that is used as such.
- *  - The route needs the edit_posts capability and is rate limited per user.
- *  - The prompt and the current settings are data, not instructions.
- */
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -57,13 +39,6 @@ class VidGalBlk_AI_Assistant {
 	/* ------------------------------------------------------------------ *
 	 * Availability
 	 * ------------------------------------------------------------------ */
-
-	/**
-	 * Where the AI stands on this site.
-	 *
-	 * @return array{state:string,connectors_url:string}
-	 *         state: ready | needs_setup | unsupported | disabled
-	 */
 	public static function status() {
 		/** Lets a site or a test report a different state. */
 		return apply_filters( 'vidgalblk_ai_status', self::compute_status() );
@@ -108,7 +83,7 @@ class VidGalBlk_AI_Assistant {
 		$supported = false;
 		try {
 			$supported = (bool) self::prompt( 'ping' )->is_supported_for_text_generation();
-		} catch ( \Throwable $e ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
+		} catch ( \Throwable $e ) { 
 			$supported = false;
 		}
 		if ( $supported ) {
@@ -178,11 +153,6 @@ class VidGalBlk_AI_Assistant {
 		return false;
 	}
 
-	/**
-	 * Whether an AI provider is connected: its plugin is active and a key is saved
-	 * (in the Connectors screen, or set by the host as a constant or environment
-	 * variable). Nothing is called and no key is read out.
-	 */
 	private static function has_connected_provider() {
 		if ( ! function_exists( 'wp_get_connectors' ) ) {
 			return true; // Cannot tell; let the live check decide.
@@ -190,11 +160,6 @@ class VidGalBlk_AI_Assistant {
 		return (bool) self::connected_providers();
 	}
 
-	/**
-	 * The AI providers that are ready: their plugin is active and a key is saved.
-	 *
-	 * @return array<string,string> provider id => name
-	 */
 	public static function connected_providers() {
 		$found = array();
 		if ( ! function_exists( 'wp_get_connectors' ) ) {
@@ -252,12 +217,6 @@ class VidGalBlk_AI_Assistant {
 	/* ------------------------------------------------------------------ *
 	 * The settings the AI may change
 	 * ------------------------------------------------------------------ */
-
-	/**
-	 * key => spec. `path` is where it lives in the block's attributes.
-	 * Types: int, bool, enum, color, text. The special keys `gap`,
-	 * `feedUrl` have their own handling below.
-	 */
 	public static function fields() {
 		$f = array(
 			'columnsDesktop' => array(
@@ -760,12 +719,6 @@ class VidGalBlk_AI_Assistant {
 		return null;
 	}
 
-	/**
-	 * The videos the editor sent: an index, a link and a title, each checked and
-	 * shortened. Keyed by index so an answer can only point at one of these.
-	 * With $need_title, videos without a title are left out; otherwise videos
-	 * without a link are.
-	 */
 	private static function clean_video_list( $videos, $need_title ) {
 		$out = array();
 		if ( ! is_array( $videos ) ) {
@@ -1009,12 +962,6 @@ class VidGalBlk_AI_Assistant {
 		);
 	}
 
-	/**
-	 * Keep only what the AI may do: albums that exist or are new (at most 6),
-	 * pointed at videos that were sent, at most two albums each.
-	 *
-	 * @return array{new:string[],assignments:array,counts:array}
-	 */
 	private static function clean_albums( $parsed, $videos, $existing ) {
 		// The albums that may be used: the existing ones, and up to 6 new ones.
 		$allowed = array();
@@ -1101,11 +1048,6 @@ class VidGalBlk_AI_Assistant {
 		return self::complete( 'gallery', $system, $user, self::schema( $fields ), array( $prompt, $current ) );
 	}
 
-	/**
-	 * Ask the AI for a JSON answer and give back its text, or an error with a
-	 * clear message. $kind names the job (gallery, titles, albums) for the test
-	 * filter; $context is handed to that filter.
-	 */
 	private static function complete( $kind, $system, $user, $schema, $context = array(), $images = array() ) {
 		/**
 		 * Lets a test or a site answer without calling an AI provider.
@@ -1128,9 +1070,6 @@ class VidGalBlk_AI_Assistant {
 
 		$text = self::generate_once( $system, $user, $schema, $images, $models );
 
-		// The usual model has no room left (a free key often has none for the newest model):
-		// try up to two other models of the same provider before giving up. Only when the
-		// site has not chosen a model itself.
 		if ( is_wp_error( $text ) && ! $models && self::is_quota_error( $text ) ) {
 			foreach ( self::fallback_models() as $model ) {
 				$again = self::generate_once( $system, $user, $schema, $images, array( $model ) );
@@ -1191,12 +1130,6 @@ class VidGalBlk_AI_Assistant {
 		return false !== strpos( $text, '429' ) || false !== strpos( $text, 'quota' ) || false !== strpos( $text, 'too many requests' ) || false !== strpos( $text, 'rate limit' );
 	}
 
-	/**
-	 * Other text models of the provider in use, smaller ones first (they usually have room on
-	 * a free key). At most two, remembered for ten minutes. A site can change the list.
-	 *
-	 * @return string[]
-	 */
 	private static function fallback_models() {
 		$key  = 'vidgalblk_ai_fallback_' . self::chosen_provider();
 		$list = get_transient( $key );
@@ -1217,7 +1150,6 @@ class VidGalBlk_AI_Assistant {
 					}
 				}
 				$ids = array_values( array_unique( $ids ) );
-				// Smaller, cheaper models first: "lite", then "flash", "mini", "haiku".
 				usort( $ids, static function ( $a, $b ) {
 					$rank = static function ( $id ) {
 						foreach ( array( 'lite', 'mini', 'flash', 'haiku', 'small' ) as $i => $word ) {
@@ -1241,10 +1173,6 @@ class VidGalBlk_AI_Assistant {
 		return is_array( $list ) ? array_slice( array_map( 'strval', array_values( $list ) ), 0, 2 ) : array();
 	}
 
-	/**
-	 * Turn what the AI provider said into one clear sentence. The raw text is
-	 * never shown: it can be long, technical, and is not for the person editing.
-	 */
 	private static function provider_error( $error ) {
 		$text = strtolower( $error->get_error_message() );
 
@@ -1324,11 +1252,6 @@ class VidGalBlk_AI_Assistant {
 			. "- Never add settings that are not in the list. Never output HTML or code.";
 	}
 
-	/**
-	 * What shape the answer must have. Kept to types and allowed values: the
-	 * providers read richer schemas (ranges, patterns) in different ways, and
-	 * every value is checked again here, so nothing safe depends on them.
-	 */
 	private static function schema( $fields ) {
 		$props = array();
 		foreach ( $fields as $key => $f ) {
@@ -1373,11 +1296,6 @@ class VidGalBlk_AI_Assistant {
 	/* ------------------------------------------------------------------ *
 	 * Checking what came back
 	 * ------------------------------------------------------------------ */
-
-	/**
-	 * Keep only listed settings, with a value of the right kind and size.
-	 * Anything else is dropped.
-	 */
 	public static function clean_changes( $changes, $fields ) {
 		$out = array();
 		foreach ( $changes as $key => $value ) {

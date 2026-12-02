@@ -34,6 +34,7 @@ if (function_exists('vgb_fs')) {
     // Used by the block's server-side render; loaded before anything can render.
     require_once VIDGALBLK_DIR_PATH . '/includes/helpers.php';
     require_once __DIR__ . '/includes/plugin-links.php';
+    require_once __DIR__ . '/includes/block-category.php';
 
     // YouTube / Vimeo channel and playlist auto-feed, and its editor endpoints.
     require_once VIDGALBLK_DIR_PATH . '/includes/youtube-feed.php';

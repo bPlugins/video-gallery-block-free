@@ -4,7 +4,7 @@
   "name": "vgb/video-gallery",
   "title": "Video Gallery Block",
   "description": "Create responsive video galleries with YouTube, Vimeo, albums, filters, and lightbox popups in the Gutenberg editor.",
-  "category": "widgets",
+  "category": "videoblocks",
   "keywords": [
     "video gallery",
     "video gallery block",

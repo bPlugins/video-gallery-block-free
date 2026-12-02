@@ -49,7 +49,21 @@ export const useYoutubeKey = (active) => {
     }
   }, []);
 
-  return { ...state, save };
+  // Tests a key without saving it. Resolves when it works; rejects with the
+  // reason (not valid, API not turned on, blocked by a restriction, quota).
+  const check = useCallback(async (key) => {
+    try {
+      return await apiFetch({
+        path: "/vidgalblk/v1/youtube-key",
+        method: "POST",
+        data: { key, check: true },
+      });
+    } catch (error) {
+      throw new Error(errorMessage(error));
+    }
+  }, []);
+
+  return { ...state, save, check };
 };
 
 /**

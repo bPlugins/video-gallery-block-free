@@ -1,4 +1,4 @@
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import blocks from "./blocks";
 import { videoGalleryBanner } from "../assets/banner";
 
@@ -77,23 +77,38 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 1,
             title: __("Add the Block", "video-gallery-block"),
-            body: __("Open the block editor. Click <strong>+</strong> or type <strong>/Video Gallery</strong>.", "video-gallery-block"),
-            link: { url: `${adminUrl}post-new.php`, label: __("Open Editor", "video-gallery-block") },
+            body: __(
+              "Open the block editor. Click <strong>+</strong> or type <strong>/Video Gallery</strong>.",
+              "video-gallery-block",
+            ),
+            link: {
+              url: `${adminUrl}post-new.php`,
+              label: __("Open Editor", "video-gallery-block"),
+            },
           },
           {
             num: 2,
             title: __("Add Your Videos", "video-gallery-block"),
-            body: __("Paste <strong>YouTube</strong>, <strong>Vimeo</strong> or <strong>Facebook</strong> links, upload your own videos, or show a whole <strong>channel</strong> that updates itself.", "video-gallery-block"),
+            body: __(
+              "Paste <strong>YouTube</strong>, <strong>Vimeo</strong> or <strong>Facebook</strong> links, upload your own videos, or show a whole <strong>channel</strong> that updates itself.",
+              "video-gallery-block",
+            ),
           },
           {
             num: 3,
             title: __("Organize & Filter", "video-gallery-block"),
-            body: __("Group videos into <strong>albums</strong> and enable filters for visitors.", "video-gallery-block"),
+            body: __(
+              "Group videos into <strong>albums</strong> and enable filters for visitors.",
+              "video-gallery-block",
+            ),
           },
           {
             num: 4,
             title: __("Style & Publish", "video-gallery-block"),
-            body: __("Adjust columns, captions, and lightbox, then publish.", "video-gallery-block"),
+            body: __(
+              "Adjust columns, captions, and lightbox, then publish.",
+              "video-gallery-block",
+            ),
           },
         ],
       },
@@ -106,7 +121,10 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 1,
             title: __("Create a Gallery", "video-gallery-block"),
-            body: __("Go to <strong>Video Gallery</strong> in your admin menu and click <strong>Add New</strong>.", "video-gallery-block"),
+            body: __(
+              "Go to <strong>Video Gallery</strong> in your admin menu and click <strong>Add New</strong>.",
+              "video-gallery-block",
+            ),
             link: {
               url: `${adminUrl}post-new.php?post_type=video-gallery-block`,
               label: __("Add New Gallery", "video-gallery-block"),
@@ -115,12 +133,18 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: __("Customize & Publish", "video-gallery-block"),
-            body: __("Add your videos and customize gallery settings, then click <strong>Publish</strong>.", "video-gallery-block"),
+            body: __(
+              "Add your videos and customize gallery settings, then click <strong>Publish</strong>.",
+              "video-gallery-block",
+            ),
           },
           {
             num: 3,
             title: __("Copy the Shortcode", "video-gallery-block"),
-            body: __("Go to <strong>Video Gallery -> All Video Gallery</strong> to find and copy your gallery shortcode (e.g. <code>[video_gallery id=\"123\"]</code>).", "video-gallery-block"),
+            body: __(
+              'Go to <strong>Video Gallery -> All Video Gallery</strong> to find and copy your gallery shortcode (e.g. <code>[video_gallery id="123"]</code>).',
+              "video-gallery-block",
+            ),
             link: {
               url: `${adminUrl}edit.php?post_type=video-gallery-block`,
               label: __("All Galleries", "video-gallery-block"),
@@ -129,7 +153,10 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 4,
             title: __("Paste & Display", "video-gallery-block"),
-            body: __("Paste the shortcode into any post, page, widget, or page builder layout where you want the gallery to render.", "video-gallery-block"),
+            body: __(
+              "Paste the shortcode into any post, page, widget, or page builder layout where you want the gallery to render.",
+              "video-gallery-block",
+            ),
           },
         ],
       },
@@ -142,7 +169,10 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 1,
             title: __("Create a Gallery", "video-gallery-block"),
-            body: __("Go to <strong>Video Gallery -> Add New</strong> to configure and publish a gallery, then copy its shortcode.", "video-gallery-block"),
+            body: __(
+              "Go to <strong>Video Gallery -> Add New</strong> to configure and publish a gallery, then copy its shortcode.",
+              "video-gallery-block",
+            ),
             link: {
               url: `${adminUrl}post-new.php?post_type=video-gallery-block`,
               label: __("Add New Gallery", "video-gallery-block"),
@@ -151,17 +181,26 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: __("Edit with Elementor", "video-gallery-block"),
-            body: __("Open any post or page in the <strong>Elementor</strong> editor.", "video-gallery-block"),
+            body: __(
+              "Open any post or page in the <strong>Elementor</strong> editor.",
+              "video-gallery-block",
+            ),
           },
           {
             num: 3,
             title: __("Add Shortcode Widget", "video-gallery-block"),
-            body: __("Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.", "video-gallery-block"),
+            body: __(
+              "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.",
+              "video-gallery-block",
+            ),
           },
           {
             num: 4,
             title: __("Paste Shortcode", "video-gallery-block"),
-            body: __("Paste your gallery shortcode (e.g., <code>[video_gallery id=\"123\"]</code>) into the widget input field and save your changes.", "video-gallery-block"),
+            body: __(
+              'Paste your gallery shortcode (e.g., <code>[video_gallery id="123"]</code>) into the widget input field and save your changes.',
+              "video-gallery-block",
+            ),
           },
         ],
       },
@@ -174,7 +213,10 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 1,
             title: __("Get Gallery ID", "video-gallery-block"),
-            body: __("Go to <strong>Video Gallery -> All Video Gallery</strong> and note the <strong>ID</strong> of the gallery you want to embed.", "video-gallery-block"),
+            body: __(
+              "Go to <strong>Video Gallery -> All Video Gallery</strong> and note the <strong>ID</strong> of the gallery you want to embed.",
+              "video-gallery-block",
+            ),
             link: {
               url: `${adminUrl}edit.php?post_type=video-gallery-block`,
               label: __("All Galleries", "video-gallery-block"),
@@ -183,17 +225,26 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: __("Copy PHP Function", "video-gallery-block"),
-            body: __("Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[video_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>", "video-gallery-block"),
+            body: __(
+              "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[video_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+              "video-gallery-block",
+            ),
           },
           {
             num: 3,
             title: __("Insert in Template", "video-gallery-block"),
-            body: __("Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.", "video-gallery-block"),
+            body: __(
+              "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.",
+              "video-gallery-block",
+            ),
           },
           {
             num: 4,
             title: __("Replace ID & Save", "video-gallery-block"),
-            body: __("Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your video gallery.", "video-gallery-block"),
+            body: __(
+              "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your video gallery.",
+              "video-gallery-block",
+            ),
           },
         ],
       },
@@ -203,165 +254,418 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
-      version: "1.8.1 - 30 November 2026",
+      version: "1.8.1 - 2 December 2026",
       type: "update",
       list: [
-        __("<strong>Improvement:</strong> Clearer AI Setup screen under Dashboard > AI Setup. A \"Use this\" button picks the AI provider you want, a status line at the top shows whether AI is ready with a \"Test connection\" button, and the screen now says whether the MCP Adapter is installed and active.", "video-gallery-block"),
-        __("<strong>Improvement:</strong> Edit with AI panel in the editor shows ready-made example prompts you can click, tells you that Ctrl+Enter previews the change, and the links in it are easier to tap on a phone.", "video-gallery-block"),
-        __("<strong>Improvement:</strong> Better keyboard use and phone layout. You can reach every button of the AI Setup screen and the Edit with AI panel with the Tab key, the focus is clearly visible, and nothing overflows on small screens.", "video-gallery-block"),
-        __("<strong>Improvement:</strong> The dashboard now has a \"Read Documentation\" button that opens the plugin guide.", "video-gallery-block"),
-        __("<strong>Tweak:</strong> Updated translation template (.pot) for the new texts.", "video-gallery-block"),
-        __("<strong>Security:</strong> Video thumbnails saved to your Media Library are now checked to be real pictures first. The YouTube refresh and upload date lookups in the editor are limited per hour, so they cannot be used to flood your site or your YouTube quota.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.", "video-gallery-block"),
+        __(
+          '<strong>Improvement:</strong> Clearer AI Setup screen under Dashboard > AI Setup. A "Use this" button picks the AI provider you want, a status line at the top shows whether AI is ready with a "Test connection" button, and the screen now says whether the MCP Adapter is installed and active.',
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> Edit with AI panel in the editor shows ready-made example prompts you can click, tells you that Ctrl+Enter previews the change, and the links in it are easier to tap on a phone.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> Better keyboard use and phone layout. You can reach every button of the AI Setup screen and the Edit with AI panel with the Tab key, the focus is clearly visible, and nothing overflows on small screens.",
+          "video-gallery-block",
+        ),
+        __(
+          '<strong>Improvement:</strong> The dashboard now has a "Read Documentation" button that opens the plugin guide.',
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Tweak:</strong> Updated translation template (.pot) for the new texts.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Video thumbnails saved to your Media Library are now checked to be real pictures first. The YouTube refresh and upload date lookups in the editor are limited per hour, so they cannot be used to flood your site or your YouTube quota.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> AI Setup is now a step by step guide. You can install an AI provider, turn it on and paste your key on the same page, without leaving.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.8.0 - 17 November 2026",
       type: "new",
       list: [
-        __("<strong>New:</strong> Edit with AI. Describe the gallery you want and preview the changes before you apply them, write titles for videos that have none, and sort videos into albums. It needs WordPress 7.0 or newer and an AI provider connected under Settings > Connectors; nothing happens until you press a button, and you can undo it.", "video-gallery-block"),
-        __("<strong>New:</strong> A single, polite request to rate the plugin appears on the Dashboard and Plugins screens after a week of use. It can be dismissed or postponed, never returns once dismissed, and is not shown on sites with a Pro license.", "video-gallery-block"),
-        __("<strong>Improvement:</strong> Faster galleries. Cached YouTube and Vimeo thumbnails now get a smaller copy and explicit width and height, so phones and standard screens download less and the page no longer shifts while images load. The look of the gallery does not change.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Lightbox video playback fixes — videos start reliably when opened, background audio stops upon switching slides, and returning to a watched YouTube video no longer freezes at 0:00.", "video-gallery-block"),
-        __("<strong>Tweak:</strong> Added Help and Demo action links on the Plugins screen row.", "video-gallery-block"),
+        __(
+          "<strong>New:</strong> Edit with AI. Describe the gallery you want and preview the changes before you apply them, write titles for videos that have none, and sort videos into albums. It needs WordPress 7.0 or newer and an AI provider connected under Settings > Connectors; nothing happens until you press a button, and you can undo it.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> A single, polite request to rate the plugin appears on the Dashboard and Plugins screens after a week of use. It can be dismissed or postponed, never returns once dismissed, and is not shown on sites with a Pro license.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> Faster galleries. Cached YouTube and Vimeo thumbnails now get a smaller copy and explicit width and height, so phones and standard screens download less and the page no longer shifts while images load. The look of the gallery does not change.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Lightbox video playback fixes — videos start reliably when opened, background audio stops upon switching slides, and returning to a watched YouTube video no longer freezes at 0:00.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Tweak:</strong> Added Help and Demo action links on the Plugins screen row.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.7.0 - 24 October 2026",
       type: "new",
       list: [
-        __("<strong>Security:</strong> Hardened video links and captions in the Video Gallery block. A video title or caption can no longer run script when the lightbox opens, whether the gallery video is opened from the page or from the editor. Thanks to Patchstack for the report.", "video-gallery-block"),
-        __("<strong>New:</strong> Show a YouTube channel or playlist, or a Vimeo profile, channel, group or showcase, as a gallery. New uploads appear by themselves. Vimeo needs no key. YouTube needs a free YouTube Data API key once, with step-by-step setup in the sidebar.", "video-gallery-block"),
-        __("<strong>New:</strong> Choose how often the gallery checks for new videos (every hour, 6 hours, 12 hours or once a day), or click \"Check now\". If YouTube or Vimeo can't be reached, the last videos stay on the page.", "video-gallery-block"),
-        __("<strong>New:</strong> Paste a single video's link and the gallery offers that creator's whole channel.", "video-gallery-block"),
-        __("<strong>New:</strong> The YouTube Shorts option (all videos, hide Shorts, only Shorts) also works for channel feeds.", "video-gallery-block"),
-        __("<strong>New:</strong> Play in place. A video can play inside its own tile instead of the lightbox (YouTube, Vimeo, Facebook and video files), one at a time.", "video-gallery-block"),
-        __("<strong>New:</strong> Feed alerts. When a feed stops updating, for example because of a wrong or expired API key, a used-up daily quota or a deleted playlist, administrators see a notice saying what is wrong and where to fix it. It can be hidden for a day, sent by email if you turn that on, and goes away by itself once the feed works again.", "video-gallery-block"),
+        __(
+          "<strong>Security:</strong> Hardened video links and captions in the Video Gallery block. A video title or caption can no longer run script when the lightbox opens, whether the gallery video is opened from the page or from the editor. Thanks to Patchstack for the report.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Show a YouTube channel or playlist, or a Vimeo profile, channel, group or showcase, as a gallery. New uploads appear by themselves. Vimeo needs no key. YouTube needs a free YouTube Data API key once, with step-by-step setup in the sidebar.",
+          "video-gallery-block",
+        ),
+        __(
+          '<strong>New:</strong> Choose how often the gallery checks for new videos (every hour, 6 hours, 12 hours or once a day), or click "Check now". If YouTube or Vimeo can\'t be reached, the last videos stay on the page.',
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Paste a single video's link and the gallery offers that creator's whole channel.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> The YouTube Shorts option (all videos, hide Shorts, only Shorts) also works for channel feeds.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Play in place. A video can play inside its own tile instead of the lightbox (YouTube, Vimeo, Facebook and video files), one at a time.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Feed alerts. When a feed stops updating, for example because of a wrong or expired API key, a used-up daily quota or a deleted playlist, administrators see a notice saying what is wrong and where to fix it. It can be hidden for a day, sent by email if you turn that on, and goes away by itself once the feed works again.",
+          "video-gallery-block",
+        ),
         "<strong>New:</strong> Show the channel name under each title for YouTube and Vimeo feeds.",
-        "<strong>New:</strong> \"Add from Media Library\": pick or upload many videos at once.",
+        '<strong>New:</strong> "Add from Media Library": pick or upload many videos at once.',
         "<strong>New:</strong> Drag video files from your computer, or YouTube and Vimeo links from another tab, onto the gallery to add them.",
-        "<strong>New:</strong> \"Copy these videos to My videos\" turns a feed's videos into your own list, to reorder and edit.",
+        '<strong>New:</strong> "Copy these videos to My videos" turns a feed\'s videos into your own list, to reorder and edit.',
         "<strong>New:</strong> Drag videos on the canvas to reorder them, or use the Move left / Move right buttons.",
         "<strong>Improvement:</strong> Clearer settings. Panels follow the order you work in (Video source, Videos, Layout, Display, Playback, Privacy & SEO), feed setup is a set of short steps, and short dropdowns are now buttons.",
-        __("<strong>Improvement:</strong> YouTube thumbnails use the best size that exists for each video, and the live page now shows the same thumbnail as the editor instead of a cropped, blurrier one.", "video-gallery-block"),
-        __("<strong>Improvement:</strong> Video SEO markup gives feed videos their real publish date.", "video-gallery-block"),
-        __("<strong>Improvement:</strong> When \"delete data on uninstall\" is on, deleting the plugin also removes the YouTube API key and the cached feeds.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Full-width galleries no longer stick out past the edge of the page in classic themes such as Hello Elementor, on computers with a visible scrollbar.", "video-gallery-block"),
-        __("<strong>Fix:</strong> The upgrade (checkout) window opens again; it could fail with a 520 error.", "video-gallery-block"),
-        __("<strong>Fix:</strong> The lightbox no longer keeps following the mouse after the button is released outside the window.", "video-gallery-block"),
+        __(
+          "<strong>Improvement:</strong> YouTube thumbnails use the best size that exists for each video, and the live page now shows the same thumbnail as the editor instead of a cropped, blurrier one.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> Video SEO markup gives feed videos their real publish date.",
+          "video-gallery-block",
+        ),
+        __(
+          '<strong>Improvement:</strong> When "delete data on uninstall" is on, deleting the plugin also removes the YouTube API key and the cached feeds.',
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Full-width galleries no longer stick out past the edge of the page in classic themes such as Hello Elementor, on computers with a visible scrollbar.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The upgrade (checkout) window opens again; it could fail with a 520 error.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The lightbox no longer keeps following the mouse after the button is released outside the window.",
+          "video-gallery-block",
+        ),
         "<strong>Fix:</strong> Google Analytics never received 25/50/75% progress or video_watch_complete for Vimeo videos.",
-        __("<strong>Fix:</strong> The lightbox no longer conflicts with other plugins that also load Fancybox.", "video-gallery-block"),
-        __("<strong>Security:</strong> Hardened block CSS output.", "video-gallery-block"),
+        __(
+          "<strong>Fix:</strong> The lightbox no longer conflicts with other plugins that also load Fancybox.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Hardened block CSS output.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.6.0 - 13 October 2026",
       type: "new",
-      list:   [
-        __("<strong>Update:</strong> Freemius SDK updated to 2.13.5.", "video-gallery-block"),
-        __("<strong>Fix:</strong> After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.", "video-gallery-block"),
+      list: [
+        __(
+          "<strong>Update:</strong> Freemius SDK updated to 2.13.5.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.5.4 - 6 October 2026",
       type: "new",
       list: [
-        __("<strong>New:</strong> Video play events for Google Analytics. A video now sends video_play when a visitor presses play, and video_watch_progress at 25, 50 and 75 percent and video_watch_complete when they finish. Works with files, YouTube and Vimeo. Facebook videos only report that they were opened.", "video-gallery-block"),
-        __("<strong>New:</strong> Video events are also sent straight to Google Analytics when gtag.js is on the page, for example with Site Kit. Google Tag Manager is no longer needed.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Facebook Reel links now open as Facebook videos.", "video-gallery-block"),
+        __(
+          "<strong>New:</strong> Video play events for Google Analytics. A video now sends video_play when a visitor presses play, and video_watch_progress at 25, 50 and 75 percent and video_watch_complete when they finish. Works with files, YouTube and Vimeo. Facebook videos only report that they were opened.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Video events are also sent straight to Google Analytics when gtag.js is on the page, for example with Site Kit. Google Tag Manager is no longer needed.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Facebook Reel links now open as Facebook videos.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.5.3 - 15 September 2026",
       type: "fix",
       list: [
-        __("<strong>Fix:</strong> Editor Hover Tooltip Visibility — fixed an issue where the tooltip for the first row of videos in the gallery would be clipped by Gutenberg's block boundaries.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Editor Selection Border — fixed an issue where the blue selection outline would be hidden behind poster images in the editor.", "video-gallery-block"),
+        __(
+          "<strong>Fix:</strong> Editor Hover Tooltip Visibility — fixed an issue where the tooltip for the first row of videos in the gallery would be clipped by Gutenberg's block boundaries.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Editor Selection Border — fixed an issue where the blue selection outline would be hidden behind poster images in the editor.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.5.2 - 12 September 2026",
       type: "new",
       list: [
-        __("<strong>New:</strong> Animated Album Filtering — switching album filters now features smooth FLIP layout transitions (sliding into place, fade-in, and scale effects) with zero external library overhead.", "video-gallery-block"),
-        __("<strong>New:</strong> Editor Interaction & Double-Click Preview — single-clicking any video tile in the block editor selects it in the sidebar, while double-clicking opens the lightbox preview.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Editor Hover Tooltip Visibility — fixed an issue where the hover hint tooltip was clipped and hidden by thumbnail overflow boundaries in the editor.", "video-gallery-block"),
+        __(
+          "<strong>New:</strong> Animated Album Filtering — switching album filters now features smooth FLIP layout transitions (sliding into place, fade-in, and scale effects) with zero external library overhead.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Editor Interaction & Double-Click Preview — single-clicking any video tile in the block editor selects it in the sidebar, while double-clicking opens the lightbox preview.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Editor Hover Tooltip Visibility — fixed an issue where the hover hint tooltip was clipped and hidden by thumbnail overflow boundaries in the editor.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.5.1 - 9 September 2026",
       type: "new",
       list: [
-        __("<strong>New:</strong> Sort Order — show the gallery in the order you added the videos, or set it to Newest First / Oldest First and let the block keep it sorted automatically.", "video-gallery-block"),
-        __("<strong>New:</strong> Row Alignment — when the last row of a gallery doesn't fill every column, align it left, center, or right instead of it always stretching to one side.", "video-gallery-block"),
-        __("<strong>New:</strong> Per-Device Column & Row Gap — set the spacing between tiles separately for desktop, tablet, and mobile, the same way column counts already work per device.", "video-gallery-block"),
-        __("<strong>New:</strong> Facebook Video Support — add Facebook videos to the gallery alongside YouTube and Vimeo, using Facebook's public embed player. No app or API key required.", "video-gallery-block"),
-        __("<strong>New:</strong> GDPR Consent-Gated Embeds — a Require Consent Before Playing option shows a consent overlay in place of the player until a visitor agrees, so no third-party cookie is set before that.", "video-gallery-block"),
-        __("<strong>New:</strong> Google Analytics 4 Video Tracking — a Send Video Play Events to Google Analytics option pushes a video_start event (title, provider, URL) to window.dataLayer whenever a visitor plays a video. Works with GA4 or Google Tag Manager already on the site.", "video-gallery-block"),
-        __("<strong>New:</strong> Cached Thumbnails — YouTube and Vimeo thumbnails are downloaded into your Media Library the first time they're needed and served from your own site after that, so a thumbnail can never 404 again just because a provider reshuffled its sizes. Warms up gradually, at most one new thumbnail per page view.", "video-gallery-block"),
-        __("<strong>New:</strong> Load More Pagination — a Videos Per Page setting under Layout Settings starts the gallery with that many tiles and reveals the rest behind a Load More button. Off by default (0 = show everything) so no existing gallery's appearance changes on upgrade.", "video-gallery-block"),
-        __("<strong>New:</strong> YouTube Shorts Filter — show every video, hide Shorts, or show only Shorts, detected from the link itself with no API key needed.", "video-gallery-block"),
-        __("<strong>New:</strong> Play Icon on Thumbnails — a play icon now sits over every tile by default, so a gallery reads as video content before anyone hovers or clicks. Its color, background, size, and hover zoom are all customizable under Style → Item, or it can be turned off entirely under Options.", "video-gallery-block"),
-        __("<strong>New:</strong> Item Border & Shadow — Style → Item now has Border and Shadow controls for each individual thumbnail tile, the same way the overall gallery box already did.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Filter button active/hover colors — the Button Hover/Active Colors control under Style → Filter had no effect on the active (current) filter button, and could leave the hover color stuck on the Load More button permanently instead of only on hover. Both now behave correctly.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Custom player controls in the lightbox — videos now consistently get the plugin's Plyr-based controls instead of occasionally falling back to the browser's default video controls.", "video-gallery-block"),
+        __(
+          "<strong>New:</strong> Sort Order — show the gallery in the order you added the videos, or set it to Newest First / Oldest First and let the block keep it sorted automatically.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Row Alignment — when the last row of a gallery doesn't fill every column, align it left, center, or right instead of it always stretching to one side.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Per-Device Column & Row Gap — set the spacing between tiles separately for desktop, tablet, and mobile, the same way column counts already work per device.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Facebook Video Support — add Facebook videos to the gallery alongside YouTube and Vimeo, using Facebook's public embed player. No app or API key required.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> GDPR Consent-Gated Embeds — a Require Consent Before Playing option shows a consent overlay in place of the player until a visitor agrees, so no third-party cookie is set before that.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Google Analytics 4 Video Tracking — a Send Video Play Events to Google Analytics option pushes a video_start event (title, provider, URL) to window.dataLayer whenever a visitor plays a video. Works with GA4 or Google Tag Manager already on the site.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Cached Thumbnails — YouTube and Vimeo thumbnails are downloaded into your Media Library the first time they're needed and served from your own site after that, so a thumbnail can never 404 again just because a provider reshuffled its sizes. Warms up gradually, at most one new thumbnail per page view.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Load More Pagination — a Videos Per Page setting under Layout Settings starts the gallery with that many tiles and reveals the rest behind a Load More button. Off by default (0 = show everything) so no existing gallery's appearance changes on upgrade.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> YouTube Shorts Filter — show every video, hide Shorts, or show only Shorts, detected from the link itself with no API key needed.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Play Icon on Thumbnails — a play icon now sits over every tile by default, so a gallery reads as video content before anyone hovers or clicks. Its color, background, size, and hover zoom are all customizable under Style → Item, or it can be turned off entirely under Options.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Item Border & Shadow — Style → Item now has Border and Shadow controls for each individual thumbnail tile, the same way the overall gallery box already did.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Filter button active/hover colors — the Button Hover/Active Colors control under Style → Filter had no effect on the active (current) filter button, and could leave the hover color stuck on the Load More button permanently instead of only on hover. Both now behave correctly.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Custom player controls in the lightbox — videos now consistently get the plugin's Plyr-based controls instead of occasionally falling back to the browser's default video controls.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.5.0 - 7 September 2026",
       type: "new",
       list: [
-        __("<strong>New:</strong> Bulk Import — paste a list of video links, one per line, and the whole gallery is built with titles and posters filled in automatically via WordPress oEmbed.", "video-gallery-block"),
-        __("<strong>New:</strong> Thumbnail Shape — tiles can be 16∶9, 4∶3, 1∶1 or 9∶16 instead of a fixed pixel height, so vertical Shorts and Reels are no longer cropped.", "video-gallery-block"),
-        __("<strong>New:</strong> Video SEO markup (free) — each video gets Schema.org VideoObject JSON-LD so galleries can appear as video results in search.", "video-gallery-block"),
-        __("<strong>New:</strong> Five ready-made sections — Video gallery with album filters, Course video library, Product demo showcase, Customer video stories, and Portfolio showreel wall.", "video-gallery-block"),
-        __("<strong>New:</strong> Added a Show Filter Bar toggle.", "video-gallery-block"),
-        __("<strong>Update:</strong> The gallery is now rendered by the server, so search engines see the content and galleries no longer depend on JavaScript loading first.", "video-gallery-block"),
-        __("<strong>Update:</strong> Patterns arrive fully configured with headings, columns, gaps, and thumbnail height already set.", "video-gallery-block"),
-        __("<strong>Update:</strong> Pattern thumbnails are drawn inline for instant rendering with no broken posters.", "video-gallery-block"),
-        __("<strong>Update:</strong> Vimeo thumbnails — pasting a Vimeo URL now fills in the title and poster.", "video-gallery-block"),
-        __("<strong>Update:</strong> Removed jQuery and Isotope from the front end (~120 KB less JavaScript).", "video-gallery-block"),
-        __("<strong>Update:</strong> Thumbnails are lazy-loaded with alt text; filter buttons and links carry accessible labels.", "video-gallery-block"),
-        __("<strong>Fix:</strong> The gallery now appears on sites that delay JavaScript (WP Rocket, LiteSpeed, Perfmatters).", "video-gallery-block"),
-        __("<strong>Fix:</strong> Tablet and mobile column counts — items no longer overflow their columns.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Album filters now work for non-English album names (Bengali, Cyrillic, Arabic, CJK, etc.).", "video-gallery-block"),
-        __("<strong>Fix:</strong> Broken YouTube thumbnails — the block now steps down through available sizes.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Captions with formatting no longer show literal HTML tags.", "video-gallery-block"),
-        __("<strong>Fix:</strong> One broken gallery no longer takes down every other gallery on the page.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Galleries no longer appear in the site's own search results.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Closing a lightbox no longer breaks other galleries on the same page.", "video-gallery-block"),
-        __("<strong>Fix:</strong> The editor's Get Premium link and translations now work correctly.", "video-gallery-block"),
-        __("<strong>Fix:</strong> The Customer video stories section now uses the full width of its surrounding section.", "video-gallery-block"),
+        __(
+          "<strong>New:</strong> Bulk Import — paste a list of video links, one per line, and the whole gallery is built with titles and posters filled in automatically via WordPress oEmbed.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Thumbnail Shape — tiles can be 16∶9, 4∶3, 1∶1 or 9∶16 instead of a fixed pixel height, so vertical Shorts and Reels are no longer cropped.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Video SEO markup (free) — each video gets Schema.org VideoObject JSON-LD so galleries can appear as video results in search.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Five ready-made sections — Video gallery with album filters, Course video library, Product demo showcase, Customer video stories, and Portfolio showreel wall.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Added a Show Filter Bar toggle.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> The gallery is now rendered by the server, so search engines see the content and galleries no longer depend on JavaScript loading first.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Patterns arrive fully configured with headings, columns, gaps, and thumbnail height already set.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Pattern thumbnails are drawn inline for instant rendering with no broken posters.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Vimeo thumbnails — pasting a Vimeo URL now fills in the title and poster.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Removed jQuery and Isotope from the front end (~120 KB less JavaScript).",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Thumbnails are lazy-loaded with alt text; filter buttons and links carry accessible labels.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The gallery now appears on sites that delay JavaScript (WP Rocket, LiteSpeed, Perfmatters).",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Tablet and mobile column counts — items no longer overflow their columns.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Album filters now work for non-English album names (Bengali, Cyrillic, Arabic, CJK, etc.).",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Broken YouTube thumbnails — the block now steps down through available sizes.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Captions with formatting no longer show literal HTML tags.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> One broken gallery no longer takes down every other gallery on the page.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Galleries no longer appear in the site's own search results.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Closing a lightbox no longer breaks other galleries on the same page.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The editor's Get Premium link and translations now work correctly.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The Customer video stories section now uses the full width of its surrounding section.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.4.1 - 24 June 2026",
       type: "update",
       list: [
-        __("<strong>Update:</strong> Improved block metadata, keywords, and search discoverability in the Gutenberg editor.", "video-gallery-block"),
+        __(
+          "<strong>Update:</strong> Improved block metadata, keywords, and search discoverability in the Gutenberg editor.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.4.0 - 18 June 2026",
       type: "new",
       list: [
-        __("<strong>New:</strong> Added 23 new premium blocks including Video Shorts Reel, Video Showcase Wall, Video Curriculum Accordion, Video Hotspot Scene, Video Tabs Gallery, Video Scrollytelling Showcase, Video Timeline Gallery, Video Bento Grid, Video Comparison Gallery, Video Justified Gallery, Video Expanding Panels, Video Wall with Floating Player (PiP), Video Swipe Deck, Video Marquee Wall, Video Flip Cards Gallery, Video Map Gallery, Video Stories, Video Podcast Episodes, Video Property Tour Gallery, Video Workout Planner, Video Wedding Story Gallery, Video Menu Showcase, and Video Feature Tour.", "video-gallery-block"),
-        __("<strong>New:</strong> Introduced a redesigned admin dashboard with an improved user experience.", "video-gallery-block"),
-        __("<strong>Update:</strong> Greatly improved page performance when several video blocks are used on the same page.", "video-gallery-block"),
-        __("<strong>Update:</strong> Videos no longer load data in the background — they now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Parallax Row Video Gallery: Fixed scroll stuttering by switching the parallax effect to GPU-accelerated, requestAnimationFrame-based updates and rendering posters instead of video elements until played.", "video-gallery-block"),
-        __("<strong>Update:</strong> Video Carousel Gallery: Cards now show a poster image and load the video only on hover; off-screen videos are fully released.", "video-gallery-block"),
-        __("<strong>Update:</strong> Video Slider: Now uses click-to-play, so videos no longer stream in the background.", "video-gallery-block"),
-        __("<strong>Update:</strong> Video Testimonial Section: Idle cards render lightweight poster images instead of video elements, and card heights are now consistent.", "video-gallery-block"),
-        __("<strong>Fix:</strong> Video Playlist Gallery: Up Next durations now load lazily, and fixed an issue where selecting a video from the playlist did not start playing.", "video-gallery-block"),
-        __("<strong>Update:</strong> Minor fixes and styling updates.", "video-gallery-block"),
+        __(
+          "<strong>New:</strong> Added 23 new premium blocks including Video Shorts Reel, Video Showcase Wall, Video Curriculum Accordion, Video Hotspot Scene, Video Tabs Gallery, Video Scrollytelling Showcase, Video Timeline Gallery, Video Bento Grid, Video Comparison Gallery, Video Justified Gallery, Video Expanding Panels, Video Wall with Floating Player (PiP), Video Swipe Deck, Video Marquee Wall, Video Flip Cards Gallery, Video Map Gallery, Video Stories, Video Podcast Episodes, Video Property Tour Gallery, Video Workout Planner, Video Wedding Story Gallery, Video Menu Showcase, and Video Feature Tour.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Introduced a redesigned admin dashboard with an improved user experience.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Greatly improved page performance when several video blocks are used on the same page.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Videos no longer load data in the background — they now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Parallax Row Video Gallery: Fixed scroll stuttering by switching the parallax effect to GPU-accelerated, requestAnimationFrame-based updates and rendering posters instead of video elements until played.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Video Carousel Gallery: Cards now show a poster image and load the video only on hover; off-screen videos are fully released.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Video Slider: Now uses click-to-play, so videos no longer stream in the background.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Video Testimonial Section: Idle cards render lightweight poster images instead of video elements, and card heights are now consistent.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Video Playlist Gallery: Up Next durations now load lazily, and fixed an issue where selecting a video from the playlist did not start playing.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Minor fixes and styling updates.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.1.2 - 10 May 2026",
       type: "update",
       list: [
-        __("<strong>Update:</strong> Compliance updates and security enhancements for directory guidelines.", "video-gallery-block"),
+        __(
+          "<strong>Update:</strong> Compliance updates and security enhancements for directory guidelines.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
@@ -369,67 +673,117 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "update",
       list: [
         __("<strong>Fix:</strong> Fixed minor issues.", "video-gallery-block"),
-        __("<strong>New:</strong> Added 8 new block styles.", "video-gallery-block"),
-        __("<strong>New:</strong> Added new shortcode styles.", "video-gallery-block"),
+        __(
+          "<strong>New:</strong> Added 8 new block styles.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Added new shortcode styles.",
+          "video-gallery-block",
+        ),
         __("<strong>New:</strong> Added new dashboard.", "video-gallery-block"),
       ],
     },
     {
       version: "1.1.0 - 30 Jan 2025",
       type: "update",
-      list: [__("<strong>Update:</strong> Updated Fancybox library to v5.", "video-gallery-block")],
+      list: [
+        __(
+          "<strong>Update:</strong> Updated Fancybox library to v5.",
+          "video-gallery-block",
+        ),
+      ],
     },
     {
       version: "1.0.8 - 27 Nov 2024",
       type: "new",
       list: [
-        __("<strong>New:</strong> Added option to hide the \"All\" album filter.", "video-gallery-block"),
+        __(
+          '<strong>New:</strong> Added option to hide the "All" album filter.',
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.0.7 - 27 Nov 2024",
       type: "new",
       list: [
-        __("<strong>New:</strong> Added custom label option for common filter.", "video-gallery-block"),
+        __(
+          "<strong>New:</strong> Added custom label option for common filter.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.0.6",
       type: "new",
-      list: [__("<strong>New:</strong> Added gallery shadow options.", "video-gallery-block")],
+      list: [
+        __(
+          "<strong>New:</strong> Added gallery shadow options.",
+          "video-gallery-block",
+        ),
+      ],
     },
     {
       version: "1.0.5",
       type: "update",
-      list: [__("<strong>Update:</strong> Improved vertical video height handling.", "video-gallery-block")],
+      list: [
+        __(
+          "<strong>Update:</strong> Improved vertical video height handling.",
+          "video-gallery-block",
+        ),
+      ],
     },
     {
       version: "1.0.4",
       type: "new",
       list: [
-        __("<strong>New:</strong> Added video captions.", "video-gallery-block"),
-        __("<strong>Update:</strong> Prevented loading scripts when block is not used.", "video-gallery-block"),
+        __(
+          "<strong>New:</strong> Added video captions.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Prevented loading scripts when block is not used.",
+          "video-gallery-block",
+        ),
       ],
     },
     {
       version: "1.0.3",
       type: "new",
-      list: [__("<strong>New:</strong> Added translation support.", "video-gallery-block")],
+      list: [
+        __(
+          "<strong>New:</strong> Added translation support.",
+          "video-gallery-block",
+        ),
+      ],
     },
     {
       version: "1.0.2",
       type: "update",
-      list: [__("<strong>Fix:</strong> Fixed add/remove video issues.", "video-gallery-block")],
+      list: [
+        __(
+          "<strong>Fix:</strong> Fixed add/remove video issues.",
+          "video-gallery-block",
+        ),
+      ],
     },
     {
       version: "1.0.1",
       type: "new",
-      list: [__("<strong>New:</strong> Automatic video thumbnail generation.", "video-gallery-block")],
+      list: [
+        __(
+          "<strong>New:</strong> Automatic video thumbnail generation.",
+          "video-gallery-block",
+        ),
+      ],
     },
     {
       version: "1.0.0",
       type: "new",
-      list: [__("<strong>New:</strong> Initial release.", "video-gallery-block")],
+      list: [
+        __("<strong>New:</strong> Initial release.", "video-gallery-block"),
+      ],
     },
   ],
   changelogsLimit: 6,
@@ -437,12 +791,27 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Pro upsell bullets (free users only)
   proFeatures: [
-    __("31 more video blocks: sliders, carousels, masonry, playlists, Shorts reels, course accordions and more.", "video-gallery-block"),
-    __("Live streams with LIVE and Upcoming badges, and a live player above the gallery.", "video-gallery-block"),
-    __("Merge up to 10 channels or playlists, show up to 1,000 videos, filter by title keywords.", "video-gallery-block"),
+    __(
+      "31 more video blocks: sliders, carousels, masonry, playlists, Shorts reels, course accordions and more.",
+      "video-gallery-block",
+    ),
+    __(
+      "Live streams with LIVE and Upcoming badges, and a live player above the gallery.",
+      "video-gallery-block",
+    ),
+    __(
+      "Merge up to 10 channels or playlists, show up to 1,000 videos, filter by title keywords.",
+      "video-gallery-block",
+    ),
     __("Channel feeds in 20 more blocks.", "video-gallery-block"),
-    __("Cards, List and Showcase layouts, with the title on the video, on hover or below it.", "video-gallery-block"),
-    __("Preview on hover, and actions when a video ends: next video, replay or your own button.", "video-gallery-block"),
+    __(
+      "Cards, List and Showcase layouts, with the title on the video, on hover or below it.",
+      "video-gallery-block",
+    ),
+    __(
+      "Preview on hover, and actions when a video ends: next video, replay or your own button.",
+      "video-gallery-block",
+    ),
     __("View counts and like counts.", "video-gallery-block"),
     __("GDPR consent in every block.", "video-gallery-block"),
     __("Wistia videos in most Pro blocks.", "video-gallery-block"),
@@ -476,4 +845,85 @@ export const pricingInfo = {
   featured: {
     selected: 3, // choose from licenses item
   },
+};
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (VIDGALBLKDeal).
+export const dealPageInfo = (info) => {
+  const {
+    version,
+    endTime = 0,
+    discount = 0,
+    upTo = 0,
+    coupon = "",
+    dashboardUrl = "",
+  } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
+  return {
+    name: "Video Gallery Block",
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __("Black Friday · Cyber Monday", "video-gallery-block"),
+      licenses: [1, 3, null],
+      featured: 3,
+      hero: {
+        description: __(
+          "You are on the free version. Upgrade at our lowest price of the year and unlock sliders, carousels, Wistia and local videos, custom player styling and more.",
+          "video-gallery-block",
+        ),
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: "lifetime",
+        items: [
+          {
+            title: __("YouTube, Vimeo, Wistia & Local Videos", "video-gallery-block"),
+            description: __("Mix videos from every source in one gallery", "video-gallery-block"),
+          },
+          {
+            title: __("Video Sliders, Carousels & Lightboxes", "video-gallery-block"),
+            description: __("Show your videos as a slider, a carousel or a popup", "video-gallery-block"),
+          },
+          {
+            title: __("Responsive Layouts per Device", "video-gallery-block"),
+            description: __("Set columns and spacing for desktop, tablet and phone", "video-gallery-block"),
+          },
+          {
+            title: __("Custom Video Player Styling", "video-gallery-block"),
+            description: __("Make the player match your brand", "video-gallery-block"),
+          },
+          {
+            title: __("Interactive Overlays & Hover Effects", "video-gallery-block"),
+            description: __("Add overlays and hover effects to every thumbnail", "video-gallery-block"),
+          },
+          {
+            title: __("Styled Arrows, Dots & Thumbnails", "video-gallery-block"),
+            description: __("Style the slider arrows, dots and thumbnail strip", "video-gallery-block"),
+          },
+        ],
+      },
+      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+      supportUrl: "https://bplugins.com/support/",
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __("Sale ends %s. Prices are in USD.", "video-gallery-block"),
+        endDate,
+      ),
+    },
+  };
 };

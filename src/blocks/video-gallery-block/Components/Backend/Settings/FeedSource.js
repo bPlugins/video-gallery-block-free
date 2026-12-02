@@ -294,6 +294,10 @@ const ConnectForm = ({ keyState, onConnected }) => {
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // Result of testing the pasted key before it is saved: "", "checking", "ok".
+  const [test, setTest] = useState("");
+  const lastChecked = useRef("");
+  const checkRun = useRef(0);
 
   const save = async () => {
     setBusy(true);
@@ -301,11 +305,41 @@ const ConnectForm = ({ keyState, onConnected }) => {
     try {
       await keyState.save(key.trim());
       setKey("");
+      setTest("");
+      lastChecked.current = "";
       onConnected && onConnected();
     } catch (e) {
       setError(e.message);
     }
     setBusy(false);
+  };
+
+  // Test the key as soon as it is pasted or the field is left, so a wrong key
+  // is caught at once. Nothing is saved; the person still clicks Save key.
+  const checkKey = async (value) => {
+    const candidate = String(value || "").trim();
+    if (candidate.length < 20 || candidate === lastChecked.current) return;
+    lastChecked.current = candidate;
+    const run = ++checkRun.current;
+    setError("");
+    setTest("checking");
+    try {
+      await keyState.check(candidate);
+      if (run === checkRun.current) setTest("ok");
+    } catch (e) {
+      if (run !== checkRun.current) return;
+      setTest("");
+      setError(e.message);
+    }
+  };
+
+  const changeKey = (value) => {
+    setKey(value);
+    // A new value invalidates the earlier result.
+    if (value.trim() !== lastChecked.current) {
+      checkRun.current++;
+      setTest("");
+    }
   };
 
   return (
@@ -343,7 +377,13 @@ const ConnectForm = ({ keyState, onConnected }) => {
         label={__("YouTube API key", "video-gallery-block")}
         value={key}
         placeholder="AIza…"
-        onChange={setKey}
+        onChange={changeKey}
+        onPaste={(e) => {
+          const input = e.target;
+          // The pasted text is in the field a moment later.
+          setTimeout(() => checkKey(input.value), 0);
+        }}
+        onBlur={(e) => checkKey(e.target.value)}
         onKeyDown={(e) => {
           if ("Enter" === e.key && key.trim() && !busy) {
             e.preventDefault();
@@ -370,6 +410,16 @@ const ConnectForm = ({ keyState, onConnected }) => {
         )}
       </Button>
 
+      {"checking" === test && (
+        <p className="vgbFeedHint">
+          <Spinner /> {__("Checking the key…", "video-gallery-block")}
+        </p>
+      )}
+      {"ok" === test && !error && (
+        <Notice status="success" isDismissible={false} className="vgbFeedNotice">
+          {__("Key works. Click Save key to finish.", "video-gallery-block")}
+        </Notice>
+      )}
       {error && (
         <Notice status="error" isDismissible={false} className="vgbFeedNotice">
           {error}

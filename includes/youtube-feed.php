@@ -515,9 +515,18 @@ add_action(
 							'default'           => '',
 							'sanitize_callback' => 'sanitize_text_field',
 						),
+						// Only test the key and say so, without saving it.
+						'check' => array(
+							'type'    => 'boolean',
+							'default' => false,
+						),
 					),
 					'callback'            => function ( WP_REST_Request $request ) {
 						$key = trim( (string) $request['key'] );
+
+						if ( '' === $key && $request['check'] ) {
+							return array( 'valid' => false );
+						}
 
 						if ( '' === $key ) {
 							delete_option( 'vidgalblk_youtube_api_key' );
@@ -539,6 +548,10 @@ add_action(
 						if ( is_wp_error( $test ) ) {
 							$test->add_data( array( 'status' => 400 ) );
 							return $test;
+						}
+
+						if ( $request['check'] ) {
+							return array( 'valid' => true );
 						}
 
 						update_option( 'vidgalblk_youtube_api_key', $key, false );

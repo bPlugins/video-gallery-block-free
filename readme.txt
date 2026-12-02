@@ -15,7 +15,7 @@ Show a YouTube channel, playlist or Vimeo videos as a gallery that updates itsel
 
 **Turn scattered YouTube and Vimeo videos into a beautiful, filterable gallery your visitors can browse and play in a lightbox – no code required.**
 
-**[Video Gallery Block](https://bplugins.com/products/video-gallery-block/)** | **[Pricing](https://bplugins.com/products/video-gallery-block/pricing/)** | **[Support](https://bplugins.com/support/)** | **[Demo](https://bblockswp.com/demo/video-gallery)**
+**[Video Gallery Block](https://bplugins.com/products/video-gallery-block/)** | **[Pricing](https://bplugins.com/products/video-gallery-block/pricing/)** | **[Docs](https://bplugins.com/docs/video-gallery-block/)** | **[Support](https://bplugins.com/support/)** | **[Demo](https://bblockswp.com/demo/video-gallery)**
 
 https://youtu.be/BqockphExRI
 
@@ -243,7 +243,7 @@ Yes. The gallery is fully responsive, and you can set different column counts pe
 Yes. The free version plays your own video files (MP4, WebM) as well as YouTube, Vimeo and Facebook. Use "Add from Media Library" to add many at once, or drag the files onto the gallery. Wistia videos are supported in most Pro blocks.
 
 = How do I get support? =
-Free users can use the WordPress.org support forum. Pro users receive priority email support.
+Free users can use the WordPress.org support forum. Pro users receive priority email support. Step by step guides are in the [documentation](https://bplugins.com/docs/video-gallery-block/).
 
 == Screenshots ==
 
@@ -343,7 +343,7 @@ Build Tools Used: Webpack, Babel, PostCSS, Gulp.
 
 == Changelog ==
 
-= 1.8.1 - 30 November 2026 =
+= 1.8.1 - 2 December 2026 =
 * Improvement: Clearer AI Setup screen under Dashboard > AI Setup. A "Use this" button picks the AI provider you want, a status line at the top shows whether AI is ready with a "Test connection" button, and the screen now says whether the MCP Adapter is installed and active.
 * Improvement: Edit with AI panel in the editor shows ready-made example prompts you can click, tells you that Ctrl+Enter previews the change, and the links in it are easier to tap on a phone.
 * Improvement: Better keyboard use and phone layout. You can reach every button of the AI Setup screen and the Edit with AI panel with the Tab key, the focus is clearly visible, and nothing overflows on small screens.
@@ -351,6 +351,8 @@ Build Tools Used: Webpack, Babel, PostCSS, Gulp.
 * Tweak: Updated translation template (.pot) for the new texts.
 * Security: Video thumbnails saved to your Media Library are now checked to be real pictures first. The YouTube refresh and upload date lookups in the editor are limited per hour, so they cannot be used to flood your site or your YouTube quota.
 * Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.
+* Improvement: AI Setup is now a step by step guide. You can install an AI provider, turn it on and paste your key on the same page, without leaving.
+
 
 = 1.8.0 - 17 November 2026 =
 * New: Edit with AI. Describe the gallery you want and preview the changes before you apply them, write titles for videos that have none, and sort videos into albums. It needs WordPress 7.0 or newer and an AI provider connected under Settings > Connectors; nothing happens until you press a button, and you can undo it.

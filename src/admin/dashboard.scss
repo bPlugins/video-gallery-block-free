@@ -314,3 +314,8 @@
 
 #wpcontent .bPlDashboardNav .navLink:focus-visible { outline: 2px solid var(--bpl-dashboard-primary-color); outline-offset: -2px; }
 #wpcontent .bPlDashboardHeader .bPlButton:focus-visible { outline: 2px solid var(--bpl-dashboard-primary-color); outline-offset: 2px; }
+
+// Welcome tab on a phone: the "Read Documentation" and "Watch Tutorial" buttons sit on
+// one nowrap row that is wider than the card, which pushed the page 2px sideways.
+// Let the row shrink to the card and wrap instead.
+#wpcontent [class*="docsActions"] { flex: 0 1 auto; flex-wrap: wrap; min-width: 0; max-width: 100%; }

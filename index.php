@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name: Video Gallery Block
- * Description: Display your videos as gallery in a professional way.
+ * Plugin URI: https://bplugins.com/
+ * Description: Create responsive video galleries with YouTube, Vimeo, albums, filters, and lightbox popups in Gutenberg.
  * Version: 1.8.1
- * Requires PHP: 7.4
  * Requires at least: 6.5
+ * Requires PHP: 7.4
  * Author: bPlugins
- * Author URI: https://bplugins.com
+ * Author URI: https://bplugins.com/
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: video-gallery-block
@@ -32,6 +33,7 @@ if (function_exists('vgb_fs')) {
 
     // Used by the block's server-side render; loaded before anything can render.
     require_once VIDGALBLK_DIR_PATH . '/includes/helpers.php';
+    require_once __DIR__ . '/includes/plugin-links.php';
 
     // YouTube / Vimeo channel and playlist auto-feed, and its editor endpoints.
     require_once VIDGALBLK_DIR_PATH . '/includes/youtube-feed.php';
@@ -52,6 +54,9 @@ if (function_exists('vgb_fs')) {
 
     // One polite, dismissible review request (admins only, after a week).
     require_once VIDGALBLK_DIR_PATH . '/includes/review-notice.php';
+
+    // Black Friday sale: its facts, its submenu page, and its page container.
+    require_once VIDGALBLK_DIR_PATH . '/includes/admin/Deal.php';
 
     // BFCM promotional banner and action link.
     require_once VIDGALBLK_DIR_PATH . '/includes/bfcm-notice.php';

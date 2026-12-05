@@ -56,6 +56,7 @@ const Edit = (props) => {
     url: feed.url,
     refresh: feed.refresh || 6,
     shorts: attributes.options?.shortsFilter,
+    pages: Math.min(20, Math.ceil((feed.count || 12) / 50)),
   });
   // "Number of videos" is applied here, so changing it is instant.
   const feedVideos = feedState.data?.videos?.slice(0, feed.count || 12);

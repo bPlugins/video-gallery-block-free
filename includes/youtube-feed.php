@@ -4,8 +4,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VIDGALBLK_FEED_MAX = 50;
+/** Videos on one page of the YouTube API, the most it gives per request. */
+const VIDGALBLK_FEED_PAGE = 50;
+
+/**
+ * Most videos read from one link: twenty API pages, so a refresh stays quick
+ * and well inside YouTube's daily quota. A bigger channel shows its newest.
+ */
+const VIDGALBLK_FEED_MAX = 1000;
 const VIDGALBLK_FEED_REFRESH_HOURS = array( 1, 6, 12, 24 );
+
+/** API pages needed to show $count videos. Only those are read. */
+function vidgalblk_feed_pages( $count ) {
+	return (int) max( 1, min( VIDGALBLK_FEED_MAX / VIDGALBLK_FEED_PAGE, ceil( (int) $count / VIDGALBLK_FEED_PAGE ) ) );
+}
 
 function vidgalblk_feed_api_key() {
 	if ( defined( 'VIDGALBLK_YOUTUBE_API_KEY' ) && VIDGALBLK_YOUTUBE_API_KEY ) {
@@ -148,7 +160,7 @@ function vidgalblk_feed_api( $endpoint, $query, $key = null ) {
 }
 
 
-function vidgalblk_feed_fetch( $url, $shorts ) {
+function vidgalblk_feed_fetch( $url, $shorts, $pages = 1 ) {
 	$parsed = vidgalblk_feed_parse_url( $url );
 	if ( is_wp_error( $parsed ) ) {
 		return $parsed;
@@ -207,22 +219,37 @@ function vidgalblk_feed_fetch( $url, $shorts ) {
 		$applied     = true;
 	}
 
-	$items = vidgalblk_feed_api(
-		'playlistItems',
-		array(
+	// Each page costs one quota unit. A later page failing keeps what the
+	// earlier ones gave rather than losing the lot.
+	$items = array( 'items' => array() );
+	$token = '';
+	$read  = 0;
+	do {
+		$query = array(
 			'part'       => 'snippet,contentDetails,status',
 			'playlistId' => $playlist_id,
-			'maxResults' => VIDGALBLK_FEED_MAX,
-		)
-	);
+			'maxResults' => VIDGALBLK_FEED_PAGE,
+		);
+		if ( '' !== $token ) {
+			$query['pageToken'] = $token;
+		}
 
-	// A channel with no Shorts (or only Shorts) has no such list at all.
-	if ( is_wp_error( $items ) && 'vidgalblk_feed_not_found' === $items->get_error_code() && 'channel' === $kind && $playlist_id !== $uploads ) {
-		$items = array( 'items' => array() );
-	}
-	if ( is_wp_error( $items ) ) {
-		return $items;
-	}
+		$page = vidgalblk_feed_api( 'playlistItems', $query );
+
+		if ( is_wp_error( $page ) ) {
+			if ( $read ) {
+				break;
+			}
+			// A channel with no Shorts (or only Shorts) has no such list at all.
+			if ( 'vidgalblk_feed_not_found' === $page->get_error_code() && 'channel' === $kind && $playlist_id !== $uploads ) {
+				break;
+			}
+			return $page;
+		}
+
+		$items['items'] = array_merge( $items['items'], (array) ( $page['items'] ?? array() ) );
+		$token          = (string) ( $page['nextPageToken'] ?? '' );
+	} while ( '' !== $token && ++$read < $pages );
 
 	$videos = array();
 	foreach ( (array) ( $items['items'] ?? array() ) as $item ) {
@@ -264,12 +291,13 @@ function vidgalblk_feed_fetch( $url, $shorts ) {
 }
 
 
-function vidgalblk_feed_cache_key( $url, $shorts ) {
-	return 'vidgalblk_feed_' . md5( trim( (string) $url ) . '|' . (string) $shorts );
+function vidgalblk_feed_cache_key( $url, $shorts, $pages = 1 ) {
+	// One page keeps the old key, so feeds cached before stay valid.
+	return 'vidgalblk_feed_' . md5( trim( (string) $url ) . '|' . (string) $shorts ) . ( $pages > 1 ? '_' . $pages : '' );
 }
 
 
-function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false ) {
+function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages = 1 ) {
 	$shorts  = in_array( $shorts, array( 'hide', 'only' ), true ) ? $shorts : 'all';
 	$parsed  = vidgalblk_feed_parse_url( $url );
 	// Only a YouTube channel has separate Shorts lists; anything else is one
@@ -277,8 +305,10 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false ) {
 	if ( is_wp_error( $parsed ) || ! empty( $parsed['provider'] ) || 'playlist' === $parsed['type'] ) {
 		$shorts = 'all';
 	}
+	// Vimeo always gives its whole list (three pages at most).
+	$pages   = is_array( $parsed ) && 'vimeo' === ( $parsed['provider'] ?? '' ) ? 1 : (int) max( 1, min( VIDGALBLK_FEED_MAX / VIDGALBLK_FEED_PAGE, (int) $pages ) );
 	$refresh = in_array( (int) $refresh, VIDGALBLK_FEED_REFRESH_HOURS, true ) ? (int) $refresh : 6;
-	$key     = vidgalblk_feed_cache_key( $url, $shorts );
+	$key     = vidgalblk_feed_cache_key( $url, $shorts, $pages );
 	$cached  = get_transient( $key );
 	$has     = is_array( $cached ) && isset( $cached['data'], $cached['time'] );
 
@@ -287,7 +317,7 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false ) {
 			return $cached['data'] + array( 'fetchedAt' => (int) $cached['time'] );
 		}
 
-		$args = array( (string) $url, $shorts, $refresh );
+		$args = array( (string) $url, $shorts, $refresh, $pages );
 		if ( ! wp_next_scheduled( 'vidgalblk_refresh_feed', $args ) ) {
 			wp_schedule_single_event( time(), 'vidgalblk_refresh_feed', $args );
 		}
@@ -295,7 +325,7 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false ) {
 		return $cached['data'] + array( 'fetchedAt' => (int) $cached['time'] );
 	}
 
-	$data = vidgalblk_feed_fetch( $url, $shorts );
+	$data = vidgalblk_feed_fetch( $url, $shorts, $pages );
 
 	if ( is_wp_error( $data ) ) {
 		do_action( 'vidgalblk_feed_fetch_failed', $data, (string) $url );
@@ -322,11 +352,12 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false ) {
 
 add_action(
 	'vidgalblk_refresh_feed',
-	function ( $url, $shorts, $refresh ) {
-		vidgalblk_feed_get( $url, $shorts, $refresh, true );
+	// Events scheduled before pages existed have three arguments.
+	function ( $url, $shorts, $refresh, $pages = 1 ) {
+		vidgalblk_feed_get( $url, $shorts, $refresh, true, $pages );
 	},
 	10,
-	3
+	4
 );
 
 function vidgalblk_feed_video_owner( $url ) {
@@ -387,17 +418,18 @@ function vidgalblk_feed_videos_for_block( $attributes ) {
 		return null;
 	}
 
+	$count  = max( 1, min( VIDGALBLK_FEED_MAX, (int) ( $feed['count'] ?? 12 ) ) );
 	$result = vidgalblk_feed_get(
 		$feed['url'],
 		$attributes['options']['shortsFilter'] ?? 'all',
-		$feed['refresh'] ?? 6
+		$feed['refresh'] ?? 6,
+		false,
+		vidgalblk_feed_pages( $count )
 	);
 
 	if ( is_wp_error( $result ) ) {
 		return array();
 	}
-
-	$count = max( 1, min( VIDGALBLK_FEED_MAX, (int) ( $feed['count'] ?? 12 ) ) );
 
 	return array_slice( $result['videos'], 0, $count );
 }
@@ -436,19 +468,26 @@ add_action(
 						'type'    => 'boolean',
 						'default' => false,
 					),
+					'pages'    => array(
+						'type'    => 'integer',
+						'default' => 1,
+						'minimum' => 1,
+						'maximum' => VIDGALBLK_FEED_MAX / VIDGALBLK_FEED_PAGE,
+					),
 				),
 				'callback'            => function ( WP_REST_Request $request ) {
 					// A forced refresh goes straight to YouTube and spends the site's API quota.
 					if ( $request['force'] && function_exists( 'vidgalblk_throttled' ) && vidgalblk_throttled( 'feed_force', 30 ) ) {
 						return new WP_Error( 'vidgalblk_rate', __( 'Too many refreshes. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
 					}
-					// The full list (up to 50): the editor applies "Number of videos" itself,
-					// so moving that slider is instant.
+					// Whole pages of 50: the editor applies "Number of videos" itself,
+					// so moving that slider is instant until it needs another page.
 					$result = vidgalblk_feed_get(
 						$request['url'],
 						$request['shorts'],
 						$request['refresh'],
-						$request['force']
+						$request['force'],
+						$request['pages']
 					);
 
 					if ( is_wp_error( $result ) ) {
@@ -473,7 +512,7 @@ add_action(
 					if ( $request['allModes'] && ! empty( $result['shortsApplied'] ) ) {
 						$modes = array();
 						foreach ( array( 'all', 'hide', 'only' ) as $mode ) {
-							$list           = $mode === $request['shorts'] ? $result : vidgalblk_feed_get( $request['url'], $mode, $request['refresh'] );
+							$list           = $mode === $request['shorts'] ? $result : vidgalblk_feed_get( $request['url'], $mode, $request['refresh'], false, $request['pages'] );
 							$modes[ $mode ] = is_wp_error( $list ) ? null : $list['videos'];
 						}
 						$result['modes'] = $modes;

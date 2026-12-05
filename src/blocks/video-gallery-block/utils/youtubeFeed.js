@@ -74,19 +74,22 @@ export const useYoutubeKey = (active) => {
  * @param {string}  args.url     Channel or playlist link.
  * @param {number}  args.refresh Hours between refreshes.
  * @param {string}  args.shorts  'all' | 'hide' | 'only'.
+ * @param {number}  args.pages   Pages of 50 to read (YouTube).
  *
  * Settings change the preview without asking the server again wherever that
  * can be avoided, because every request costs a round trip (several seconds on
  * a slow host):
- * - "Number of videos": the server always returns the whole list (up to 50)
- *   and the caller shows the newest N.
+ * - "Number of videos": the server returns whole pages of 50 and the caller
+ *   shows the newest N; only a number past the last page asks again.
  * - The Shorts setting: after a channel first loads, one background request
  *   brings all three lists (all, videos only, Shorts only), kept here by link,
  *   so switching between them is immediate. A playlist (or Vimeo) has one list whatever
  *   the setting, so it is kept for all three straight away.
  */
-export const useYoutubeFeed = ({ enabled, url, refresh, shorts }) => {
+export const useYoutubeFeed = ({ enabled, url, refresh, shorts, pages = 1 }) => {
   const mode = shorts || "all";
+  // Lists are kept per link and page count.
+  const listKey = url ? `${url}|${pages}` : url;
   const [state, setState] = useState({ status: "idle" });
   // Guards against a slow answer for an old link or setting landing late.
   const requestRef = useRef(0);
@@ -100,15 +103,16 @@ export const useYoutubeFeed = ({ enabled, url, refresh, shorts }) => {
     Object.assign(listsRef.current.byMode, byMode);
   };
 
-  const fetchAllModes = (forUrl) => {
-    if (listsRef.current.url !== forUrl || listsRef.current.allRequested) return;
+  const fetchAllModes = (forKey) => {
+    if (listsRef.current.url !== forKey || listsRef.current.allRequested) return;
     listsRef.current.allRequested = true;
 
     apiFetch({
       path: addQueryArgs("/vidgalblk/v1/youtube-feed", {
-        url: forUrl,
+        url,
         refresh,
         shorts: mode,
+        pages,
         allModes: true,
       }),
     })
@@ -117,11 +121,11 @@ export const useYoutubeFeed = ({ enabled, url, refresh, shorts }) => {
         Object.entries(response?.modes || {}).forEach(([key, videos]) => {
           if (Array.isArray(videos)) byMode[key] = { ...response, videos };
         });
-        remember(forUrl, byMode);
+        remember(forKey, byMode);
       })
       .catch(() => {
         // Only a speed-up; a normal request still happens on switching.
-        if (listsRef.current.url === forUrl) listsRef.current.allRequested = false;
+        if (listsRef.current.url === forKey) listsRef.current.allRequested = false;
       });
   };
 
@@ -144,19 +148,20 @@ export const useYoutubeFeed = ({ enabled, url, refresh, shorts }) => {
           url,
           refresh,
           shorts: mode,
+          pages,
           force,
         }),
       })
         .then((data) => {
           if (request !== requestRef.current) return;
           remember(
-            url,
+            listKey,
             data?.shortsApplied
               ? { [mode]: data }
               : { all: data, hide: data, only: data },
           );
           setState({ status: "ready", data });
-          if (data?.shortsApplied) fetchAllModes(url);
+          if (data?.shortsApplied) fetchAllModes(listKey);
         })
         .catch((error) => {
           if (request !== requestRef.current) return;
@@ -168,13 +173,13 @@ export const useYoutubeFeed = ({ enabled, url, refresh, shorts }) => {
           });
         });
     },
-    [enabled, url, refresh, mode],
+    [enabled, url, refresh, mode, pages],
   );
 
   useEffect(() => {
     // Already in hand: show it now, and drop any answer still on its way.
     const known =
-      enabled && url && listsRef.current.url === url
+      enabled && url && listsRef.current.url === listKey
         ? listsRef.current.byMode[mode]
         : null;
     if (known) {

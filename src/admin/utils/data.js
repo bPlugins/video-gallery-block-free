@@ -12,6 +12,7 @@ export const dashboardInfo = (info) => {
     restUrl,
     uninstallNonce,
     deleteDataOnUninstall,
+    logo = "",
   } = info;
 
   return {
@@ -29,8 +30,7 @@ export const dashboardInfo = (info) => {
     allBlocks: blocks,
     displayOurPlugins: true,
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon.svg?rev=3623385`,
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
+      logo,
       thumbnail: videoGalleryBanner,
     },
     pages: {

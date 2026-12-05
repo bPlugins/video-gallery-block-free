@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T11:09:21+00:00\n"
+"POT-Creation-Date: 2026-12-05T03:25:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -249,7 +249,7 @@ msgid "Video order"
 msgstr ""
 
 #: includes/ai-assistant.php:330
-#: includes/patterns.php:115
+#: includes/patterns.php:134
 msgid "All videos"
 msgstr ""
 
@@ -574,219 +574,219 @@ msgstr[1] ""
 msgid "Just now"
 msgstr ""
 
-#: includes/patterns.php:83
+#: includes/patterns.php:102
 msgid "Video Galleries"
 msgstr ""
 
-#: includes/patterns.php:90
+#: includes/patterns.php:109
 msgid "Tutorials"
 msgstr ""
 
-#: includes/patterns.php:91
+#: includes/patterns.php:110
 msgid "Customer stories"
 msgstr ""
 
-#: includes/patterns.php:92
+#: includes/patterns.php:111
 msgid "Product demos"
 msgstr ""
 
-#: includes/patterns.php:96
+#: includes/patterns.php:115
 msgid "Video gallery with album filters"
 msgstr ""
 
-#: includes/patterns.php:97
+#: includes/patterns.php:116
 msgid "A three-column gallery with a working filter bar above it, grouped into three albums."
 msgstr ""
 
-#: includes/patterns.php:100
+#: includes/patterns.php:119
 msgid "Watch how it works"
 msgstr ""
 
-#: includes/patterns.php:101
+#: includes/patterns.php:120
 msgid "Short walkthroughs, real customer stories and a look at the product itself. Filter to whatever you came for."
 msgstr ""
 
-#: includes/patterns.php:107
+#: includes/patterns.php:126
 msgid "Getting started in five minutes"
 msgstr ""
 
-#: includes/patterns.php:108
+#: includes/patterns.php:127
 msgid "Building your first gallery"
 msgstr ""
 
-#: includes/patterns.php:109
+#: includes/patterns.php:128
 msgid "How Northwind cut load time in half"
 msgstr ""
 
-#: includes/patterns.php:110
+#: includes/patterns.php:129
 msgid "Latitude Studio on switching over"
 msgstr ""
 
-#: includes/patterns.php:111
+#: includes/patterns.php:130
 msgid "The editor, end to end"
 msgstr ""
 
-#: includes/patterns.php:112
+#: includes/patterns.php:131
 msgid "Filters, albums and the lightbox"
 msgstr ""
 
-#: includes/patterns.php:125
+#: includes/patterns.php:144
 msgid "Module 1 — Basics"
 msgstr ""
 
-#: includes/patterns.php:126
+#: includes/patterns.php:145
 msgid "Module 2 — Layouts"
 msgstr ""
 
-#: includes/patterns.php:130
+#: includes/patterns.php:149
 msgid "Course video library"
 msgstr ""
 
-#: includes/patterns.php:131
+#: includes/patterns.php:150
 msgid "A four-column lesson library filtered by module, for a course or documentation page."
 msgstr ""
 
-#: includes/patterns.php:134
+#: includes/patterns.php:153
 msgid "Lesson library"
 msgstr ""
 
-#: includes/patterns.php:140
+#: includes/patterns.php:159
 msgid "1.1 Installing the plugin"
 msgstr ""
 
-#: includes/patterns.php:141
+#: includes/patterns.php:160
 msgid "1.2 Your first block"
 msgstr ""
 
-#: includes/patterns.php:142
+#: includes/patterns.php:161
 msgid "1.3 Saving and reusing"
 msgstr ""
 
-#: includes/patterns.php:143
+#: includes/patterns.php:162
 msgid "2.1 Columns and spacing"
 msgstr ""
 
-#: includes/patterns.php:144
+#: includes/patterns.php:163
 msgid "2.2 Captions and posters"
 msgstr ""
 
-#: includes/patterns.php:145
+#: includes/patterns.php:164
 msgid "2.3 Albums and filtering"
 msgstr ""
 
-#: includes/patterns.php:146
+#: includes/patterns.php:165
 msgid "2.4 The lightbox"
 msgstr ""
 
-#: includes/patterns.php:147
+#: includes/patterns.php:166
 msgid "2.5 Going live"
 msgstr ""
 
-#: includes/patterns.php:153
+#: includes/patterns.php:172
 msgid "All lessons"
 msgstr ""
 
-#: includes/patterns.php:163
+#: includes/patterns.php:182
 msgid "Product demo showcase"
 msgstr ""
 
-#: includes/patterns.php:164
+#: includes/patterns.php:183
 msgid "Three large tiles for a landing page, with no filter bar and taller thumbnails."
 msgstr ""
 
-#: includes/patterns.php:167
+#: includes/patterns.php:186
 msgid "See it in action"
 msgstr ""
 
-#: includes/patterns.php:168
+#: includes/patterns.php:187
 msgid "Three minutes each. No sign-up, no sales call first."
 msgstr ""
 
-#: includes/patterns.php:173
+#: includes/patterns.php:192
 msgid "Set up a gallery"
 msgstr ""
 
-#: includes/patterns.php:174
+#: includes/patterns.php:193
 msgid "Organise with albums"
 msgstr ""
 
-#: includes/patterns.php:175
+#: includes/patterns.php:194
 msgid "Publish and measure"
 msgstr ""
 
-#: includes/patterns.php:189
+#: includes/patterns.php:208
 msgid "Customer video stories"
 msgstr ""
 
-#: includes/patterns.php:190
+#: includes/patterns.php:209
 msgid "Video testimonials in three columns, captioned with who is speaking."
 msgstr ""
 
-#: includes/patterns.php:193
+#: includes/patterns.php:212
 msgid "In their own words"
 msgstr ""
 
-#: includes/patterns.php:198
+#: includes/patterns.php:217
 msgid "Sarah Jenkins — Northwind"
 msgstr ""
 
-#: includes/patterns.php:199
+#: includes/patterns.php:218
 msgid "Michael Chang — Latitude Studio"
 msgstr ""
 
-#: includes/patterns.php:200
+#: includes/patterns.php:219
 msgid "Emily Watson — Meridian"
 msgstr ""
 
-#: includes/patterns.php:214
+#: includes/patterns.php:233
 msgid "Portfolio showreel wall"
 msgstr ""
 
-#: includes/patterns.php:215
+#: includes/patterns.php:234
 msgid "A dense four-column wall with tight gaps and no captions on the thumbnails, for a portfolio or reel."
 msgstr ""
 
-#: includes/patterns.php:221
+#: includes/patterns.php:240
 msgid "Aurora — title sequence"
 msgstr ""
 
-#: includes/patterns.php:222
+#: includes/patterns.php:241
 msgid "Meridian — brand film"
 msgstr ""
 
-#: includes/patterns.php:223
+#: includes/patterns.php:242
 msgid "Northwind — product spot"
 msgstr ""
 
-#: includes/patterns.php:224
+#: includes/patterns.php:243
 msgid "Latitude — case study"
 msgstr ""
 
-#: includes/patterns.php:225
+#: includes/patterns.php:244
 msgid "Harbour — documentary cut"
 msgstr ""
 
-#: includes/patterns.php:226
+#: includes/patterns.php:245
 msgid "Sable — motion tests"
 msgstr ""
 
-#: includes/patterns.php:227
+#: includes/patterns.php:246
 msgid "Foundry — launch reel"
 msgstr ""
 
-#: includes/patterns.php:228
+#: includes/patterns.php:247
 msgid "Kestrel — short"
 msgstr ""
 
-#: includes/patterns.php:250
+#: includes/patterns.php:269
 msgid "video"
 msgstr ""
 
-#: includes/patterns.php:251
+#: includes/patterns.php:270
 msgid "video gallery"
 msgstr ""
 
-#: includes/patterns.php:252
+#: includes/patterns.php:271
 msgid "video galleries"
 msgstr ""
 
@@ -951,64 +951,64 @@ msgstr ""
 msgid "Vimeo sent something we could not read. Please try again later."
 msgstr ""
 
-#: includes/youtube-feed.php:22
+#: includes/youtube-feed.php:34
 msgid "Paste a YouTube or Vimeo channel or playlist link."
 msgstr ""
 
-#: includes/youtube-feed.php:49
+#: includes/youtube-feed.php:61
 msgid "That is not a YouTube or Vimeo link. Paste a channel link (youtube.com/@name, vimeo.com/name) or a playlist / showcase link."
 msgstr ""
 
-#: includes/youtube-feed.php:72
+#: includes/youtube-feed.php:84
 msgid "This is a link to one video, not a list. Paste the channel link (youtube.com/@name) or a playlist link (…/playlist?list=…) instead."
 msgstr ""
 
-#: includes/youtube-feed.php:75
+#: includes/youtube-feed.php:87
 msgid "That does not look like a YouTube channel or playlist link."
 msgstr ""
 
-#: includes/youtube-feed.php:83
+#: includes/youtube-feed.php:95
 msgid "Connect YouTube first: add your free API key in the block settings."
 msgstr ""
 
-#: includes/youtube-feed.php:100
+#: includes/youtube-feed.php:112
 msgid "Your site could not reach YouTube just now. Please try again in a minute."
 msgstr ""
 
-#: includes/youtube-feed.php:125
+#: includes/youtube-feed.php:137
 msgid "This API key is not valid. Copy it again from Google Cloud -- it starts with \"AIza\"."
 msgstr ""
 
-#: includes/youtube-feed.php:128
+#: includes/youtube-feed.php:140
 msgid "The key works, but \"YouTube Data API v3\" is not turned on for its Google Cloud project. Open step 2 in the block settings, click Enable, wait a minute, and try again."
 msgstr ""
 
-#: includes/youtube-feed.php:131
+#: includes/youtube-feed.php:143
 msgid "This key has a restriction that blocks your site. In Google Cloud, open the key and set \"Application restrictions\" to None. Limiting it to \"YouTube Data API v3\" under API restrictions is fine."
 msgstr ""
 
-#: includes/youtube-feed.php:134
+#: includes/youtube-feed.php:146
 msgid "This key's free daily YouTube quota is used up. Videos already shown stay up; new ones appear after the quota resets (midnight, Pacific time)."
 msgstr ""
 
-#: includes/youtube-feed.php:137
+#: includes/youtube-feed.php:149
 msgid "We could not find that channel or playlist. Check that the link opens on YouTube and that the playlist is public or unlisted."
 msgstr ""
 
 #. translators: %s: error message from YouTube.
-#: includes/youtube-feed.php:144
+#: includes/youtube-feed.php:156
 msgid "YouTube answered with an error: %s"
 msgstr ""
 
-#: includes/youtube-feed.php:169
+#: includes/youtube-feed.php:181
 msgid "We could not find that playlist. Check that it is public or unlisted, not private."
 msgstr ""
 
-#: includes/youtube-feed.php:194
+#: includes/youtube-feed.php:206
 msgid "We could not find that channel. Open it on YouTube and copy the link from the address bar."
 msgstr ""
 
-#: includes/youtube-feed.php:443
+#: includes/youtube-feed.php:481
 msgid "Too many refreshes. Please wait a little and try again."
 msgstr ""
 
@@ -2631,7 +2631,7 @@ msgid "Number of videos"
 msgstr ""
 
 #: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "The newest videos first. Up to 50."
+msgid "The newest videos first. Up to 1,000 for YouTube; Vimeo gives up to 60."
 msgstr ""
 
 #: build/blocks/index.js build/blocks/video-gallery-block/index.js

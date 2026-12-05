@@ -288,20 +288,20 @@ Free users can use the WordPress.org support forum. Pro users receive priority e
 
 == External Services ==
 
-This plugin connects to the services below only to show the videos you add. Nothing is sent until you add a video or feed from that site, or a visitor plays one.
+Nothing is sent anywhere when you install or activate the plugin. The admin fonts, icon and sample video ship with the plugin. The services below are contacted only to show the videos you add, or when you open a dashboard page that needs one.
 
 = YouTube (Google) =
-* **YouTube Data API** (`https://www.googleapis.com/youtube/v3/`): used only for a YouTube channel or playlist feed, and for "Show upload time". Your site's server sends the channel or playlist ID (or the video IDs), your own API key and your site's address, when the feed refreshes on the schedule you chose or when you click Check now.
+* **YouTube Data API** (`https://www.googleapis.com/youtube/v3/`): used only for a YouTube channel or playlist feed, and for "Show upload time". Your site's server sends the channel or playlist ID (or the video IDs), your own API key and your site's address, when the feed refreshes on the schedule you chose or when you click Check now. When you paste an API key, your server sends it once to check that it works.
 * **YouTube oEmbed** (`https://www.youtube.com/oembed`): when you paste a single video's link as a feed, your server sends that link to find the video's channel and offer it instead.
 * **Thumbnails** (`https://img.youtube.com`, `https://i.ytimg.com`): your server downloads a video's thumbnail by its video ID and saves it to your Media Library, so visitors load it from your site. Until it is saved, and in the editor, it loads from YouTube.
 * **Player** (`https://www.youtube-nocookie.com`, `https://www.youtube.com`): when a visitor plays a YouTube video, the player loads from YouTube with the video ID, and YouTube receives the visitor's IP address and browser details. With the GDPR option on, nothing loads until the visitor agrees.
-* Terms: [YouTube Terms of Service](https://www.youtube.com/t/terms), [YouTube API Services Terms](https://developers.google.com/youtube/terms/api-services-terms-of-service). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
+* Terms: [YouTube Terms of Service](https://www.youtube.com/t/terms), [YouTube API Services Terms](https://developers.google.com/youtube/terms/api-services-terms-of-service), [YouTube API Developer Policies](https://developers.google.com/youtube/terms/developer-policies). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Vimeo =
 * **Vimeo API and feeds** (`https://vimeo.com/api/v2/`, `https://vimeo.com/.../videos/rss`): used only for a Vimeo feed. Your server sends the profile, channel, group or showcase name when the feed refreshes or when you click Check now.
 * **Vimeo oEmbed** (`https://vimeo.com/api/oembed.json`): your server sends a Vimeo video link to get its thumbnail and upload date.
 * **Thumbnails and player** (`https://i.vimeocdn.com`, `https://player.vimeo.com`): thumbnails are saved to your Media Library the same way; when a visitor plays a Vimeo video, the player loads from Vimeo with the video ID (with "do not track" on), and Vimeo receives the visitor's IP address and browser details.
-* Terms: [Vimeo Terms of Service](https://vimeo.com/terms). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
+* Terms: [Vimeo Terms of Service](https://vimeo.com/terms), [Vimeo API Terms](https://vimeo.com/legal/service-terms/api). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
 
 = Facebook (Meta) =
 * **Video player** (`https://www.facebook.com/plugins/video.php`): only for Facebook videos you add. When a visitor plays one, the player loads from Facebook with the video's link, and Facebook receives the visitor's IP address and browser details.
@@ -314,6 +314,11 @@ This plugin connects to the services below only to show the videos you add. Noth
 = AI provider =
 * **AI provider you connect (optional).** The Edit with AI panel sends your request to the AI provider you connected in WordPress (Settings > Connectors), through WordPress's own AI client, and only when you press a button. What is sent: the text you typed, the gallery's current settings and, for titles and albums, the video links, file names and titles. Please see the terms of service and privacy policy of the provider you chose.
 
+= Plugin dashboard (Help & Demos) =
+These are contacted by your browser, only while you have that dashboard page open. No data about your site is sent. The bPlugins, WordPress.org and Freemius APIs the dashboard uses are listed under Third-Party Libraries below.
+* **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page loads in a frame from bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
+
 == Source Code ==
 
 The non-minified source code for this plugin is available on our public repository:
@@ -324,6 +329,7 @@ The non-minified source code for this plugin is available on our public reposito
 This plugin uses the following third-party libraries:
 
 * [plyr](https://github.com/sampotts/plyr) - MIT License (bundled at `public/js/plyr.js`, powers the video player UI).
+* [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fight](https://studio.blender.org/films/sprite-fight/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 = bpl-tools =
@@ -345,7 +351,6 @@ As the external service functionality is handled by bpl-tools as a third-party l
 * Service URL: https://api.wordpress.org/plugins/info/1.2/
 * Purpose: The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
 * Data Sent: Plugin slugs and author name; no personal or site data is collected.
-* Terms of Service: https://wordpress.org/about/tos/
 * Privacy Policy: https://wordpress.org/about/privacy/
 
 = Freemius API =

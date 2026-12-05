@@ -28,19 +28,32 @@ class VidGalBlk_Abilities {
 		);
 	}
 
-	/** The block names a gallery can have in a post. */
-	private static function block_prefixes() {
-		$prefixes = array( 'vgb/video-gallery' );
-		return $prefixes;
-	}
+	/** The block name a gallery has in a post. */
+	const BLOCK_PREFIX = 'vgb/video-gallery';
 
 	private static function is_gallery_block( $name ) {
-		foreach ( self::block_prefixes() as $prefix ) {
-			if ( 0 === strpos( (string) $name, $prefix ) ) {
-				return true;
-			}
-		}
-		return false;
+		return 0 === strpos( (string) $name, self::BLOCK_PREFIX );
+	}
+
+	/**
+	 * IDs of the newest posts that hold a gallery block, newest first.
+	 *
+	 * @param int $limit How many to read.
+	 * @return int[]
+	 */
+	private static function gallery_post_ids( $limit ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a content search no WP_Query argument covers; read only, per request.
+		$ids = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT ID FROM {$wpdb->posts} WHERE post_status NOT IN ('trash','auto-draft','inherit') AND post_type NOT IN ('revision','nav_menu_item') AND post_content LIKE %s ORDER BY post_modified DESC LIMIT %d",
+				'%' . $wpdb->esc_like( '<!-- wp:' . self::BLOCK_PREFIX ) . '%',
+				(int) $limit
+			)
+		);
+
+		return array_map( 'intval', (array) $ids );
 	}
 
 	private static function readonly_meta() {
@@ -247,27 +260,13 @@ class VidGalBlk_Abilities {
 	}
 
 	public static function list_galleries( $input = array() ) {
-		global $wpdb;
-
 		$limit = is_array( $input ) && isset( $input['limit'] ) ? max( 1, min( self::MAX_LIST, (int) $input['limit'] ) ) : 20;
 
-		$likes = array();
-		$args  = array();
-		foreach ( self::block_prefixes() as $prefix ) {
-			$likes[] = 'post_content LIKE %s';
-			$args[]  = '%' . $wpdb->esc_like( '<!-- wp:' . $prefix ) . '%';
-		}
-		$args[] = $limit * 3; // Read a few extra: some pages may not be editable by this user.
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts} WHERE post_status NOT IN ('trash','auto-draft','inherit') AND post_type NOT IN ('revision','nav_menu_item') AND (" . implode( ' OR ', $likes ) . ') ORDER BY post_modified DESC LIMIT %d', 
-				$args
-			)
-		);
+		// Read a few extra: some pages may not be editable by this user.
+		$ids = self::gallery_post_ids( $limit * 3 );
 
 		$out = array();
-		foreach ( (array) $ids as $id ) {
-			$id = (int) $id;
+		foreach ( $ids as $id ) {
 			if ( ! current_user_can( 'edit_post', $id ) ) {
 				continue;
 			}
@@ -290,8 +289,6 @@ class VidGalBlk_Abilities {
 	}
 
 	public static function find_video( $input = array() ) {
-		global $wpdb;
-
 		$needle = is_array( $input ) && isset( $input['search'] ) ? trim( wp_strip_all_tags( (string) $input['search'] ) ) : '';
 		if ( mb_strlen( $needle ) < 2 ) {
 			return new WP_Error( 'video_gallery_bad_search', __( 'Give at least two characters to search for.', 'video-gallery-block' ) );
@@ -300,25 +297,10 @@ class VidGalBlk_Abilities {
 
 		// The block comment is where the videos live, so look at the newest pages that have one and match in PHP
 		// (the saved link has escaped slashes, which a LIKE on the text would miss).
-		$likes = array();
-		$args  = array();
-		foreach ( self::block_prefixes() as $prefix ) {
-			$likes[] = 'post_content LIKE %s';
-			$args[]  = '%' . $wpdb->esc_like( '<!-- wp:' . $prefix ) . '%';
-		}
-		$args[] = 200;
-
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
-		$ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts} WHERE post_status NOT IN ('trash','auto-draft','inherit') AND post_type NOT IN ('revision','nav_menu_item') AND (" . implode( ' OR ', $likes ) . ') ORDER BY post_modified DESC LIMIT %d', // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				$args
-			)
-		);
+		$ids = self::gallery_post_ids( 200 );
 
 		$out = array();
-		foreach ( (array) $ids as $id ) {
-			$id   = (int) $id;
+		foreach ( $ids as $id ) {
 			$post = current_user_can( 'edit_post', $id ) ? get_post( $id ) : null;
 			if ( ! $post ) {
 				continue;

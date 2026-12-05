@@ -630,9 +630,9 @@ const FeedSource = ({ attributes, setAttributes, keyState, feedState }) => {
           label={__("Number of videos", "video-gallery-block")}
           value={feed.count}
           min={1}
-          max={50}
+          max={1000}
           onChange={(count) => updateFeed({ count: count || 12 })}
-          help={__("The newest videos first. Up to 50.", "video-gallery-block")}
+          help={__("The newest videos first. Up to 1,000 for YouTube; Vimeo gives up to 60.", "video-gallery-block")}
           __nextHasNoMarginBottom
         />
 

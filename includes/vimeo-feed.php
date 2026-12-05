@@ -163,9 +163,6 @@ function vidgalblk_vimeo_feed_rss( $parsed ) {
 		}
 
 		$videos[] = vidgalblk_vimeo_feed_video( $m[1], (string) $item->title, $time, $thumbnail, $extra );
-		if ( count( $videos ) >= VIDGALBLK_FEED_MAX ) {
-			break;
-		}
 	}
 
 	// "Vimeo / Name's videos" -> "Name's videos" is close enough as a title.
@@ -209,7 +206,7 @@ function vidgalblk_vimeo_feed_fetch( $parsed ) {
 	}
 
 	$items = $list;
-	for ( $page = 2; $page <= 3 && count( $list ) >= VIDGALBLK_VIMEO_PAGE && count( $items ) < VIDGALBLK_FEED_MAX; $page++ ) {
+	for ( $page = 2; $page <= 3 && count( $list ) >= VIDGALBLK_VIMEO_PAGE; $page++ ) {
 		$list = vidgalblk_vimeo_feed_api( $base . '/videos', array( 'page' => $page ) );
 		if ( is_wp_error( $list ) || ! $list ) {
 			break;
@@ -236,9 +233,6 @@ function vidgalblk_vimeo_feed_fetch( $parsed ) {
 				'channelUrl' => $item['user_url'] ?? '',
 			)
 		);
-		if ( count( $videos ) >= VIDGALBLK_FEED_MAX ) {
-			break;
-		}
 	}
 
 	// The name, for the editor's status line; a feed works without it.

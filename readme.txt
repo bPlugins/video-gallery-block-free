@@ -91,7 +91,7 @@ https://youtu.be/mtPZe8Uxd8s
 - **Video details** [Video Gallery]: Free shows the channel name — Pro adds **view counts and like counts**.
 - **Playback** [Video Gallery]: Free has the lightbox and play in place — Pro adds **preview on hover** and **actions when a video ends** (next video, replay or your own button).
 - **Live streams** [Video Gallery]: Pro only — **LIVE and Upcoming badges**, live streams first, and a live player above the gallery.
-- **Channel feeds** [Video Gallery]: Free shows 1 YouTube or Vimeo channel or playlist, up to 50 videos — Pro merges **up to 10 channels or playlists**, shows **up to 1,000 videos** or a whole channel, and adds Live, Search and chosen-videos feeds and title keyword filters.
+- **Channel feeds** [Video Gallery]: Free shows 1 YouTube or Vimeo channel or playlist — Pro merges **up to 10 channels or playlists** in one gallery, and adds Live, Search and chosen-videos feeds and title keyword filters.
 - **Channel feeds in other blocks** [20 Pro blocks]: Pro only. Up to 100 videos, merged channels and keyword filters in 20 more blocks, such as Lightbox Video Gallery, Masonry Video Grid, Video Slider and Video Playlist Gallery. Video Curriculum Accordion makes one section per playlist, and Video Tabs Gallery one tab per playlist.
 - **Choice of player** [20 Pro blocks]: Pro only. Play YouTube and Vimeo in the bPlugins player or with their own controls, site-wide, in 20 Pro blocks such as Masonry Video Grid, Video Bento Grid and Video Map Gallery.
 - **Video sources:** Free plays YouTube, Vimeo, Facebook and your own files in Video Gallery. Pro adds **Wistia** in 24 Pro blocks, such as Lightbox Video Gallery, Video Slider and Video Playlist Gallery.
@@ -180,7 +180,7 @@ Video Gallery Block helps you create responsive video galleries, YouTube galleri
 Yes. The free version supports YouTube videos and lets you organize them into responsive video gallery layouts.
 
 = How do I show my latest YouTube videos automatically in WordPress? =
-In the block's **Video source** panel choose **YouTube / Vimeo**, paste your channel or playlist link and pick how often to check (every hour up to once a day). New uploads then appear on their own. You can also click **Check now**. In Pro you can merge up to 10 channels or playlists, show up to 1,000 videos or a whole channel, and filter by title keywords.
+In the block's **Video source** panel choose **YouTube / Vimeo**, paste your channel or playlist link and pick how often to check (every hour up to once a day). New uploads then appear on their own. You can also click **Check now**. One feed shows up to 1,000 YouTube videos; Vimeo gives up to 60. In Pro you can merge up to 10 channels or playlists and filter by title keywords.
 
 = Do I need a YouTube API key? =
 For a YouTube channel or playlist feed, yes: a free YouTube Data API key, set up once. The sidebar walks you through it step by step. Vimeo feeds need no key at all. Adding single videos by link, or many at once with Bulk Import, needs no key for either site.
@@ -222,7 +222,7 @@ Yes. Video Gallery Block works directly inside the WordPress Gutenberg editor wi
 Yes. The free version includes responsive video galleries, YouTube, Vimeo and Facebook support, your own video files, YouTube and Vimeo channel feeds that update by themselves, albums, filters, thumbnails, captions, lightbox video popups, video SEO markup and GDPR consent. A Pro version is available with advanced layouts and features.
 
 = What extra features are included in Pro? =
-Pro adds 31 more video blocks (sliders, carousels, masonry, playlists, Shorts reels, course accordions and more), Grid / Cards / List / Showcase layouts, title position and length, live streams, view and like counts, preview on hover, actions when a video ends, more channels and up to 1,000 videos in one feed, channel feeds in 20 more blocks, GDPR consent in every block, a choice of video player, Wistia videos in most Pro blocks, and advanced typography controls.
+Pro adds 31 more video blocks (sliders, carousels, masonry, playlists, Shorts reels, course accordions and more), Grid / Cards / List / Showcase layouts, title position and length, live streams, view and like counts, preview on hover, actions when a video ends, up to 10 channels merged in one feed, channel feeds in 20 more blocks, GDPR consent in every block, a choice of video player, Wistia videos in most Pro blocks, and advanced typography controls.
 
 = Will the gallery slow down my site? =
 No. Scripts load only when the block is used, and videos load their data only when played, reducing bandwidth and CPU usage while keeping scrolling smooth.
@@ -288,6 +288,30 @@ Free users can use the WordPress.org support forum. Pro users receive priority e
 
 == External Services ==
 
+This plugin connects to the services below only to show the videos you add. Nothing is sent until you add a video or feed from that site, or a visitor plays one.
+
+= YouTube (Google) =
+* **YouTube Data API** (`https://www.googleapis.com/youtube/v3/`): used only for a YouTube channel or playlist feed, and for "Show upload time". Your site's server sends the channel or playlist ID (or the video IDs), your own API key and your site's address, when the feed refreshes on the schedule you chose or when you click Check now.
+* **YouTube oEmbed** (`https://www.youtube.com/oembed`): when you paste a single video's link as a feed, your server sends that link to find the video's channel and offer it instead.
+* **Thumbnails** (`https://img.youtube.com`, `https://i.ytimg.com`): your server downloads a video's thumbnail by its video ID and saves it to your Media Library, so visitors load it from your site. Until it is saved, and in the editor, it loads from YouTube.
+* **Player** (`https://www.youtube-nocookie.com`, `https://www.youtube.com`): when a visitor plays a YouTube video, the player loads from YouTube with the video ID, and YouTube receives the visitor's IP address and browser details. With the GDPR option on, nothing loads until the visitor agrees.
+* Terms: [YouTube Terms of Service](https://www.youtube.com/t/terms), [YouTube API Services Terms](https://developers.google.com/youtube/terms/api-services-terms-of-service). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
+
+= Vimeo =
+* **Vimeo API and feeds** (`https://vimeo.com/api/v2/`, `https://vimeo.com/.../videos/rss`): used only for a Vimeo feed. Your server sends the profile, channel, group or showcase name when the feed refreshes or when you click Check now.
+* **Vimeo oEmbed** (`https://vimeo.com/api/oembed.json`): your server sends a Vimeo video link to get its thumbnail and upload date.
+* **Thumbnails and player** (`https://i.vimeocdn.com`, `https://player.vimeo.com`): thumbnails are saved to your Media Library the same way; when a visitor plays a Vimeo video, the player loads from Vimeo with the video ID (with "do not track" on), and Vimeo receives the visitor's IP address and browser details.
+* Terms: [Vimeo Terms of Service](https://vimeo.com/terms). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
+
+= Facebook (Meta) =
+* **Video player** (`https://www.facebook.com/plugins/video.php`): only for Facebook videos you add. When a visitor plays one, the player loads from Facebook with the video's link, and Facebook receives the visitor's IP address and browser details.
+* Terms: [Meta Terms of Service](https://www.facebook.com/terms.php). Privacy: [Meta Privacy Policy](https://www.facebook.com/privacy/policy/).
+
+= Google Fonts =
+* (`https://fonts.googleapis.com`): only if you pick a Google font in the block's typography settings. The visitor's browser loads the font from Google, which receives the visitor's IP address and browser details.
+* Terms: [Google Fonts Terms](https://developers.google.com/fonts/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
+
+= AI provider =
 * **AI provider you connect (optional).** The Edit with AI panel sends your request to the AI provider you connected in WordPress (Settings > Connectors), through WordPress's own AI client, and only when you press a button. What is sent: the text you typed, the gallery's current settings and, for titles and albums, the video links, file names and titles. Please see the terms of service and privacy policy of the provider you chose.
 
 == Source Code ==
@@ -300,6 +324,7 @@ The non-minified source code for this plugin is available on our public reposito
 This plugin uses the following third-party libraries:
 
 * [plyr](https://github.com/sampotts/plyr) - MIT License (bundled at `public/js/plyr.js`, powers the video player UI).
+* Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fight](https://studio.blender.org/films/sprite-fight/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools

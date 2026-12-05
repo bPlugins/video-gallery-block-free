@@ -6,9 +6,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The sample clip the block ships as its default video.
+ * The sample clip shipped with the plugin (Sprite Fight, Blender Studio,
+ * CC BY 4.0), used as the block's default video and in the patterns.
  */
-const VIDGALBLK_PATTERN_VIDEO = 'https://files.vidstack.io/sprite-fight/720p.mp4';
+function vidgalblk_sample_video() {
+	return array(
+		'video'   => VIDGALBLK_PUBLIC_DIR . 'sample/sprite-fight.mp4',
+		'poster'  => VIDGALBLK_PUBLIC_DIR . 'sample/sprite-fight.jpg',
+		'caption' => 'Sprite Fight',
+		'albs'    => array(),
+	);
+}
+
+// block.json cannot know the plugin's URL, so the default video gets it here.
+add_filter(
+	'block_type_metadata',
+	function ( $metadata ) {
+		if ( 'vgb/video-gallery' === ( $metadata['name'] ?? '' ) && isset( $metadata['attributes']['videos'] ) ) {
+			$metadata['attributes']['videos']['default'] = array( vidgalblk_sample_video() );
+		}
+		return $metadata;
+	}
+);
 
 
 function vidgalblk_pattern_poster( $back, $front ) {
@@ -23,7 +42,7 @@ function vidgalblk_pattern_poster( $back, $front ) {
 
 function vidgalblk_pattern_video( $caption, $back, $front, $albs = array() ) {
 	return array(
-		'video'   => VIDGALBLK_PATTERN_VIDEO,
+		'video'   => vidgalblk_sample_video()['video'],
 		'poster'  => vidgalblk_pattern_poster( $back, $front ),
 		'caption' => $caption,
 		'albs'    => $albs,

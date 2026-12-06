@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Video Gallery Block
- * Plugin URI: https://bplugins.com/
+ * Plugin URI: https://wordpress.org/plugins/video-gallery-block/
  * Description: Create responsive video galleries with YouTube, Vimeo, albums, filters, and lightbox popups in Gutenberg.
  * Version: 1.8.2
  * Requires at least: 6.5

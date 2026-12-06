@@ -238,7 +238,7 @@ const AiAssistant = ({ attributes, setAttributes }) => {
   const testButton = (primary) => (
     <>
       <Button variant={primary ? "primary" : "link"} onClick={runTest} isBusy={testing} disabled={testing}>
-        {testing ? __("Testing…", "video-gallery-block") : __("Test connection", "video-gallery-block")}
+        {testing ? __("Testing...", "video-gallery-block") : __("Test connection", "video-gallery-block")}
       </Button>
       {testResult && (
         <Notice status={testResult.ok ? "success" : "error"} isDismissible={false} className="vgbAi__notice">
@@ -351,7 +351,7 @@ const AiAssistant = ({ attributes, setAttributes }) => {
                 {__("Open Connectors", "video-gallery-block")}
               </Button>
               <Button variant="secondary" onClick={runTest} isBusy={testing} disabled={testing}>
-                {testing ? __("Testing…", "video-gallery-block") : __("Test connection", "video-gallery-block")}
+                {testing ? __("Testing...", "video-gallery-block") : __("Test connection", "video-gallery-block")}
               </Button>
             </div>
             {testResult && (
@@ -407,7 +407,7 @@ const AiAssistant = ({ attributes, setAttributes }) => {
                   <strong>{__("Come back here", "video-gallery-block")}</strong>
                   <span>{__("Edit with AI turns on by itself.", "video-gallery-block")}</span>
                   <Button variant="secondary" onClick={recheck} isBusy={checking} disabled={checking}>
-                    {checking ? __("Checking…", "video-gallery-block") : __("Check again", "video-gallery-block")}
+                    {checking ? __("Checking...", "video-gallery-block") : __("Check again", "video-gallery-block")}
                   </Button>
                 </div>
               </li>
@@ -595,7 +595,7 @@ const AiAssistant = ({ attributes, setAttributes }) => {
         disabled={busy || !prompt.trim()}
         isBusy={busy}>
         {busy
-          ? __("Thinking…", "video-gallery-block")
+          ? __("Thinking...", "video-gallery-block")
           : __("Preview changes", "video-gallery-block")}
       </Button>
       {busy && <Spinner />}
@@ -675,7 +675,7 @@ const AiAssistant = ({ attributes, setAttributes }) => {
                 <li key={change.key}>
                   <span>{change.label}</span>
                   <span className="vgbAi__value">
-                    {change.from} → <strong>{change.to}</strong>
+                    {change.from} to <strong>{change.to}</strong>
                   </span>
                 </li>
               ))}

@@ -141,8 +141,8 @@ function vidgalblk_register_patterns() {
 
 	/* Course library ------------------------------------------------------ */
 	$modules = array(
-		__( 'Module 1 — Basics', 'video-gallery-block' ),
-		__( 'Module 2 — Layouts', 'video-gallery-block' ),
+		__( 'Module 1: Basics', 'video-gallery-block' ),
+		__( 'Module 2: Layouts', 'video-gallery-block' ),
 	);
 
 	$patterns['course-library'] = array(
@@ -214,9 +214,9 @@ function vidgalblk_register_patterns() {
 			. vidgalblk_pattern_block(
 				array(
 					'videos'     => array(
-						vidgalblk_pattern_video( __( 'Sarah Jenkins — Northwind', 'video-gallery-block' ), '#0f2b33', '#2BC69C' ),
-						vidgalblk_pattern_video( __( 'Michael Chang — Latitude Studio', 'video-gallery-block' ), '#2e1a12', '#E8874F' ),
-						vidgalblk_pattern_video( __( 'Emily Watson — Meridian', 'video-gallery-block' ), '#241f33', '#9B87E0' ),
+						vidgalblk_pattern_video( __( 'Sarah Jenkins, Northwind', 'video-gallery-block' ), '#0f2b33', '#2BC69C' ),
+						vidgalblk_pattern_video( __( 'Michael Chang, Latitude Studio', 'video-gallery-block' ), '#2e1a12', '#E8874F' ),
+						vidgalblk_pattern_video( __( 'Emily Watson, Meridian', 'video-gallery-block' ), '#241f33', '#9B87E0' ),
 					),
 					'columns'    => array( 'desktop' => 3, 'tablet' => 2, 'mobile' => 1 ),
 					'itemHeight' => '220px',
@@ -237,14 +237,14 @@ function vidgalblk_register_patterns() {
 			vidgalblk_pattern_block(
 				array(
 					'videos'     => array(
-						vidgalblk_pattern_video( __( 'Aurora — title sequence', 'video-gallery-block' ), '#131318', '#8FBF6A' ),
-						vidgalblk_pattern_video( __( 'Meridian — brand film', 'video-gallery-block' ), '#181318', '#D97BA6' ),
-						vidgalblk_pattern_video( __( 'Northwind — product spot', 'video-gallery-block' ), '#131a18', '#2BC69C' ),
-						vidgalblk_pattern_video( __( 'Latitude — case study', 'video-gallery-block' ), '#181613', '#E8874F' ),
-						vidgalblk_pattern_video( __( 'Harbour — documentary cut', 'video-gallery-block' ), '#13161f', '#5B8DEF' ),
-						vidgalblk_pattern_video( __( 'Sable — motion tests', 'video-gallery-block' ), '#1a1520', '#9B87E0' ),
-						vidgalblk_pattern_video( __( 'Foundry — launch reel', 'video-gallery-block' ), '#131e1f', '#3FA9C9' ),
-						vidgalblk_pattern_video( __( 'Kestrel — short', 'video-gallery-block' ), '#1c1a13', '#C9B45B' ),
+						vidgalblk_pattern_video( __( 'Aurora: title sequence', 'video-gallery-block' ), '#131318', '#8FBF6A' ),
+						vidgalblk_pattern_video( __( 'Meridian: brand film', 'video-gallery-block' ), '#181318', '#D97BA6' ),
+						vidgalblk_pattern_video( __( 'Northwind: product spot', 'video-gallery-block' ), '#131a18', '#2BC69C' ),
+						vidgalblk_pattern_video( __( 'Latitude: case study', 'video-gallery-block' ), '#181613', '#E8874F' ),
+						vidgalblk_pattern_video( __( 'Harbour: documentary cut', 'video-gallery-block' ), '#13161f', '#5B8DEF' ),
+						vidgalblk_pattern_video( __( 'Sable: motion tests', 'video-gallery-block' ), '#1a1520', '#9B87E0' ),
+						vidgalblk_pattern_video( __( 'Foundry: launch reel', 'video-gallery-block' ), '#131e1f', '#3FA9C9' ),
+						vidgalblk_pattern_video( __( 'Kestrel: short', 'video-gallery-block' ), '#1c1a13', '#C9B45B' ),
 					),
 					'columns'    => array( 'desktop' => 4, 'tablet' => 2, 'mobile' => 1 ),
 					'columnGap'  => 6,

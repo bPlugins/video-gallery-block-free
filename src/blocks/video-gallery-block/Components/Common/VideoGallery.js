@@ -508,7 +508,7 @@ const VideoGallery = ({
 
     // ── 2. Leaving items (ghost clones) ──────────────────────────────
     prevRects.forEach((data, key) => {
-      if (currentKeys.has(key)) return; // Still present — already handled.
+      if (currentKeys.has(key)) return; // Still present: already handled.
 
       const ghost = document.createElement("div");
       ghost.className = "galleryItem";
@@ -750,8 +750,8 @@ const VideoGallery = ({
                           ? __("Click to play", "video-gallery-block")
                           : __("Click to preview", "video-gallery-block")
                         : inlineSrc
-                          ? __("Click to select · Double-click to play", "video-gallery-block")
-                          : __("Click to select · Double-click to preview", "video-gallery-block"),
+                          ? __("Click to select, double-click to play", "video-gallery-block")
+                          : __("Click to select, double-click to preview", "video-gallery-block"),
                     }
                   : {})}
                 className={`galleryItem ${albumClasses(albums, albs)} ${

@@ -75,7 +75,7 @@ const Settings = ({ deleteDataOnUninstall, uninstallNonce, adminUrl }) => {
 
       <p className="settingsWarning">
         {__(
-          "⚠️ This action cannot be undone. Your data will be safe if you only deactivate the plugin.",
+          "This action cannot be undone. Your data will be safe if you only deactivate the plugin.",
           "video-gallery-block",
         )}
       </p>

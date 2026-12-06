@@ -82,7 +82,7 @@ const CopyFeedButton = ({ attributes, setAttributes, feedVideos }) => {
       </Button>
       <p className="vgbCopyFeed__help">
         {__(
-          "Copied videos are yours to reorder and edit, but won’t update by themselves.",
+          "Copied videos are yours to reorder and edit, but won't update by themselves.",
           "video-gallery-block",
         )}
       </p>

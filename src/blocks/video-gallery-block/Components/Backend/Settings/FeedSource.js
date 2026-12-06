@@ -207,7 +207,7 @@ export const FeedStatus = ({ feedState, count: limit, onUseLink }) => {
     return (
       <div className="vgbFeedStatus isLoading">
         <Spinner />
-        {__("Loading videos…", "video-gallery-block")}
+        {__("Loading videos...", "video-gallery-block")}
       </div>
     );
   }
@@ -359,14 +359,14 @@ const ConnectForm = ({ keyState, onConnected }) => {
           </ExternalLink>
         </li>
         <li>
-          {__("Turn on “YouTube Data API v3”: click Enable.", "video-gallery-block")}{" "}
+          {__("Turn on 'YouTube Data API v3': click Enable.", "video-gallery-block")}{" "}
           <ExternalLink href={GOOGLE_LINKS.enableApi}>
             {__("Open the API page", "video-gallery-block")}
           </ExternalLink>
         </li>
         <li>
           {__(
-            "Go to Credentials → Create credentials → API key, and copy the key.",
+            "Go to Credentials > Create credentials > API key, and copy the key.",
             "video-gallery-block",
           )}
         </li>
@@ -376,7 +376,7 @@ const ConnectForm = ({ keyState, onConnected }) => {
       <TextControl
         label={__("YouTube API key", "video-gallery-block")}
         value={key}
-        placeholder="AIza…"
+        placeholder="AIza..."
         onChange={changeKey}
         onPaste={(e) => {
           const input = e.target;
@@ -403,7 +403,7 @@ const ConnectForm = ({ keyState, onConnected }) => {
         {busy ? (
           <>
             <Spinner />
-            {__("Checking key…", "video-gallery-block")}
+            {__("Checking key...", "video-gallery-block")}
           </>
         ) : (
           __("Save key", "video-gallery-block")
@@ -412,7 +412,7 @@ const ConnectForm = ({ keyState, onConnected }) => {
 
       {"checking" === test && (
         <p className="vgbFeedHint">
-          <Spinner /> {__("Checking the key…", "video-gallery-block")}
+          <Spinner /> {__("Checking the key...", "video-gallery-block")}
         </p>
       )}
       {"ok" === test && !error && (
@@ -491,7 +491,7 @@ const FeedSource = ({ attributes, setAttributes, keyState, feedState }) => {
     !!feed.url && (sourcePending || (canLoad && hasVideos && !sourceTrouble));
   const sourceSummary =
     sourcePending || !data
-      ? __("Loading videos…", "video-gallery-block")
+      ? __("Loading videos...", "video-gallery-block")
       : [
           data.title || ("vimeo" === data.provider ? "Vimeo" : "YouTube"),
           feedKindLabel(data),
@@ -558,7 +558,7 @@ const FeedSource = ({ attributes, setAttributes, keyState, feedState }) => {
           pending={!!keyState.loading}
           summary={
             keyState.loading
-              ? __("Checking…", "video-gallery-block")
+              ? __("Checking...", "video-gallery-block")
               : [__("Connected", "video-gallery-block"), keyState.masked]
                   .filter(Boolean)
                   .join(" · ")
@@ -710,7 +710,7 @@ const FeedSource = ({ attributes, setAttributes, keyState, feedState }) => {
           perPage > 0
             ? sprintf(
                 /* translators: %d: videos on the first page. */
-                __("%d first · Load more button", "video-gallery-block"),
+                __("%d first, then a Load more button", "video-gallery-block"),
                 perPage,
               )
             : __("All at once", "video-gallery-block")

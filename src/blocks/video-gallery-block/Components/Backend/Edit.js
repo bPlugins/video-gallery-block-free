@@ -240,7 +240,7 @@ const Edit = (props) => {
                 <div className="vgbFeedPreview__overlay" role="status">
                   <span className="vgbFeedPreview__badge">
                     <Spinner />
-                    {__("Updating videos…", "video-gallery-block")}
+                    {__("Updating videos...", "video-gallery-block")}
                   </span>
                 </div>
               )}

@@ -9,17 +9,16 @@ const CheckProVersion = () => {
           <h2>Go Pro and unlock 31 premium blocks</h2>
           <p>
             Video Gallery Block Pro gives you more layouts, more controls, and
-            more ways to build beautiful galleries that match your brand —
+            more ways to build beautiful galleries that match your brand,
             without writing CSS.
           </p>
         </div>
-        <div className="bplg-badge">PRO ✨ 31 Blocks</div>
+        <div className="bplg-badge">PRO: 31 Blocks</div>
       </div>
 
       <div className="bplg-card-body">
         <div className="bplg-feature-grid">
           <div className="bplg-feature">
-            <div className="bplg-ico">▦</div>
             <div>
               <h3>More layouts & blocks</h3>
               <p>
@@ -30,7 +29,6 @@ const CheckProVersion = () => {
           </div>
 
           <div className="bplg-feature">
-            <div className="bplg-ico">🎛</div>
             <div>
               <h3>Advanced styling controls</h3>
               <p>
@@ -41,7 +39,6 @@ const CheckProVersion = () => {
           </div>
 
           <div className="bplg-feature">
-            <div className="bplg-ico">🖼</div>
             <div>
               <h3>Better thumbnails & UI</h3>
               <p>
@@ -52,7 +49,6 @@ const CheckProVersion = () => {
           </div>
 
           <div className="bplg-feature">
-            <div className="bplg-ico">⚡</div>
             <div>
               <h3>Optimized & responsive</h3>
               <p>
@@ -62,7 +58,6 @@ const CheckProVersion = () => {
           </div>
 
           <div className="bplg-feature">
-            <div className="bplg-ico">🔄</div>
             <div>
               <h3>Multiple video sources</h3>
               <p>
@@ -73,7 +68,6 @@ const CheckProVersion = () => {
           </div>
 
           <div className="bplg-feature">
-            <div className="bplg-ico">🧩</div>
             <div>
               <h3>Block patterns ready</h3>
               <p>Insert pre-designed video gallery layouts with one click.</p>

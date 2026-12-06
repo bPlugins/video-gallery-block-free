@@ -392,7 +392,7 @@ add_action(
 			if ( array_filter( $issues, function ( $issue ) use ( $codes ) { return 'site' === ( $codes[ $issue['code'] ][0] ?? '' ); } ) ) :
 				?>
 				<p>
-					<?php esc_html_e( 'Where to fix the YouTube connection: edit any page with a video feed, select the block, then open Video Source → Connect YouTube and click Change key.', 'video-gallery-block' ); ?>
+					<?php esc_html_e( 'Where to fix the YouTube connection: edit any page with a video feed, select the block, then open Video Source > Connect YouTube and click Change key.', 'video-gallery-block' ); ?>
 				</p>
 			<?php endif; ?>
 			<p>

@@ -96,7 +96,7 @@ export const DropOverlay = ({ dragging, upload }) => {
             <Spinner />
             {sprintf(
               /* translators: 1: number of the video uploading now, 2: number of videos. */
-              __("Uploading %1$d of %2$d…", "video-gallery-block"),
+              __("Uploading %1$d of %2$d...", "video-gallery-block"),
               upload.current,
               upload.total,
             )}

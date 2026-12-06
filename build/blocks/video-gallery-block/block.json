@@ -27,9 +27,9 @@
       "type": "array",
       "default": [
         {
-          "video": "https://files.vidstack.io/sprite-fight/720p.mp4",
-          "poster": "https://files.vidstack.io/sprite-fight/poster.webp",
-          "caption": "Sprite Fight",
+          "video": "public/sample/sprite-fight.mp4",
+          "poster": "public/sample/sprite-fight.jpg",
+          "caption": "Sprite Fright",
           "albs": []
         }
       ]

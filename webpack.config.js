@@ -61,8 +61,7 @@ module.exports = {
   entry: {
     ...defaultConfig.entry(),
     "admin/dashboard": "./src/admin/dashboard.js",
-    "admin/post": "./src/admin/post.js",
-    "blocks/index": "./src/blocks/index.js"
+    "admin/post": "./src/admin/post.js"
   },
   plugins: [...plugins, new ESLintPlugin()],
   optimization: {},

@@ -8,6 +8,37 @@ class VIDGALBLK_REST_Handler {
 
 	public function __construct() {
 		add_action( 'wp_ajax_vidgalblkSaveUninstallOption', array( $this, 'handle_uninstall_option' ) );
+		add_action( 'wp_ajax_vidgalblkSaveGoogleFonts', array( $this, 'handle_google_fonts' ) );
+		add_action( 'wp_head', array( $this, 'google_fonts_flag' ), 1 );
+		add_action( 'admin_head', array( $this, 'google_fonts_flag' ), 1 );
+	}
+
+	/**
+	 * Google Fonts stay off until the site owner turns them on in the dashboard Settings page.
+	 */
+	public function handle_google_fonts() {
+		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'vidgalblk_google_fonts' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid security token.', 'video-gallery-block' ) ), 403 );
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'video-gallery-block' ) ), 403 );
+		}
+
+		$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
+		update_option( 'vidgalblk_google_fonts', $enabled );
+
+		wp_send_json_success( array( 'enabled' => $enabled ) );
+	}
+
+	/**
+	 * Tells the block scripts (editor and frontend) that Google Fonts may be loaded.
+	 */
+	public function google_fonts_flag() {
+		if ( get_option( 'vidgalblk_google_fonts', false ) ) {
+			wp_print_inline_script_tag( 'window.vidgalblkGoogleFonts=true;' );
+		}
 	}
 
 	/**

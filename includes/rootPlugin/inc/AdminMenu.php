@@ -55,6 +55,8 @@ class AdminMenu  {
                     'nonce' => wp_create_nonce('vidgalblk_activation_nonce'),
                     'uninstallNonce' => wp_create_nonce('vidgalblk_activation_nonce'),
                     'deleteDataOnUninstall' => get_option('vidgalblk_delete_data_on_uninstall', false),
+                    'googleFonts' => (bool) get_option('vidgalblk_google_fonts', false),
+                    'googleFontsNonce' => wp_create_nonce('vidgalblk_google_fonts'),
                     'logo' => VIDGALBLK_DIR_URL . 'public/icon.svg',
                 ] ) ); ?>'
             ></div>

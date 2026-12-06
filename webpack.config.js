@@ -1,3 +1,4 @@
+const path = require("path");
 const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 
@@ -49,6 +50,14 @@ const rules = defaultConfig.module.rules.map((rule) =>
 module.exports = {
   ...defaultConfig,
   module: { ...defaultConfig.module, rules },
+  resolve: {
+    ...defaultConfig.resolve,
+    alias: {
+      ...defaultConfig.resolve?.alias,
+      "react/jsx-runtime$": path.resolve(__dirname, "src/jsx-runtime.js"),
+      "react/jsx-dev-runtime$": path.resolve(__dirname, "src/jsx-runtime.js"),
+    },
+  },
   entry: {
     ...defaultConfig.entry(),
     "admin/dashboard": "./src/admin/dashboard.js",

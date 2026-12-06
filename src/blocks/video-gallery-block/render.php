@@ -166,34 +166,11 @@ if ( 'zoom' === ( $vidgalblk_animation['hover'] ?? '' ) ) {
 				continue;
 			}
 
-			/*
-			 * `href` stays the real Facebook URL -- so a visitor with no
-			 * JavaScript still lands on an actual, working page. `data-src` is
-			 * what Fancybox opens instead once JS has hydrated: Facebook's
-			 * public embed iframe, which (unlike its oEmbed API) needs no app
-			 * credentials. See `vidgalblk_facebook_embed_url()`.
-			 */
-			$vidgalblk_is_facebook = vidgalblk_is_facebook_video( $vidgalblk_src );
 			?>
 			<a
 				class="galleryItem <?php echo esc_attr( vidgalblk_album_classes( $vidgalblk_albums, $vidgalblk_video['albs'] ?? array() ) ); ?>"
 				href="<?php echo esc_url( $vidgalblk_src ); ?>"
 				aria-label="<?php echo esc_attr( $vidgalblk_label ); ?>"
-				data-vgb-lightbox
-				<?php if ( $vidgalblk_is_facebook ) : ?>
-					data-src="<?php echo esc_url( vidgalblk_facebook_embed_url( $vidgalblk_src ) ); ?>"
-					data-type="iframe"
-				<?php endif; ?>
-				<?php /*
-				 * The real video URL, for GA4 tracking: by the time
-				 * `Carousel.contentReady` fires, Fancybox has already
-				 * rewritten a YouTube or Vimeo URL into its own player-embed
-				 * URL, and a Facebook video's `data-src` above is its embed
-				 * iframe URL -- neither is the clean URL pushVideoEvent()
-				 * needs for `video_url`.
-				 */ ?>
-				data-video-url="<?php echo esc_url( $vidgalblk_src ); ?>"
-				data-caption="<?php echo esc_attr( wp_kses( $vidgalblk_caption, vidgalblk_caption_tags() ) ); ?>"
 			>
 				<?php if ( $vidgalblk_thumb ) : ?>
 					<figure class="galleryFigure">

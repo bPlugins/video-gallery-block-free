@@ -650,9 +650,19 @@ function vidgalblk_layout_vars( $attributes ) {
 		$ratio = '';
 	}
 
+	// Only a plain CSS length, a bare number or "auto"; anything else falls back.
 	$item_height = $attributes['itemHeight'] ?? '200px';
 	if ( is_numeric( $item_height ) ) {
 		$item_height = $item_height . 'px';
+	}
+	if ( ! is_string( $item_height ) || ! preg_match( '/^(auto|\d+(\.\d+)?(px|%|em|rem|vh|vw)?)$/', trim( $item_height ) ) ) {
+		$item_height = '200px';
+	}
+	$item_height = trim( $item_height );
+
+	$fit = $attributes['options']['objectFit'] ?? 'cover';
+	if ( ! in_array( $fit, array( 'cover', 'contain', 'fill', 'none', 'scale-down' ), true ) ) {
+		$fit = 'cover';
 	}
 
 	$vars = array(
@@ -673,7 +683,7 @@ function vidgalblk_layout_vars( $attributes ) {
 		 */
 		'--vgbItemH'  => $ratio ? 'auto' : $item_height,
 		'--vgbRatio'  => $ratio ? $ratio : 'auto',
-		'--vgbFit'    => $attributes['options']['objectFit'] ?? 'cover',
+		'--vgbFit'    => $fit,
 	);
 
 	$declarations = array();

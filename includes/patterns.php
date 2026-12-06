@@ -6,14 +6,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The sample clip shipped with the plugin (Sprite Fight, Blender Studio,
+ * The sample clip shipped with the plugin (Sprite Fright, Blender Studio,
  * CC BY 4.0), used as the block's default video and in the patterns.
  */
 function vidgalblk_sample_video() {
 	return array(
 		'video'   => VIDGALBLK_PUBLIC_DIR . 'sample/sprite-fight.mp4',
 		'poster'  => VIDGALBLK_PUBLIC_DIR . 'sample/sprite-fight.jpg',
-		'caption' => 'Sprite Fight',
+		'caption' => 'Sprite Fright',
 		'albs'    => array(),
 	);
 }

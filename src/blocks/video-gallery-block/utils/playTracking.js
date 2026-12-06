@@ -1,28 +1,4 @@
-/**
- * Tell when a visitor really plays, and how far through, a video inside the
- * lightbox.
- *
- * Opening the lightbox only shows the player; it is not a play. Each provider
- * reports playback differently, so this listens the way each one allows:
- *
- *  - Self-hosted file: the <video> element's own `play`, `timeupdate` and
- *    `ended` events.
- *  - YouTube: the iframe API's messages (`onStateChange`, and the
- *    `infoDelivery` stream that carries the current time and duration).
- *  - Vimeo: the player's `play`, `timeupdate` and `ended` messages.
- *  - Facebook: its embed gives the page no events at all, so a Facebook video
- *    can only be counted as opened, never as played.
- *
- * `watchPlay()` is safe to call again and again for the same slide (the
- * lightbox fires several events as a slide loads); it wires each slide once.
- * `onPlay` and `onComplete` fire at most once per slide, and `onProgress` once
- * for each of the 25, 50 and 75 percent marks.
- */
-
-import { getLightboxRoot } from "./lightboxHost";
-
 const MARKS = [25, 50, 75];
-
 const hostOf = (origin) => {
   try {
     return new URL(origin).hostname;
@@ -73,7 +49,11 @@ const subscribe = (frame) => {
   const host = hostOf(frame.src);
 
   if (isYoutubeHost(host)) {
-    post(frame, { event: "listening", id: frame.id || "vgb", channel: "widget" });
+    post(frame, {
+      event: "listening",
+      id: frame.id || "vgb",
+      channel: "widget",
+    });
     post(frame, {
       event: "command",
       func: "addEventListener",
@@ -107,11 +87,7 @@ const onMessage = (event) => {
   }
   if (!data || typeof data !== "object") return;
 
-  // The lightbox lives in a shadow root, which `document` does not search.
-  const frame = [
-    ...document.querySelectorAll("iframe"),
-    ...(getLightboxRoot()?.querySelectorAll("iframe") || []),
-  ].find(
+  const frame = Array.from(document.querySelectorAll("iframe")).find(
     (f) => f.contentWindow === event.source,
   );
   const tracker = frame && watchedFrames.get(frame);
@@ -123,8 +99,8 @@ const onMessage = (event) => {
       data.event === "onStateChange"
         ? info
         : data.event === "infoDelivery"
-          ? info?.playerState
-          : undefined;
+        ? info?.playerState
+        : undefined;
 
     if (state === 1) tracker.play();
     if (state === 0) {
@@ -195,5 +171,24 @@ export const watchPlay = (slide, handlers) => {
     }
     // The frame may already be loaded by the time the slide is ready.
     subscribe(frame);
+  });
+};
+
+/**
+ * The same reports for a Plyr player, which the lightbox uses for YouTube,
+ * Vimeo and video files. `handlers` is `{ onPlay, onProgress(mark), onComplete }`.
+ */
+export const watchPlayer = (player, handlers) => {
+  const tracker = makeTracker(handlers || {});
+
+  player.on("play", tracker.play);
+  player.on("timeupdate", () => {
+    if (player.duration > 0) {
+      tracker.progress((player.currentTime / player.duration) * 100);
+    }
+  });
+  player.on("ended", () => {
+    tracker.progress(100);
+    tracker.complete();
   });
 };

@@ -329,65 +329,91 @@
 }
 
 /*
- * Another plugin's Fancybox 5 stylesheet carries
- * `.fancybox__container:not([aria-hidden]) { opacity: 0 }` (and a Fancybox 6
- * one hides it with `visibility` until `is-ready`). Only the Fancybox that
- * bundled that stylesheet sets the attribute / class, so with it on the page
- * this lightbox opened fully transparent. The leading `html` lets this win
- * whichever stylesheet loads last.
+ * The lightbox (GLightbox). `vidgalblkLightbox` is added to its container
+ * when it opens, next to the gallery's own `<id>-lightbox` class.
  */
-html .fancybox__container.vidgalblkFancyBox {
-  opacity: 1;
-  visibility: visible;
-}
-
-/*
- * The same kind of stylesheet (Lightbox Block ships one) gives the thumbnail
- * strip `.is-modern .f-thumbs__slide { pointer-events: none; transform: ... }`.
- * In the block editor, where this lightbox is not isolated, that made every
- * thumbnail unclickable and shifted it twice. Fancybox 6 sets neither.
- */
-.fancybox__container.vidgalblkFancyBox .f-thumbs.is-modern .f-thumbs__slide {
-  pointer-events: auto;
-  transform: none;
-}
-
-.vidgalblkFancyBox {
-  // Fancybox 6 frames an iframe slide (a Facebook video) in a white, padded box.
-  .has-iframe {
-    --f-html-padding: 0;
-    --f-html-bg: transparent;
+.vidgalblkLightbox {
+  // The caption text follows the colour set on its box.
+  .gslide-desc {
+    color: inherit;
   }
 
-  .fancybox-content {
-    .plyr {
-      height: 100%;
-      margin: 0 auto;
-    }
+  .plyr {
+    height: 100%;
+    margin: 0 auto;
+  }
 
-    .plyr__video-wrapper {
+  .plyr__video-wrapper {
+    width: auto;
+
+    video {
       width: auto;
+    }
+  }
 
-      video {
-        width: auto;
+  input[type="range"]::-webkit-slider-runnable-track {
+    box-shadow: none;
+  }
+
+  input[type="range"]::-moz-range-track {
+    box-shadow: none;
+  }
+
+  input[type="range"]::-ms-fill-upper {
+    box-shadow: none;
+  }
+
+  input[type="range"]::-ms-fill-lower {
+    box-shadow: none;
+  }
+
+  // Thumbnail strip along the bottom, one button per video.
+  .vgbLightboxThumbs {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    gap: 6px;
+    justify-content: safe center;
+    padding: 8px;
+    overflow-x: auto;
+    background: rgba(0, 0, 0, 0.6);
+
+    button {
+      flex: none;
+      width: 96px;
+      height: 54px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 0;
+      background: #222;
+      cursor: pointer;
+      opacity: 0.6;
+
+      &.is-active,
+      &:hover,
+      &:focus-visible {
+        opacity: 1;
+      }
+
+      &.is-active {
+        border-color: #fff;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
     }
+  }
 
-    input[type="range"]::-webkit-slider-runnable-track {
-      box-shadow: none;
-    }
-
-    input[type="range"]::-moz-range-track {
-      box-shadow: none;
-    }
-
-    input[type="range"]::-ms-fill-upper {
-      box-shadow: none;
-    }
-
-    input[type="range"]::-ms-fill-lower {
-      box-shadow: none;
-    }
+  // Keep the slides clear of the strip.
+  &.vgbHasThumbs .gcontainer {
+    height: calc(100% - 70px);
   }
 }
 

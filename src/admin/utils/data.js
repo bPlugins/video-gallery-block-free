@@ -12,6 +12,8 @@ export const dashboardInfo = (info) => {
     restUrl,
     uninstallNonce,
     deleteDataOnUninstall,
+    googleFonts,
+    googleFontsNonce,
     logo = "",
   } = info;
 
@@ -25,6 +27,8 @@ export const dashboardInfo = (info) => {
     licenseActiveNonce,
     uninstallNonce,
     deleteDataOnUninstall,
+    googleFonts,
+    googleFontsNonce,
     adminUrl,
     restUrl,
     allBlocks: blocks,
@@ -254,6 +258,52 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
+      version: "1.8.2 - 5 December 2026",
+      type: "update",
+      list: [
+        __(
+          "<strong>Improvement:</strong> The lightbox now runs on GLightbox (MIT licence). Opening a video, next and previous, thumbnails, close and the keyboard keys work as before. The share, slideshow and image zoom buttons of the old toolbar are gone.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Video feeds are no longer cut at 50 videos. A feed now loads up to 1000 videos, or as many as the YouTube or Vimeo API allows.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The sample video in the ready-made patterns is now bundled with the plugin instead of loading from another site.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Dashboard fonts are bundled with the plugin. Nothing is loaded from Google Fonts until you pick a font in a block.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> The sale banner shows only on the plugin's own screens, and the review request no longer shows on the Dashboard.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> Demos in the dashboard now open in a new browser tab.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> The readme lists every outside service with its Terms and Privacy links.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> No errors on older WordPress versions that do not have the AI abilities feature.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Removed the bundled Freemius SDK, so there is no opt-in screen.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> The video player uses Plyr 3.8.4.",
+          "video-gallery-block",
+        ),
+      ],
+    },
+    {
       version: "1.8.1 - 2 December 2026",
       type: "update",
       list: [
@@ -381,7 +431,7 @@ export const welcomeInfo = (adminUrl = "") => ({
         ),
         "<strong>Fix:</strong> Google Analytics never received 25/50/75% progress or video_watch_complete for Vimeo videos.",
         __(
-          "<strong>Fix:</strong> The lightbox no longer conflicts with other plugins that also load Fancybox.",
+          "<strong>Fix:</strong> The lightbox no longer conflicts with other plugins that also load a lightbox.",
           "video-gallery-block",
         ),
         __(
@@ -689,7 +739,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "update",
       list: [
         __(
-          "<strong>Update:</strong> Updated Fancybox library to v5.",
+          "<strong>Update:</strong> Updated the lightbox library.",
           "video-gallery-block",
         ),
       ],
@@ -851,13 +901,14 @@ export const pricingInfo = {
 export const dealPageInfo = (info) => {
   const {
     version,
+    logo = "",
     endTime = 0,
     discount = 0,
     upTo = 0,
     coupon = "",
     dashboardUrl = "",
   } = info;
-  const { media, freemius } = dashboardInfo({ version });
+  const { media, freemius } = dashboardInfo({ version, logo });
   const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
 
   const endDate = new Date(endTime).toLocaleDateString(undefined, {

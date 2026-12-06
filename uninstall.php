@@ -47,6 +47,7 @@ $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'vidgalblk_ct
 
 // 3. Delete plugin options.
 delete_option( 'vidgalblk_delete_data_on_uninstall' );
+delete_option( 'vidgalblk_google_fonts' );
 delete_option( 'vidgalblk_youtube_api_key' );
 delete_option( 'vidgalblk_review_state' );
 

@@ -18,15 +18,12 @@
 		"i18n-mo": "wp i18n make-mo languages/",
 		"i18n-clean": "node scripts/clean-languages.js",
 		"i18n": "npm run i18n-pot",
-		"plugin-zip": "wp-scripts plugin-zip",
+		"plugin-zip": "powershell -ExecutionPolicy Bypass -File tools/make-zip.ps1",
 		"bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
 	},
 	"dependencies": {
-		"@fancyapps/ui": "6.0.17",
-		"@gsap/react": "^2.1.1",
 		"animejs": "^3.2.2",
 		"immer": "^10.1.1",
-		"plyr-react": "^5.3.0",
 		"react-ace": "^14.0.1",
 		"react-bootstrap": "^2.10.5",
 		"react-hot-toast": "^2.5.2",
@@ -51,8 +48,10 @@
 		"@wordpress/scripts": "^27.9.0",
 		"del": "^8.0.0",
 		"eslint-webpack-plugin": "^4.2.0",
+		"glightbox": "3.3.1",
 		"gulp": "^5.0.1",
 		"gulp-freemius-deploy": "^1.0.11",
-		"gulp-zip": "^6.1.0"
+		"gulp-zip": "^6.1.0",
+		"plyr": "^3.8.4"
 	}
 }

@@ -1,3 +1,5 @@
+import { blankVideo } from "./blankVideo";
+
 export const controlsHandler = (controls) => {
   const newControls = [];
   Object.keys(controls).map((item) => {
@@ -36,6 +38,7 @@ export const plyrOptions = {
   autoplay: false,
   resetOnEnd: false,
   hideControls: true,
+  blankVideo,
 };
 
 /**
@@ -171,19 +174,21 @@ const IMAGE_LINK = /\.(avif|bmp|gif|ico|jpe?g|png|svg|webp)(?:[?#]|$)/i;
 /**
  * A link made safe to hand to the lightbox.
  *
- * Fancybox decides a slide is a picture from how the link ends, and puts the
- * link and the caption into an <img> tag as text. So a YouTube or Vimeo link
- * with ".jpg" tacked on is reduced to the plain video link (the picture
- * reading is what let a caption break out of the alt attribute), and quotes
- * and angle brackets are percent-encoded so a link can never close the
- * attribute it is written into.
+ * The lightbox decides a slide is a picture from how the link ends, and writes
+ * the link into an <img> or <video> tag as text. So a YouTube or Vimeo link
+ * with ".jpg" tacked on is reduced to the plain video link, and quotes and
+ * angle brackets are percent-encoded so a link can never close the attribute
+ * it is written into.
  *
  * @param {string} url The video or poster link.
- * @return {string} The link, safe for Fancybox.
+ * @return {string} The link, safe for the lightbox.
  */
 export const safeLightboxSrc = (url) => {
   if (!url || typeof url !== "string") return "";
   let src = url.trim();
+
+  // Never a script or data link: it would run inside the lightbox frame.
+  if (/^(javascript|data|vbscript):/i.test(src)) return "";
 
   if (IMAGE_LINK.test(src)) {
     const youtube = getYoutubeId(src);
@@ -197,23 +202,6 @@ export const safeLightboxSrc = (url) => {
     "%" + char.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0"),
   );
 };
-
-/**
- * Escapes text for use inside a double-quoted HTML attribute.
- */
-export const escapeAttr = (text) =>
-  String(text)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-
-/**
- * The lightbox's alt text for a slide: the caption as plain text, escaped.
- * Never empty, because Fancybox falls back to the caption's HTML when it is.
- */
-export const slideAlt = (caption) => escapeAttr(captionText(caption) || "Video");
 
 export const camelCase = (str) => {
   if (typeof str !== "string") return "";

@@ -7,7 +7,8 @@ import {
 
 import AlignOptions from "./AlignOptions";
 
-import { ColorsControl, Typography } from "../../../../../../../bpl-tools/Components";
+import ColorsControl from "../../../../../../../bpl-tools/Components/ColorsControl/ColorsControl";
+import Typography from "../../../../../../../bpl-tools/Components/Typography/Typography";
 import { SpaceControl } from "../../../../../../../bpl-tools/Components/Deprecated";
 
 const pxSuffix = <span className="vgbUnit">px</span>;

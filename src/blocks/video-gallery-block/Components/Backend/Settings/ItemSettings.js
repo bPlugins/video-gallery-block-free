@@ -2,10 +2,8 @@ import { __ } from "@wordpress/i18n";
 import { TextControl, CheckboxControl } from "@wordpress/components";
 import { produce } from "immer";
 
-import {
-  InlineMediaUpload,
-  Label,
-} from "../../../../../../../bpl-tools/Components";
+import { InlineMediaUpload } from "../../../../../../../bpl-tools/Components/MediaControl/MediaControl";
+import Label from "../../../../../../../bpl-tools/Components/Label/Label";
 import { getVideoOembed } from "../../../utils/oembed";
 
 // A direct video file on another website, with no thumbnail of its own: the browser

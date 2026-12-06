@@ -3,12 +3,12 @@
  * Plugin Name: Video Gallery Block
  * Plugin URI: https://bplugins.com/
  * Description: Create responsive video galleries with YouTube, Vimeo, albums, filters, and lightbox popups in Gutenberg.
- * Version: 1.8.1
+ * Version: 1.8.2
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com/
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: video-gallery-block
  */
@@ -17,19 +17,28 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (function_exists('vgb_fs')) {
-    vgb_fs()->set_basename(false, __FILE__);
+// When the Pro plugin is active, this free plugin does nothing and switches itself off.
+$vgb_pro_file   = 'video-gallery-block-pro/index.php';
+$vgb_pro_active = in_array($vgb_pro_file, (array) get_option('active_plugins', []), true)
+    || (is_multisite() && isset(get_site_option('active_sitewide_plugins', [])[$vgb_pro_file]));
+
+if ($vgb_pro_active) {
+    add_action('admin_init', function () {
+        unset($_GET['activate']);
+        deactivate_plugins(plugin_basename(__FILE__), true);
+    });
 } else {
     define('VIDGALBLK_PLUGIN_VERSION', (
         defined('WP_DEBUG') && WP_DEBUG
         && isset($_SERVER['HTTP_HOST'])
         && 'localhost' === strtok(sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])), ':')
-    ) ? time() : '1.8.1');
+    ) ? time() : '1.8.2');
     define('VIDGALBLK_DIR_URL', plugin_dir_url(__FILE__));
     define('VIDGALBLK_PUBLIC_DIR', VIDGALBLK_DIR_URL . 'public/');
     define('VIDGALBLK_DIR_PATH', plugin_dir_path(__FILE__));
 
-	require_once VIDGALBLK_DIR_PATH . '/includes/fs-lite.php';
+    // Drops this plugin's old entry from the Freemius SDK list (admin only, once).
+    require_once VIDGALBLK_DIR_PATH . '/includes/legacy-sdk-cleanup.php';
 
     // Used by the block's server-side render; loaded before anything can render.
     require_once VIDGALBLK_DIR_PATH . '/includes/helpers.php';
@@ -90,10 +99,6 @@ if (function_exists('vgb_fs')) {
                     return;
                 }
 
-                if ( function_exists( 'vgb_fs' ) && ( method_exists( vgb_fs(), 'is_activation_mode' ) ? vgb_fs()->is_activation_mode() : ( ! get_option( 'video-gallery-block-redirect', false ) || ( isset( $_GET['page'] ) && 'video-gallery-block-free-opt-in' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) ) ) ) ) {
-                    return;
-                }
-
                 wp_safe_redirect( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo' ) );
                 exit;
             }
@@ -101,6 +106,8 @@ if (function_exists('vgb_fs')) {
             public function enqueueBlockAssets() {
                 wp_register_script('plyr', VIDGALBLK_PUBLIC_DIR . 'js/plyr.js', [], '3.8.4', true);
                 wp_register_style('plyr', VIDGALBLK_PUBLIC_DIR . 'css/plyr.css', [], '3.8.4');
+                // Plyr's icons come from this plugin, never from a remote server.
+                wp_add_inline_script( 'plyr', 'window.vidgalblkPlyrSprite = ' . wp_json_encode( esc_url_raw( VIDGALBLK_PUBLIC_DIR . 'plyr.svg' ) ) . ';', 'before' );
                 wp_set_script_translations( 'vgb-video-gallery-view-script', 'video-gallery-block', VIDGALBLK_DIR_PATH . 'languages' );
             }
 
@@ -110,7 +117,6 @@ if (function_exists('vgb_fs')) {
 					wp_json_encode( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#pricing' ) )
 				), 'before' );
 			}
-
 
             public function vidgalblkEnqueueBlockEditorAssets() {
                 wp_enqueue_script('plyr');

@@ -267,7 +267,9 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * **AI provider you connect (optional).** The Edit with AI panel sends your request to the AI provider you connected in WordPress (Settings > Connectors), through WordPress's own AI client, and only when you press a button. What is sent: the text you typed, the gallery's current settings and, for titles and albums, the video links, file names and titles. Please see the terms of service and privacy policy of the provider you chose.
 
 = Plugin dashboard (Help & Demos) =
-The Help & Demos and Upgrade pages are shown only to users who can manage options (administrators). These are contacted by your browser, only while you have that dashboard page open. No data about your site is sent. The bPlugins and WordPress.org APIs the dashboard uses are listed under Third-Party Libraries below.
+The Help & Demos and Upgrade pages are shown only to users who can manage options (administrators). These are contacted by your browser, only while you have that dashboard page open. No data about your site is sent.
+* **bPlugins product API** (`https://api.bplugins.com`): the Pricing view asks for the plugin's plans and feature list. Only the plugin's product ID is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **WordPress.org Plugins API** (`https://api.wordpress.org/plugins/info/1.2/`): the dashboard lists other plugins by bPlugins. Only the author name is sent. [Privacy Policy](https://wordpress.org/about/privacy/).
 * **Plugin icon** (`https://ps.w.org`): the Pricing view loads the plugin's icon from the WordPress.org assets server. Your browser sends its IP address and browser details. [Privacy Policy](https://wordpress.org/about/privacy/).
 * **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
@@ -287,38 +289,13 @@ This plugin uses the following third-party libraries:
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 = bpl-tools =
-* Source / GitHub: https://github.com/bPlugins/bpl-tools
-* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins and WordPress.org for product data, and to Freemius for the checkout. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
-
-As the external service functionality is handled by bpl-tools as a third-party library, the following services are utilized:
-
-= bPlugins API =
-* Service URL: https://api.bplugins.com
-* Purpose: The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details.
-* Data Sent: Only the plugin slug is transmitted; no personal or site data is collected.
-* Terms of Service: https://bplugins.com/terms-of-service/
-* Privacy Policy: https://bplugins.com/privacy-policy/
-
-= WordPress.org Plugins API =
-* Service URL: https://api.wordpress.org/plugins/info/1.2/
-* Purpose: The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
-* Data Sent: Plugin slugs and author name; no personal or site data is collected.
-* Privacy Policy: https://wordpress.org/about/privacy/
-
+* Source: https://github.com/bPlugins/bpl-tools
+* License: GPL-2.0-or-later
+* Purpose: shared admin dashboard components and editor controls. The requests it makes are listed under External Services.
 
 == Build Process ==
 
-This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code is available in the `src/` directory.
-
-To build the plugin from source:
-1. Clone the repository: https://github.com/bPlugins/video-gallery-block-free
-2. Clone the shared library https://github.com/bPlugins/bpl-tools into the same parent folder, so `bpl-tools` sits next to the plugin folder. The source imports it from there.
-3. Install dependencies: `npm install`
-4. Run the build command: `npm run build`
-
-Build Tools Used: Webpack, Babel, PostCSS, Gulp.
+The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack, Babel, PostCSS). To build: clone the repository, clone https://github.com/bPlugins/bpl-tools next to the plugin folder, then run `npm install` and `npm run build`.
 
 == Changelog ==
 

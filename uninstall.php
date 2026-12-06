@@ -13,6 +13,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Internal flag, not user data, so it goes even without the opt-in.
+delete_option( 'vgb_sdk_entry_cleaned' );
+
 $vidgalblk_is_delete_data = get_option( 'vidgalblk_delete_data_on_uninstall', false );
 
 if ( ! $vidgalblk_is_delete_data ) {

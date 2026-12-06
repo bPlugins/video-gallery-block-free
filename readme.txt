@@ -1,5 +1,5 @@
 === Video Gallery Block – display your videos in a filterable gallery ===
-Contributors: bplugins, abuhayat, himur98, freemius
+Contributors: bplugins, abuhayat, himur98
 Tags: video gallery, youtube gallery, vimeo gallery, youtube feed, video playlist
 Tested up to: 7.1
 Stable tag: 1.8.2

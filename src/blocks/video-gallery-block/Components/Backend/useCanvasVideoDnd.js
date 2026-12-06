@@ -158,8 +158,8 @@ const useCanvasVideoDnd = ({
         sprintf(
           /* translators: %d: number of videos. */
           _n(
-            "%d video skipped — already in this gallery.",
-            "%d videos skipped — already in this gallery.",
+            "%d video skipped: already in this gallery.",
+            "%d videos skipped: already in this gallery.",
             result.duplicates,
             "video-gallery-block",
           ),
@@ -253,8 +253,8 @@ const useCanvasVideoDnd = ({
             ? sprintf(
                 /* translators: %d: number of videos. */
                 _n(
-                  "%d video skipped — already in this gallery.",
-                  "%d videos skipped — already in this gallery.",
+                  "%d video skipped: already in this gallery.",
+                  "%d videos skipped: already in this gallery.",
                   duplicates,
                   "video-gallery-block",
                 ),

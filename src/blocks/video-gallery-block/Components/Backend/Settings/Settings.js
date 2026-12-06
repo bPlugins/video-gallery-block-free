@@ -364,7 +364,7 @@ const Settings = ({
                         />
                         <p className="vgbFeedFootnote">
                           {__(
-                            "Your own video list is kept. Switch back to “My videos” any time to get it back.",
+                            "Your own video list is kept. Switch back to 'My videos' any time to get it back.",
                             "video-gallery-block",
                           )}
                         </p>
@@ -522,7 +522,7 @@ const Settings = ({
 
                             {false !== filter?.show && (
                               <TextControl
-                                label={__("“All” button label", "video-gallery-block")}
+                                label={__("'All' button label", "video-gallery-block")}
                                 value={filter?.commonLabel}
                                 onChange={(val) =>
                                   setAttributes({
@@ -721,7 +721,7 @@ const Settings = ({
                       checked={!!options?.showUploadTime}
                       onChange={(val) => setOption("showUploadTime", val)}
                       help={__(
-                        "How long ago each video was uploaded, like “3 days ago”. YouTube videos you add yourself need your YouTube API key (the one channel galleries use).",
+                        "How long ago each video was uploaded, like '3 days ago'. YouTube videos you add yourself need your YouTube API key (the one channel galleries use).",
                         "video-gallery-block",
                       )}
                     />
@@ -859,7 +859,7 @@ const Settings = ({
 
                     {!playInline && (
                       <ToggleControl
-                        label={__("Lightbox follows the video’s shape", "video-gallery-block")}
+                        label={__("Lightbox follows the video's shape", "video-gallery-block")}
                         checked={isPopupWidthAsRatio}
                         onChange={(val) => setAttributes({ isPopupWidthAsRatio: val })}
                       />

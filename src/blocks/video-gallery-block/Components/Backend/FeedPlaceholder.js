@@ -33,7 +33,7 @@ const FeedPlaceholder = ({ attributes, setAttributes, keyState, feedState }) => 
         "video-gallery-block",
       )
     : __(
-        "YouTube links need a site administrator to connect YouTube once (block settings → Video Source).",
+        "YouTube links need a site administrator to connect YouTube once (block settings > Video Source).",
         "video-gallery-block",
       );
 

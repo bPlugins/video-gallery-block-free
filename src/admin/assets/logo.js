@@ -1,7 +1,7 @@
 // Same artwork as the plugin icon on wordpress.org (assets/icon.svg), embedded so the dashboard
 // does not depend on a remote fetch or a cached older icon.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Video gallery grid with a tile popping to play">
-  <title>Video Gallery Block — grid pop-to-play</title>
+  <title>Video Gallery Block: grid pop-to-play</title>
   <defs>
     <linearGradient id="vgbAbg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f5223c"/>

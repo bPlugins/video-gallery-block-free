@@ -190,7 +190,7 @@ const BulkImport = ({ attributes, setAttributes, setActiveIndex }) => {
           added.length,
         ),
         adoptShortsRatio
-          ? __( "All vertical — thumbnail shape set to 9:16.", "video-gallery-block" )
+          ? __( "All vertical: thumbnail shape set to 9:16.", "video-gallery-block" )
           : null,
         duplicates
           ? sprintf(
@@ -208,8 +208,8 @@ const BulkImport = ({ attributes, setAttributes, setActiveIndex }) => {
           ? sprintf(
               /* translators: %d: number of lines. */
               _n(
-                "%d line skipped — not a link.",
-                "%d lines skipped — not links.",
+                "%d line skipped: not a link.",
+                "%d lines skipped: not links.",
                 rejected,
                 "video-gallery-block",
               ),
@@ -249,8 +249,8 @@ const BulkImport = ({ attributes, setAttributes, setActiveIndex }) => {
           ? sprintf(
               /* translators: %d: number of videos. */
               _n(
-                "%d video skipped — already in this gallery.",
-                "%d videos skipped — already in this gallery.",
+                "%d video skipped: already in this gallery.",
+                "%d videos skipped: already in this gallery.",
                 result.duplicates,
                 "video-gallery-block",
               ),
@@ -298,7 +298,7 @@ const BulkImport = ({ attributes, setAttributes, setActiveIndex }) => {
         rows={5}
         disabled={busy}
         onChange={(val) => setText(val)}
-        placeholder={"https://youtu.be/…\nhttps://vimeo.com/…"}
+        placeholder={"https://youtu.be/...\nhttps://vimeo.com/..."}
       />
 
       <Button
@@ -309,7 +309,7 @@ const BulkImport = ({ attributes, setAttributes, setActiveIndex }) => {
         {busy ? (
           <>
             <Spinner />
-            {__("Importing…", "video-gallery-block")}
+            {__("Importing...", "video-gallery-block")}
           </>
         ) : (
           __("Import videos", "video-gallery-block")

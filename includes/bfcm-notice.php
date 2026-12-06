@@ -572,7 +572,7 @@ if ( ! class_exists( 'VGBF_BFCM_Notice' ) ) {
 								<?php echo esc_html(
 									sprintf(
 										/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-										__( 'Biggest Black Friday Sale – Flat %s OFF!', 'video-gallery-block' ),
+										__( 'Biggest Black Friday Sale - Flat %s OFF!', 'video-gallery-block' ),
 										\VIDGALBLK\Deal::offText()
 									)
 								); ?>
@@ -605,7 +605,7 @@ if ( ! class_exists( 'VGBF_BFCM_Notice' ) ) {
 
 					<div class="bpl-actions">
 						<a href="<?php echo esc_url( $offer_url ); ?>" class="bpl-btn-cta">
-							<?php esc_html_e( 'Unlock PRO Features →', 'video-gallery-block' ); ?>
+							<?php esc_html_e( 'Unlock PRO Features', 'video-gallery-block' ); ?>
 						</a>
 						<a href="<?php echo esc_url( $fallback_url ); ?>" class="bpl-dismiss-btn" title="<?php esc_attr_e( 'Dismiss notice', 'video-gallery-block' ); ?>" aria-label="<?php esc_attr_e( 'Dismiss notice', 'video-gallery-block' ); ?>">
 							&times;
@@ -711,7 +711,7 @@ if ( ! class_exists( 'VGBF_BFCM_Notice' ) ) {
 						background: #fff8f8;
 					">
 						<div style="font-size: 13px; line-height: 1.5; color: #1e293b;">
-							🎉 <strong>
+							<strong>
 								<?php
 								echo esc_html(
 									sprintf(
@@ -733,7 +733,7 @@ if ( ! class_exists( 'VGBF_BFCM_Notice' ) ) {
 								?>
 							<?php endif; ?>
 							<a href="<?php echo esc_url( $offer_url ); ?>" style="margin-left: 8px; font-weight: 600; color: #d63638; text-decoration: underline;">
-								<?php esc_html_e( 'Claim Discount →', 'video-gallery-block' ); ?>
+								<?php esc_html_e( 'Claim Discount', 'video-gallery-block' ); ?>
 							</a>
 						</div>
 						<button type="button" class="bpl-row-dismiss" title="<?php esc_attr_e( 'Dismiss', 'video-gallery-block' ); ?>" style="

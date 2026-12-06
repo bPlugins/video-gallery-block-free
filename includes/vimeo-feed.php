@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** Videos on one page of the Simple API; it serves 3 pages at most. */
 const VIDGALBLK_VIMEO_PAGE = 20;
 function vidgalblk_vimeo_feed_parse( $host, $path ) {
-	$single = new WP_Error( 'vidgalblk_feed_single_video', __( 'This is a link to one video, not a list. Paste the link of a Vimeo profile (vimeo.com/name), channel (vimeo.com/channels/…) or showcase (vimeo.com/showcase/…) instead.', 'video-gallery-block' ) );
+	$single = new WP_Error( 'vidgalblk_feed_single_video', __( 'This is a link to one video, not a list. Paste the link of a Vimeo profile (vimeo.com/name), channel (vimeo.com/channels/...) or showcase (vimeo.com/showcase/...) instead.', 'video-gallery-block' ) );
 
 	if ( 'player.vimeo.com' === $host ) {
 		return $single;

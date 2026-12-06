@@ -81,7 +81,7 @@ function vidgalblk_feed_parse_url( $input ) {
 	}
 
 	if ( 'youtu.be' === $host || preg_match( '#^/(watch|shorts|live|embed)\b#', $path ) ) {
-		return new WP_Error( 'vidgalblk_feed_single_video', __( 'This is a link to one video, not a list. Paste the channel link (youtube.com/@name) or a playlist link (…/playlist?list=…) instead.', 'video-gallery-block' ) );
+		return new WP_Error( 'vidgalblk_feed_single_video', __( 'This is a link to one video, not a list. Paste the channel link (youtube.com/@name) or a playlist link (.../playlist?list=...) instead.', 'video-gallery-block' ) );
 	}
 
 	return new WP_Error( 'vidgalblk_feed_unsupported', __( 'That does not look like a YouTube channel or playlist link.', 'video-gallery-block' ) );
@@ -539,7 +539,7 @@ add_action(
 							'canManage'   => current_user_can( 'manage_options' ),
 							'fromConfig'  => defined( 'VIDGALBLK_YOUTUBE_API_KEY' ) && VIDGALBLK_YOUTUBE_API_KEY,
 							// Enough to recognise it, never enough to use it.
-							'masked'      => '' !== $key ? substr( $key, 0, 4 ) . '…' . substr( $key, -4 ) : '',
+							'masked'      => '' !== $key ? substr( $key, 0, 4 ) . '...' . substr( $key, -4 ) : '',
 						);
 					},
 				),
@@ -597,7 +597,7 @@ add_action(
 
 						return array(
 							'connected' => true,
-							'masked'    => substr( $key, 0, 4 ) . '…' . substr( $key, -4 ),
+							'masked'    => substr( $key, 0, 4 ) . '...' . substr( $key, -4 ),
 						);
 					},
 				),

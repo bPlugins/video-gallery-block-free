@@ -77,7 +77,7 @@ class BlockEditor {
 			return;
 		}
 
-		$message = __( 'Video Gallery needs the WordPress block editor, and something on this site has switched it off for this screen — usually the Classic Editor plugin, a "Disable Gutenberg" plugin, or a theme option. The empty box below is the classic editor; the gallery builder cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work.', 'video-gallery-block' );
+		$message = __( 'Video Gallery needs the WordPress block editor, and something on this site has switched it off for this screen: usually the Classic Editor plugin, a "Disable Gutenberg" plugin, or a theme option. The empty box below is the classic editor; the gallery builder cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work.', 'video-gallery-block' );
 
 		printf(
 			'<div class="notice notice-error"><p><strong>%s</strong></p><p>%s</p></div>',

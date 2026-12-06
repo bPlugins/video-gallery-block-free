@@ -19,7 +19,7 @@ class Pricing {
         add_submenu_page(
             self::PARENT_SLUG,
             __( 'Upgrade', 'video-gallery-block' ),
-            '<span class="vidgalblk-upgrade-menu">' . esc_html__( 'Upgrade', 'video-gallery-block' ) . '&nbsp;&nbsp;&#x27A4;</span>',
+            '<span class="vidgalblk-upgrade-menu">' . esc_html__( 'Upgrade', 'video-gallery-block' ) . '</span>',
             'manage_options',
             self::PRICING_URL
         );

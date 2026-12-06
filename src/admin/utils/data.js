@@ -357,7 +357,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> Lightbox video playback fixes — videos start reliably when opened, background audio stops upon switching slides, and returning to a watched YouTube video no longer freezes at 0:00.",
+          "<strong>Fix:</strong> Lightbox video playback fixes. Videos start reliably when opened, background audio stops upon switching slides, and returning to a watched YouTube video no longer freezes at 0:00.",
           "video-gallery-block",
         ),
         __(
@@ -476,11 +476,11 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "fix",
       list: [
         __(
-          "<strong>Fix:</strong> Editor Hover Tooltip Visibility — fixed an issue where the tooltip for the first row of videos in the gallery would be clipped by Gutenberg's block boundaries.",
+          "<strong>Fix:</strong> Editor Hover Tooltip Visibility. Fixed an issue where the tooltip for the first row of videos in the gallery would be clipped by Gutenberg's block boundaries.",
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> Editor Selection Border — fixed an issue where the blue selection outline would be hidden behind poster images in the editor.",
+          "<strong>Fix:</strong> Editor Selection Border. Fixed an issue where the blue selection outline would be hidden behind poster images in the editor.",
           "video-gallery-block",
         ),
       ],
@@ -490,15 +490,15 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "new",
       list: [
         __(
-          "<strong>New:</strong> Animated Album Filtering — switching album filters now features smooth FLIP layout transitions (sliding into place, fade-in, and scale effects) with zero external library overhead.",
+          "<strong>New:</strong> Animated Album Filtering. Switching album filters now features smooth FLIP layout transitions (sliding into place, fade-in, and scale effects) with zero external library overhead.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Editor Interaction & Double-Click Preview — single-clicking any video tile in the block editor selects it in the sidebar, while double-clicking opens the lightbox preview.",
+          "<strong>New:</strong> Editor Interaction & Double-Click Preview. Single-clicking any video tile in the block editor selects it in the sidebar, while double-clicking opens the lightbox preview.",
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> Editor Hover Tooltip Visibility — fixed an issue where the hover hint tooltip was clipped and hidden by thumbnail overflow boundaries in the editor.",
+          "<strong>Fix:</strong> Editor Hover Tooltip Visibility. Fixed an issue where the hover hint tooltip was clipped and hidden by thumbnail overflow boundaries in the editor.",
           "video-gallery-block",
         ),
       ],
@@ -508,55 +508,55 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "new",
       list: [
         __(
-          "<strong>New:</strong> Sort Order — show the gallery in the order you added the videos, or set it to Newest First / Oldest First and let the block keep it sorted automatically.",
+          "<strong>New:</strong> Sort Order. Show the gallery in the order you added the videos, or set it to Newest First / Oldest First and let the block keep it sorted automatically.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Row Alignment — when the last row of a gallery doesn't fill every column, align it left, center, or right instead of it always stretching to one side.",
+          "<strong>New:</strong> Row Alignment. When the last row of a gallery doesn't fill every column, align it left, center, or right instead of it always stretching to one side.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Per-Device Column & Row Gap — set the spacing between tiles separately for desktop, tablet, and mobile, the same way column counts already work per device.",
+          "<strong>New:</strong> Per-Device Column & Row Gap. Set the spacing between tiles separately for desktop, tablet, and mobile, the same way column counts already work per device.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Facebook Video Support — add Facebook videos to the gallery alongside YouTube and Vimeo, using Facebook's public embed player. No app or API key required.",
+          "<strong>New:</strong> Facebook Video Support. Add Facebook videos to the gallery alongside YouTube and Vimeo, using Facebook's public embed player. No app or API key required.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> GDPR Consent-Gated Embeds — a Require Consent Before Playing option shows a consent overlay in place of the player until a visitor agrees, so no third-party cookie is set before that.",
+          "<strong>New:</strong> GDPR Consent-Gated Embeds. A Require Consent Before Playing option shows a consent overlay in place of the player until a visitor agrees, so no third-party cookie is set before that.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Google Analytics 4 Video Tracking — a Send Video Play Events to Google Analytics option pushes a video_start event (title, provider, URL) to window.dataLayer whenever a visitor plays a video. Works with GA4 or Google Tag Manager already on the site.",
+          "<strong>New:</strong> Google Analytics 4 Video Tracking. A Send Video Play Events to Google Analytics option pushes a video_start event (title, provider, URL) to window.dataLayer whenever a visitor plays a video. Works with GA4 or Google Tag Manager already on the site.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Cached Thumbnails — YouTube and Vimeo thumbnails are downloaded into your Media Library the first time they're needed and served from your own site after that, so a thumbnail can never 404 again just because a provider reshuffled its sizes. Warms up gradually, at most one new thumbnail per page view.",
+          "<strong>New:</strong> Cached Thumbnails. YouTube and Vimeo thumbnails are downloaded into your Media Library the first time they're needed and served from your own site after that, so a thumbnail can never 404 again just because a provider reshuffled its sizes. Warms up gradually, at most one new thumbnail per page view.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Load More Pagination — a Videos Per Page setting under Layout Settings starts the gallery with that many tiles and reveals the rest behind a Load More button. Off by default (0 = show everything) so no existing gallery's appearance changes on upgrade.",
+          "<strong>New:</strong> Load More Pagination. A Videos Per Page setting under Layout Settings starts the gallery with that many tiles and reveals the rest behind a Load More button. Off by default (0 = show everything) so no existing gallery's appearance changes on upgrade.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> YouTube Shorts Filter — show every video, hide Shorts, or show only Shorts, detected from the link itself with no API key needed.",
+          "<strong>New:</strong> YouTube Shorts Filter. Show every video, hide Shorts, or show only Shorts, detected from the link itself with no API key needed.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Play Icon on Thumbnails — a play icon now sits over every tile by default, so a gallery reads as video content before anyone hovers or clicks. Its color, background, size, and hover zoom are all customizable under Style → Item, or it can be turned off entirely under Options.",
+          "<strong>New:</strong> Play Icon on Thumbnails. A play icon now sits over every tile by default, so a gallery reads as video content before anyone hovers or clicks. Its color, background, size, and hover zoom are all customizable under Style > Item, or it can be turned off entirely under Options.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Item Border & Shadow — Style → Item now has Border and Shadow controls for each individual thumbnail tile, the same way the overall gallery box already did.",
+          "<strong>New:</strong> Item Border & Shadow. Style > Item now has Border and Shadow controls for each individual thumbnail tile, the same way the overall gallery box already did.",
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> Filter button active/hover colors — the Button Hover/Active Colors control under Style → Filter had no effect on the active (current) filter button, and could leave the hover color stuck on the Load More button permanently instead of only on hover. Both now behave correctly.",
+          "<strong>Fix:</strong> Filter button active/hover colors. The Button Hover/Active Colors control under Style > Filter had no effect on the active (current) filter button, and could leave the hover color stuck on the Load More button permanently instead of only on hover. Both now behave correctly.",
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> Custom player controls in the lightbox — videos now consistently get the plugin's Plyr-based controls instead of occasionally falling back to the browser's default video controls.",
+          "<strong>Fix:</strong> Custom player controls in the lightbox. Videos now consistently get the plugin's Plyr-based controls instead of occasionally falling back to the browser's default video controls.",
           "video-gallery-block",
         ),
       ],
@@ -566,19 +566,19 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "new",
       list: [
         __(
-          "<strong>New:</strong> Bulk Import — paste a list of video links, one per line, and the whole gallery is built with titles and posters filled in automatically via WordPress oEmbed.",
+          "<strong>New:</strong> Bulk Import. Paste a list of video links, one per line, and the whole gallery is built with titles and posters filled in automatically via WordPress oEmbed.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Thumbnail Shape — tiles can be 16∶9, 4∶3, 1∶1 or 9∶16 instead of a fixed pixel height, so vertical Shorts and Reels are no longer cropped.",
+          "<strong>New:</strong> Thumbnail Shape. Tiles can be 16:9, 4:3, 1:1 or 9:16 instead of a fixed pixel height, so vertical Shorts and Reels are no longer cropped.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Video SEO markup (free) — each video gets Schema.org VideoObject JSON-LD so galleries can appear as video results in search.",
+          "<strong>New:</strong> Video SEO markup (free). Each video gets Schema.org VideoObject JSON-LD so galleries can appear as video results in search.",
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> Five ready-made sections — Video gallery with album filters, Course video library, Product demo showcase, Customer video stories, and Portfolio showreel wall.",
+          "<strong>New:</strong> Five ready-made sections. Video gallery with album filters, Course video library, Product demo showcase, Customer video stories, and Portfolio showreel wall.",
           "video-gallery-block",
         ),
         __(
@@ -598,7 +598,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Update:</strong> Vimeo thumbnails — pasting a Vimeo URL now fills in the title and poster.",
+          "<strong>Update:</strong> Vimeo thumbnails. Pasting a Vimeo URL now fills in the title and poster.",
           "video-gallery-block",
         ),
         __(
@@ -614,7 +614,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> Tablet and mobile column counts — items no longer overflow their columns.",
+          "<strong>Fix:</strong> Tablet and mobile column counts. Items no longer overflow their columns.",
           "video-gallery-block",
         ),
         __(
@@ -622,7 +622,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> Broken YouTube thumbnails — the block now steps down through available sizes.",
+          "<strong>Fix:</strong> Broken YouTube thumbnails. The block now steps down through available sizes.",
           "video-gallery-block",
         ),
         __(
@@ -678,7 +678,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Update:</strong> Videos no longer load data in the background — they now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth.",
+          "<strong>Update:</strong> Videos no longer load data in the background. They now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth.",
           "video-gallery-block",
         ),
         __(
@@ -889,7 +889,7 @@ export const pricingInfo = {
   planId: 34353,
   licenses: [1, 3, null],
   button: {
-    label: "Buy Now ➜",
+    label: "Buy Now",
   },
   featured: {
     selected: 3, // choose from licenses item
@@ -927,7 +927,7 @@ export const dealPageInfo = (info) => {
       discount,
       upTo,
       coupon,
-      label: __("Black Friday · Cyber Monday", "video-gallery-block"),
+      label: __("Black Friday and Cyber Monday", "video-gallery-block"),
       licenses: [1, 3, null],
       featured: 3,
       hero: {

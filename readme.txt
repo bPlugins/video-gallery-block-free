@@ -1,4 +1,4 @@
-=== Video Gallery Block – display your videos in a filterable gallery ===
+=== Video Gallery Block - display your videos in a filterable gallery ===
 Contributors: bplugins, abuhayat, himur98
 Tags: video gallery, youtube gallery, vimeo gallery, youtube feed, video playlist
 Tested up to: 7.1
@@ -13,7 +13,7 @@ Show a YouTube channel, playlist or Vimeo videos as a gallery that updates itsel
 
 == Description ==
 
-**Turn scattered YouTube and Vimeo videos into a beautiful, filterable gallery your visitors can browse and play in a lightbox – no code required.**
+**Turn scattered YouTube and Vimeo videos into a beautiful, filterable gallery your visitors can browse and play in a lightbox. No code required.**
 
 **[Video Gallery Block](https://bplugins.com/products/video-gallery-block/)** | **[Pricing](https://bplugins.com/products/video-gallery-block/pricing/)** | **[Docs](https://bplugins.com/docs/video-gallery-block/)** | **[Support](https://bplugins.com/support/)** | **[Demo](https://bblockswp.com/demo/video-gallery)**
 
@@ -25,7 +25,7 @@ https://youtu.be/BqockphExRI
 
 Organize videos into albums, let visitors filter by category, and play everything in an elegant lightbox popup. Thumbnails are generated automatically (or upload your own poster images), and captions keep every video labeled.
 
-The Pro version adds 31 more video blocks (most of them also play Wistia), live streams, view counts and advanced layouts like sliders, carousels, masonry grids, and playlist galleries – ideal for video portfolios, product galleries, training libraries, and course videos.
+The Pro version adds 31 more video blocks (most of them also play Wistia), live streams, view counts and advanced layouts like sliders, carousels, masonry grids, and playlist galleries, ideal for video portfolios, product galleries, training libraries, and course videos.
 
 ### Included Free
 
@@ -107,7 +107,7 @@ https://youtu.be/0cIHKcSjCmQ
 
 **From your WordPress dashboard (recommended):**
 
-1. Go to **Plugins → Add Plugin**.
+1. Go to **Plugins > Add Plugin**.
 2. Search for **"Video Gallery Block"**.
 3. Click **Install Now**, then **Activate**.
 4. Add the **Video Gallery Block** to any post or page in the Gutenberg editor.
@@ -115,7 +115,7 @@ https://youtu.be/0cIHKcSjCmQ
 **Manual installation:**
 
 1. Download the plugin ZIP file.
-2. Go to **Plugins → Add Plugin → Upload Plugin** and upload `video-gallery-block.zip`, or upload the plugin folder to `/wp-content/plugins/`.
+2. Go to **Plugins > Add Plugin > Upload Plugin** and upload `video-gallery-block.zip`, or upload the plugin folder to `/wp-content/plugins/`.
 3. Click **Install Now** and activate the plugin from the **Plugins** menu.
 
 == Frequently Asked Questions ==
@@ -369,7 +369,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 = 1.5.2 - 12 September 2026 =
 * **New - Animated Album Filtering.** Switching album filters now features smooth FLIP layout transitions (sliding into position, fade-in, and scale effects) without relying on jQuery or external libraries like Isotope.
 * **New - Editor Interaction & Double-Click Preview.** In the Gutenberg editor, single-clicking a video thumbnail selects it for editing in the sidebar, while double-clicking opens the lightbox preview directly.
-* **Fix - Editor Hover Tooltip Visibility.** Fixed an issue where the editor interaction hint tooltip ("Click to select · Double-click to preview") was clipped and hidden by thumbnail overflow rules.
+* **Fix - Editor Hover Tooltip Visibility.** Fixed an issue where the editor interaction hint tooltip ("Click to select, double-click to preview") was clipped and hidden by thumbnail overflow rules.
 
 = 1.5.1 - 9 September 2026 =
 * **New - Sort Order.** Show the gallery in the order you added the videos, or set it to Newest First / Oldest First and let the block keep it sorted automatically - useful after a Bulk Import, where re-ordering dozens of videos by hand was the alternative.
@@ -381,9 +381,9 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * **New - Cached Thumbnails.** YouTube and Vimeo thumbnails are now downloaded into your Media Library the first time they're needed and served from your own site after that. Every visitor's browser used to fetch them straight from YouTube or Vimeo on every page view; that's now one request, ever, per video, and a thumbnail can never 404 again just because a provider reshuffled its sizes. Warms up gradually - at most one new thumbnail is cached per page view, so a gallery full of uncached videos never turns a single visit into a dozen downloads at once.
 * **New - Load More Pagination.** A "Videos Per Page" setting under Layout Settings starts the gallery with that many tiles and reveals the rest, a page at a time, behind a Load More button. Off by default (0 = show everything, unchanged from before) so no existing gallery's appearance changes on upgrade.
 * **New - YouTube Shorts Filter.** An Options-panel control to show every video, hide Shorts, or show only Shorts - useful once Bulk Import has pulled in a mixed batch. Shorts are recognised from the link itself, so this needs no API key and no per-video tagging.
-* **New - Play Icon on Thumbnails.** A small play icon now sits over every tile by default, so a gallery reads as video content before anyone hovers or clicks - can be turned off under Options. Once it's on, Style → Item lets you set its color, background, size, and how much it zooms in on hover (or turn that zoom off entirely).
-* **New - Item Border & Shadow.** Style → Item now has the same Border and Shadow controls the overall gallery box already had, but for each individual tile - rounded corners and a drop shadow on the thumbnails themselves, not just the gallery container.
-* **Fix - Filter button active/hover colors.** The "Button Hover/Active Colors" control under Style → Filter had no effect on the active ("current") filter button and, on the Load More button, could leave the hover color applied permanently instead of only on hover. Both now behave as the labels say.
+* **New - Play Icon on Thumbnails.** A small play icon now sits over every tile by default, so a gallery reads as video content before anyone hovers or clicks. It can be turned off under Options. Once it's on, Style > Item lets you set its color, background, size, and how much it zooms in on hover (or turn that zoom off entirely).
+* **New - Item Border & Shadow.** Style > Item now has the same Border and Shadow controls the overall gallery box already had, but for each individual tile: rounded corners and a drop shadow on the thumbnails themselves, not just the gallery container.
+* **Fix - Filter button active/hover colors.** The "Button Hover/Active Colors" control under Style > Filter had no effect on the active ("current") filter button and, on the Load More button, could leave the hover color applied permanently instead of only on hover. Both now behave as the labels say.
 * **Fix - Custom player controls in the lightbox.** Videos opened in the lightbox now consistently get the plugin's Plyr-based player controls instead of occasionally falling back to the browser's default video controls.
 
 = 1.5.0 - 7 September 2026 =
@@ -402,7 +402,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * **Fixed: one broken gallery took down every other gallery on the page.**
 * **Fixed: galleries appeared in the site's own search results**, and following the result landed on the front page. The Video Gallery post type is admin-only now; nothing about editing changes.
 * **Fixed: closing a lightbox could break other galleries** - and any other plugin using the same lightbox - on the same page. The lightbox also opens over the page now rather than inside the gallery, so themes can no longer clip it.
-* **Fixed: the editor’s Get Premium link never pointed at the local pricing screen**, and the editor never loaded its translations. Both were attached to a script handle that does not exist (`vgb-video-gallery-block-editor-script` rather than `vgb-video-gallery-editor-script`).
+* **Fixed: the editor's Get Premium link never pointed at the local pricing screen**, and the editor never loaded its translations. Both were attached to a script handle that does not exist (`vgb-video-gallery-block-editor-script` rather than `vgb-video-gallery-editor-script`).
 * **Added: a Show Filter Bar toggle.** The setting existed in the block's data but was never read, and there was no control for it.
 * **Removed jQuery and Isotope from the front end** (about 120 KB less JavaScript). Filtering is no longer silently dead on sites that defer or dequeue jQuery, and the front-end layout now matches the editor.
 * Thumbnails are lazy-loaded and carry `alt` text; filter buttons and thumbnail links carry accessible labels.

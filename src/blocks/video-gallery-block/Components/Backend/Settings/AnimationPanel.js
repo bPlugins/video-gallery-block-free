@@ -43,7 +43,7 @@ const AnimationPanel = ({ attributes, setAttributes }) => {
             isBlock
             __nextHasNoMarginBottom
             help={__(
-              "Visitors who turned on “reduce motion” on their device see no movement.",
+              "Visitors who turned on 'reduce motion' on their device see no movement.",
               "video-gallery-block",
             )}>
             <ToggleGroupControlOption value="slow" label={__("Slow", "video-gallery-block")} />

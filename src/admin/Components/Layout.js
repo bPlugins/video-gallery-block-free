@@ -4,7 +4,6 @@ import Header from "../../../../bpl-tools/Admin/Header";
 
 const navigation = [
   { name: "Welcome", href: "/welcome" },
-  { name: "Blocks", href: "/blocks" },
   { name: "Demos", href: "/demos" },
   { name: "AI Setup", href: "/ai" },
   { name: "Pricing", href: "/pricing" },

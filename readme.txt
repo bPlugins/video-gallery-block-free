@@ -61,7 +61,7 @@ https://youtu.be/mtPZe8Uxd8s
 - **Thumbnail Shape:** Lay tiles out as 16:9, 4:3, 1:1 or 9:16 for vertical Shorts and Reels, instead of a fixed pixel height.
 - **Ready-Made Section Patterns:** Five finished patterns in the inserter (album filters, course library, product demo, customer stories, portfolio showreel).
 - **Load More Pagination:** Show a first batch of videos; a Load More button reveals the rest.
-- **YouTube Shorts Filter:** Show every video, hide Shorts, or show only Shorts — detected from the link itself, no API key needed.
+- **YouTube Shorts Filter:** Show every video, hide Shorts, or show only Shorts - detected from the link itself, no API key needed.
 - **YouTube & Vimeo Channel Auto-Feed:** New uploads appear on the schedule you choose (hourly to daily), or click "Check now". Vimeo needs no key; YouTube needs a free Data API key once, with setup steps in the sidebar.
 - **Feed Alerts:** If a feed stops updating, administrators see what is wrong and where to fix it, with an optional email.
 - **Play in Place:** Play a video inside its own tile instead of the lightbox.
@@ -93,7 +93,7 @@ https://youtu.be/0cIHKcSjCmQ
 4. Create albums for filtering, adjust columns and layout, and customize styling; enable or disable filter buttons.
 5. Preview the page on different devices, then publish.
 
-**Using Premium Blocks:** The Pro blocks (Video Slider, Parallax Row and the rest) come with the Pro plugin — install and activate it and they appear in the inserter alongside the free block. To see what they do first, use the **Check Pro Version** button in the block toolbar, or browse the [live demos](https://bblockswp.com/demo/video-gallery).
+**Using Premium Blocks:** The Pro blocks (Video Slider, Parallax Row and the rest) come with the Pro plugin - install and activate it and they appear in the inserter alongside the free block. To see what they do first, use the **Check Pro Version** button in the block toolbar, or browse the [live demos](https://bblockswp.com/demo/video-gallery).
 
 [Live Demo](https://bblockswp.com/demo/video-gallery) | [Get Video Gallery Block PRO](https://bplugins.com/products/video-gallery-block/pricing/)
 
@@ -314,8 +314,9 @@ This plugin uses a build process to generate the production assets (JS/CSS) loca
 
 To build the plugin from source:
 1. Clone the repository: https://github.com/bPlugins/video-gallery-block-free
-2. Install dependencies: `npm install`
-3. Run the build command: `npm run build`
+2. Clone the shared library https://github.com/bPlugins/bpl-tools into the same parent folder, so `bpl-tools` sits next to the plugin folder. The source imports it from there.
+3. Install dependencies: `npm install`
+4. Run the build command: `npm run build`
 
 Build Tools Used: Webpack, Babel, PostCSS, Gulp.
 
@@ -348,7 +349,7 @@ Build Tools Used: Webpack, Babel, PostCSS, Gulp.
 * New: Edit with AI. Describe the gallery you want and preview the changes before you apply them, write titles for videos that have none, and sort videos into albums. It needs WordPress 7.0 or newer and an AI provider connected under Settings > Connectors; nothing happens until you press a button, and you can undo it.
 * New: A single, polite request to rate the plugin appears on the Dashboard and Plugins screens after a week of use. It can be dismissed or postponed, never returns once dismissed, and is not shown on sites with a Pro license.
 * Improvement: Faster galleries. Cached YouTube and Vimeo thumbnails now get a smaller copy and explicit width and height, so phones and standard screens download less and the page no longer shifts while images load. The look of the gallery does not change.
-* Fix: Lightbox video playback fixes — videos start reliably when opened, background audio stops upon switching slides, and returning to a watched YouTube video no longer freezes at 0:00.
+* Fix: Lightbox video playback fixes - videos start reliably when opened, background audio stops upon switching slides, and returning to a watched YouTube video no longer freezes at 0:00.
 * Tweak: Added Help and Demo action links on the Plugins screen row.
 
 = 1.7.0 - 28 October 2026 =
@@ -385,45 +386,45 @@ Build Tools Used: Webpack, Babel, PostCSS, Gulp.
 * Fix: Facebook Reel links now open as Facebook videos.
 
 = 1.5.3 - 15 September 2026 =
-* **Fix — Editor Hover Tooltip Visibility.** Fixed an issue where the tooltip for the first row of videos in the gallery would be clipped by Gutenberg's block boundaries.
-* **Fix — Editor Selection Border.** Fixed an issue where the blue selection outline would be hidden behind poster images in the editor.
+* **Fix - Editor Hover Tooltip Visibility.** Fixed an issue where the tooltip for the first row of videos in the gallery would be clipped by Gutenberg's block boundaries.
+* **Fix - Editor Selection Border.** Fixed an issue where the blue selection outline would be hidden behind poster images in the editor.
 
 = 1.5.2 - 12 September 2026 =
-* **New — Animated Album Filtering.** Switching album filters now features smooth FLIP layout transitions (sliding into position, fade-in, and scale effects) without relying on jQuery or external libraries like Isotope.
-* **New — Editor Interaction & Double-Click Preview.** In the Gutenberg editor, single-clicking a video thumbnail selects it for editing in the sidebar, while double-clicking opens the lightbox preview directly.
-* **Fix — Editor Hover Tooltip Visibility.** Fixed an issue where the editor interaction hint tooltip ("Click to select · Double-click to preview") was clipped and hidden by thumbnail overflow rules.
+* **New - Animated Album Filtering.** Switching album filters now features smooth FLIP layout transitions (sliding into position, fade-in, and scale effects) without relying on jQuery or external libraries like Isotope.
+* **New - Editor Interaction & Double-Click Preview.** In the Gutenberg editor, single-clicking a video thumbnail selects it for editing in the sidebar, while double-clicking opens the lightbox preview directly.
+* **Fix - Editor Hover Tooltip Visibility.** Fixed an issue where the editor interaction hint tooltip ("Click to select · Double-click to preview") was clipped and hidden by thumbnail overflow rules.
 
 = 1.5.1 - 9 September 2026 =
-* **New — Sort Order.** Show the gallery in the order you added the videos, or set it to Newest First / Oldest First and let the block keep it sorted automatically — useful after a Bulk Import, where re-ordering dozens of videos by hand was the alternative.
-* **New — Row Alignment.** When the last row of a gallery doesn't fill every column, it can now be aligned left, center, or right instead of being left stretched to one side by default.
-* **New — Per-Device Column & Row Gap.** Column Gap and Row Gap are now set separately for desktop, tablet, and mobile, matching how the column count already worked per device.
-* **New — Facebook Video Support.** Facebook videos can be added to a gallery alongside YouTube and Vimeo. Playback uses Facebook's public embed player, which needs no app registration or API key — unlike Facebook's oEmbed API, which does.
-* **New — Consent-Gated Embeds.** An "Require Consent Before Playing" option shows a consent overlay in place of the player until a visitor agrees, so no third-party YouTube/Vimeo/Facebook cookie is set before that. The choice is remembered in the visitor's browser.
-* **New — Google Analytics 4 Video Tracking.** A "Send Video Play Events to Google Analytics" option pushes a `video_start` event to `window.dataLayer` — with the video's title, provider (YouTube/Vimeo/Facebook/other), and URL — every time a visitor opens a video. Works with GA4 or Google Tag Manager already installed on the site; nothing else to configure.
-* **New — Cached Thumbnails.** YouTube and Vimeo thumbnails are now downloaded into your Media Library the first time they're needed and served from your own site after that. Every visitor's browser used to fetch them straight from YouTube or Vimeo on every page view; that's now one request, ever, per video, and a thumbnail can never 404 again just because a provider reshuffled its sizes. Warms up gradually — at most one new thumbnail is cached per page view, so a gallery full of uncached videos never turns a single visit into a dozen downloads at once.
-* **New — Load More Pagination.** A "Videos Per Page" setting under Layout Settings starts the gallery with that many tiles and reveals the rest, a page at a time, behind a Load More button. Off by default (0 = show everything, unchanged from before) so no existing gallery's appearance changes on upgrade.
-* **New — YouTube Shorts Filter.** An Options-panel control to show every video, hide Shorts, or show only Shorts — useful once Bulk Import has pulled in a mixed batch. Shorts are recognised from the link itself, so this needs no API key and no per-video tagging.
-* **New — Play Icon on Thumbnails.** A small play icon now sits over every tile by default, so a gallery reads as video content before anyone hovers or clicks — can be turned off under Options. Once it's on, Style → Item lets you set its color, background, size, and how much it zooms in on hover (or turn that zoom off entirely).
-* **New — Item Border & Shadow.** Style → Item now has the same Border and Shadow controls the overall gallery box already had, but for each individual tile — rounded corners and a drop shadow on the thumbnails themselves, not just the gallery container.
-* **Fix — Filter button active/hover colors.** The "Button Hover/Active Colors" control under Style → Filter had no effect on the active ("current") filter button and, on the Load More button, could leave the hover color applied permanently instead of only on hover. Both now behave as the labels say.
-* **Fix — Custom player controls in the lightbox.** Videos opened in the lightbox now consistently get the plugin's Plyr-based player controls instead of occasionally falling back to the browser's default video controls.
+* **New - Sort Order.** Show the gallery in the order you added the videos, or set it to Newest First / Oldest First and let the block keep it sorted automatically - useful after a Bulk Import, where re-ordering dozens of videos by hand was the alternative.
+* **New - Row Alignment.** When the last row of a gallery doesn't fill every column, it can now be aligned left, center, or right instead of being left stretched to one side by default.
+* **New - Per-Device Column & Row Gap.** Column Gap and Row Gap are now set separately for desktop, tablet, and mobile, matching how the column count already worked per device.
+* **New - Facebook Video Support.** Facebook videos can be added to a gallery alongside YouTube and Vimeo. Playback uses Facebook's public embed player, which needs no app registration or API key - unlike Facebook's oEmbed API, which does.
+* **New - Consent-Gated Embeds.** An "Require Consent Before Playing" option shows a consent overlay in place of the player until a visitor agrees, so no third-party YouTube/Vimeo/Facebook cookie is set before that. The choice is remembered in the visitor's browser.
+* **New - Google Analytics 4 Video Tracking.** A "Send Video Play Events to Google Analytics" option pushes a `video_start` event to `window.dataLayer` - with the video's title, provider (YouTube/Vimeo/Facebook/other), and URL - every time a visitor opens a video. Works with GA4 or Google Tag Manager already installed on the site; nothing else to configure.
+* **New - Cached Thumbnails.** YouTube and Vimeo thumbnails are now downloaded into your Media Library the first time they're needed and served from your own site after that. Every visitor's browser used to fetch them straight from YouTube or Vimeo on every page view; that's now one request, ever, per video, and a thumbnail can never 404 again just because a provider reshuffled its sizes. Warms up gradually - at most one new thumbnail is cached per page view, so a gallery full of uncached videos never turns a single visit into a dozen downloads at once.
+* **New - Load More Pagination.** A "Videos Per Page" setting under Layout Settings starts the gallery with that many tiles and reveals the rest, a page at a time, behind a Load More button. Off by default (0 = show everything, unchanged from before) so no existing gallery's appearance changes on upgrade.
+* **New - YouTube Shorts Filter.** An Options-panel control to show every video, hide Shorts, or show only Shorts - useful once Bulk Import has pulled in a mixed batch. Shorts are recognised from the link itself, so this needs no API key and no per-video tagging.
+* **New - Play Icon on Thumbnails.** A small play icon now sits over every tile by default, so a gallery reads as video content before anyone hovers or clicks - can be turned off under Options. Once it's on, Style → Item lets you set its color, background, size, and how much it zooms in on hover (or turn that zoom off entirely).
+* **New - Item Border & Shadow.** Style → Item now has the same Border and Shadow controls the overall gallery box already had, but for each individual tile - rounded corners and a drop shadow on the thumbnails themselves, not just the gallery container.
+* **Fix - Filter button active/hover colors.** The "Button Hover/Active Colors" control under Style → Filter had no effect on the active ("current") filter button and, on the Load More button, could leave the hover color applied permanently instead of only on hover. Both now behave as the labels say.
+* **Fix - Custom player controls in the lightbox.** Videos opened in the lightbox now consistently get the plugin's Plyr-based player controls instead of occasionally falling back to the browser's default video controls.
 
 = 1.5.0 - 7 September 2026 =
-* **New — Bulk Import.** Paste a list of video links, one per line, and the whole gallery is built: each video arrives with its title and poster already filled in, resolved through WordPress own oEmbed proxy so there is no API key to obtain and no third-party service involved. Duplicate links and lines that are not links are skipped and reported rather than silently added. Adding twenty videos was sixty fields of typing; it is now one paste.
-* **New — Thumbnail Shape.** Tiles can be 16:9, 4:3, 1:1 or 9:16 instead of a fixed pixel height, so vertical Shorts and Reels stop being cropped to a letterbox. Importing a gallery made entirely of Shorts links sets 9:16 on its own. Galleries built before this option keep the exact height they had.
-* **New — Video SEO markup, in the free version.** Each video in a gallery is now described to search engines with Schema.org `VideoObject` JSON-LD: title, thumbnail, publish date and the player URL. It is what lets a gallery show up as a video result rather than as an unreadable grid, and it is the same markup AI search reads. Every comparable free plugin sells this as a premium feature. There is a **Video SEO markup** toggle under Options for sites whose SEO plugin already does it.
-* Only videos that have a caption and a fetchable thumbnail are described — an invented title is worse for a site than no markup at all. Pasting a YouTube or Vimeo URL fills the caption in automatically, so this usually needs no work.
+* **New - Bulk Import.** Paste a list of video links, one per line, and the whole gallery is built: each video arrives with its title and poster already filled in, resolved through WordPress own oEmbed proxy so there is no API key to obtain and no third-party service involved. Duplicate links and lines that are not links are skipped and reported rather than silently added. Adding twenty videos was sixty fields of typing; it is now one paste.
+* **New - Thumbnail Shape.** Tiles can be 16:9, 4:3, 1:1 or 9:16 instead of a fixed pixel height, so vertical Shorts and Reels stop being cropped to a letterbox. Importing a gallery made entirely of Shorts links sets 9:16 on its own. Galleries built before this option keep the exact height they had.
+* **New - Video SEO markup, in the free version.** Each video in a gallery is now described to search engines with Schema.org `VideoObject` JSON-LD: title, thumbnail, publish date and the player URL. It is what lets a gallery show up as a video result rather than as an unreadable grid, and it is the same markup AI search reads. Every comparable free plugin sells this as a premium feature. There is a **Video SEO markup** toggle under Options for sites whose SEO plugin already does it.
+* Only videos that have a caption and a fetchable thumbnail are described - an invented title is worse for a site than no markup at all. Pasting a YouTube or Vimeo URL fills the caption in automatically, so this usually needs no work.
 * Fixed: a gallery placed with the `[video_gallery]` shortcode had its SEO markup stripped, because the shortcode ran the whole rendered gallery through `wp_kses_post()`, which allows no `<script>` at all. The shortcode now checks the block it is rendering instead, which is the stricter half of what that filter was standing in for.
 * **The gallery is now rendered by the server**, not built from scratch in the browser after the page loads. Search engines see the videos, thumbnails and captions; the space where the gallery goes is no longer blank while the page waits on JavaScript; and a gallery still works as a list of video links if that JavaScript never arrives.
 * **Fixed: the gallery never appeared on sites that delay JavaScript.** The block only ever listened for `DOMContentLoaded`, which performance plugins (WP Rocket's "Delay JavaScript execution", LiteSpeed, Perfmatters) run scripts after. On those sites visitors saw an empty space.
-* **Fixed: tablet and mobile column counts.** Items kept a pixel gutter that the responsive rules did not account for, so each was wider than the column it had to fit — a gallery set to two columns on tablet rendered one.
+* **Fixed: tablet and mobile column counts.** Items kept a pixel gutter that the responsive rules did not account for, so each was wider than the column it had to fit - a gallery set to two columns on tablet rendered one.
 * **Fixed: album filters broke for any album name that was not plain English.** Album classes were slugified from the name, which dropped every Bengali, Cyrillic, Arabic and CJK character and produced an invalid selector; names starting with a digit did too, and names that slugified alike ("Music Videos" and "music-videos") collided. Albums are now identified by position.
 * **Fixed: broken YouTube thumbnails.** The block always asked for `maxresdefault.jpg`, which does not exist for every video. Thumbnails now step down through the sizes YouTube actually has.
 * **Vimeo thumbnails.** Pasting a Vimeo URL now fills in the title and the poster, the same as YouTube. Existing Vimeo videos have their thumbnail resolved on the server and cached.
 * **Fixed: captions with formatting showed the visitor literal `<b>` tags.**
 * **Fixed: one broken gallery took down every other gallery on the page.**
 * **Fixed: galleries appeared in the site's own search results**, and following the result landed on the front page. The Video Gallery post type is admin-only now; nothing about editing changes.
-* **Fixed: closing a lightbox could break other galleries** — and any other plugin using the same lightbox — on the same page. The lightbox also opens over the page now rather than inside the gallery, so themes can no longer clip it.
+* **Fixed: closing a lightbox could break other galleries** - and any other plugin using the same lightbox - on the same page. The lightbox also opens over the page now rather than inside the gallery, so themes can no longer clip it.
 * **Fixed: the editor’s Get Premium link never pointed at the local pricing screen**, and the editor never loaded its translations. Both were attached to a script handle that does not exist (`vgb-video-gallery-block-editor-script` rather than `vgb-video-gallery-editor-script`).
 * **Added: a Show Filter Bar toggle.** The setting existed in the block's data but was never read, and there was no control for it.
 * **Removed jQuery and Isotope from the front end** (about 120 KB less JavaScript). Filtering is no longer silently dead on sites that defer or dequeue jQuery, and the front-end layout now matches the editor.
@@ -438,7 +439,7 @@ Build Tools Used: Webpack, Babel, PostCSS, Gulp.
 * Added 23 new premium blocks including Video Shorts Reel, Video Showcase Wall, Video Curriculum Accordion, Video Hotspot Scene, Video Tabs Gallery, Video Scrollytelling Showcase, Video Timeline Gallery, Video Bento Grid, Video Comparison Gallery, Video Justified Gallery, Video Expanding Panels, Video Wall with Floating Player (PiP), Video Swipe Deck, Video Marquee Wall, Video Flip Cards Gallery, Video Map Gallery, Video Stories, Video Podcast Episodes, Video Property Tour Gallery, Video Workout Planner, Video Wedding Story Gallery, Video Menu Showcase, and Video Feature Tour.
 * Introduced a redesigned admin dashboard with an improved user experience.
 * Performance: Greatly improved page performance when several video blocks are used on the same page.
-* Performance: Videos no longer load data in the background — they now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth.
+* Performance: Videos no longer load data in the background - they now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth.
 * Parallax Row Video Gallery: Fixed scroll stuttering by switching the parallax effect to GPU-accelerated, requestAnimationFrame-based updates and rendering posters instead of video elements until played.
 * Video Carousel Gallery: Cards now show a poster image and load the video only on hover; off-screen videos are fully released.
 * Video Slider: Now uses click-to-play, so videos no longer stream in the background.

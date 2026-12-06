@@ -158,6 +158,11 @@ const filterBarCSS = (filterBar, barSl, buttonSl) => {
   }).join("\n");
 };
 
+// Google Fonts load only after the site owner turns them on in the dashboard.
+const googleFontsOn = () => !!window.vidgalblkGoogleFonts;
+const googleFontLink = (typo) =>
+  googleFontsOn() ? getTypoCSS("", typo)?.googleFontLink || "" : "";
+
 /**
  * The Load More button's own look. Each part is written only once it was set:
  * until then it keeps following the filter buttons' typography and colors.
@@ -183,7 +188,7 @@ const loadMoreCSS = (style, btn) => {
   if (undefined !== style.spaceAbove && "" !== style.spaceAbove) {
     out.push(`${btn}{margin-top: ${Math.max(0, parseInt(style.spaceAbove) || 0)}px;}`);
   }
-  return { fonts: typo?.googleFontLink || "", css: out.join("\n") };
+  return { fonts: googleFontsOn() ? typo?.googleFontLink || "" : "", css: out.join("\n") };
 };
 
 const Style = ({ attributes, id, isEditor, galleryRef }) => {
@@ -222,24 +227,25 @@ const Style = ({ attributes, id, isEditor, galleryRef }) => {
   const galleryItemSl = `${videoGallerySl} .videoGallery .galleryItem`;
   const galleryItemHoverPlayIconSl = `${galleryItemSl}:hover .playIcon`;
   const playIconPx = playIconSize ?? 54;
-  const fancyMainSl = `.${id}-fancyBox`;
+  const lightboxSl = `.${id}-lightbox`;
   const itemCaption = `${videoGallerySl} .videoGallery .galleryItemCaption`;
-  const lightBoxCaption = `${fancyMainSl} .f-caption, ${fancyMainSl} .fancybox__caption, ${fancyMainSl} .fancybox__caption-inner`;
-  const videoSizeFit = `${fancyMainSl} .f-html5video, ${fancyMainSl} .fancybox__html5video`;
-  const editorLightBoxCaption = `${fancyMainSl} .f-caption`;
+  // The caption box holds the colours and padding; the text inside takes the typography.
+  const lightBoxCaption = `${lightboxSl} .gslide-description`;
+  const lightBoxCaptionText = `${lightBoxCaption}, ${lightboxSl} .gslide-desc`;
+  const videoSizeFit = `${lightboxSl} .plyr__video-wrapper video`;
 
   // Apply lightbox caption styles directly via inline styles in the editor
-  // This bypasses CSS specificity issues where Fancybox's own styles override the <style> tag
+  // The lightbox sits outside the editor canvas, where the <style> tag below does not reach
   useEffect(() => {
     if (!isEditor || !galleryRef?.current) return; // Editor only
 
     const captionStyles = styles?.lightBoxCaption;
     if (!captionStyles) return;
 
-    // Load Google Font in the main document so Fancybox can use it outside the iframe
+    // Load Google Font in the main document so the lightbox can use it outside the iframe
     const typo = captionStyles.typography || {};
     const isEmptyFamily = !typo.fontFamily || typo.fontFamily === "Default";
-    if (!isEmptyFamily && typo.isUploadFont !== false) {
+    if (googleFontsOn() && !isEmptyFamily && typo.isUploadFont !== false) {
       const fontVariant = typo.fontVariant || 400;
       let linkQuery = "";
       if (fontVariant !== 400) {
@@ -308,25 +314,22 @@ const Style = ({ attributes, id, isEditor, galleryRef }) => {
       const doc2 = galleryRef.current?.ownerDocument;
 
       const elements = new Set();
-      if (doc1) doc1.querySelectorAll(".f-caption").forEach(el => elements.add(el));
-      if (doc2) doc2.querySelectorAll(".f-caption").forEach(el => elements.add(el));
+      if (doc1) doc1.querySelectorAll(".gslide-description").forEach(el => elements.add(el));
+      if (doc2) doc2.querySelectorAll(".gslide-description").forEach(el => elements.add(el));
 
       elements.forEach(applyStylesToCaption);
     };
     applyCurrent();
 
-    // Watch for Fancybox dynamically adding caption elements
+    // Watch for the lightbox adding its caption elements
     const observer = new MutationObserver((mutations) => {
       let shouldApply = false;
       for (const mutation of mutations) {
         for (const node of mutation.addedNodes) {
           if (node.nodeType === 1) {
             if (
-              node.classList?.contains("f-caption") ||
-              node.classList?.contains("fancybox__container") ||
-              node.classList?.contains("vidgalblkFancyBox") ||
-              node.querySelector?.(".f-caption") ||
-              node.querySelector?.(".fancybox__container")
+              node.classList?.contains("glightbox-container") ||
+              node.querySelector?.(".gslide-description")
             ) {
               shouldApply = true;
               break;
@@ -354,14 +357,13 @@ const Style = ({ attributes, id, isEditor, galleryRef }) => {
     <style
       dangerouslySetInnerHTML={{
         __html: sanitizeStyleTag(`
-		${getTypoCSS("", filterBtnTypo)?.googleFontLink}
-		${getTypoCSS("", styles?.caption?.typography)?.googleFontLink}
-		${getTypoCSS("", styles?.lightBoxCaption?.typography)?.googleFontLink}
+		${googleFontLink(filterBtnTypo)}
+		${googleFontLink(styles?.caption?.typography)}
+		${googleFontLink(styles?.lightBoxCaption?.typography)}
 
 		${getTypoCSS(buttonSl, filterBtnTypo)?.styles}
 		${getTypoCSS(itemCaption, styles?.caption?.typography)?.styles}
-		${getTypoCSS(lightBoxCaption, styles?.lightBoxCaption?.typography)?.styles?.replace(/;/g, " !important;")}
-		${getTypoCSS(editorLightBoxCaption, styles?.lightBoxCaption?.typography)?.styles?.replace(/;/g, " !important;")}
+		${getTypoCSS(lightBoxCaptionText, styles?.lightBoxCaption?.typography)?.styles?.replace(/;/g, " !important;")}
 
 		#${id}{
 			${varsToCSS(layoutVars(attributes))}
@@ -373,11 +375,6 @@ const Style = ({ attributes, id, isEditor, galleryRef }) => {
 		}
 
 		${lightBoxCaption}{
-			${getColorsCSS(styles?.lightBoxCaption?.colors)?.replace(/;/g, " !important;")}
-			padding: ${getSpaceCSS(styles?.lightBoxCaption?.padding)} !important;
-		}
-
-		${editorLightBoxCaption}{
 			${getColorsCSS(styles?.lightBoxCaption?.colors)?.replace(/;/g, " !important;")}
 			padding: ${getSpaceCSS(styles?.lightBoxCaption?.padding)} !important;
 		}
@@ -431,13 +428,10 @@ const Style = ({ attributes, id, isEditor, galleryRef }) => {
 		${
       isPopupWidthAsRatio
         ? `
-			${fancyMainSl} .fancybox-content{
-				background: #0000 !important;
-			}
-			${fancyMainSl} .plyr{
+			${lightboxSl} .plyr{
 				width: fit-content;
 			}
-			${fancyMainSl} .plyr .plyr__controls{
+			${lightboxSl} .plyr .plyr__controls{
 				justify-content: flex-start;
 			}
 		`

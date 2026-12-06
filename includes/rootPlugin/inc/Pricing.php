@@ -25,7 +25,7 @@ class Pricing {
         );
     }
 
-    /** Same yellow-green the Freemius SDK gives its "Upgrade" link. */
+    /** Yellow-green for the "Upgrade" link. */
     function menuStyle() { ?>
         <style>
             #adminmenu .vidgalblk-upgrade-menu { color: greenyellow; }

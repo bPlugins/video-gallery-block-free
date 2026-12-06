@@ -20,17 +20,15 @@ import {
   ToggleControl,
 } from "@wordpress/components";
 
-import {
-  Label,
-  Background,
-  Device,
-  ColorControl,
-  ColorsControl,
-  HelpPanel,
-  Typography,
-  ShadowControl,
-  ItemsPanel,
-} from "../../../../../../../bpl-tools/Components";
+import Label from "../../../../../../../bpl-tools/Components/Label/Label";
+import Background from "../../../../../../../bpl-tools/Components/Background/Background";
+import Device from "../../../../../../../bpl-tools/Components/Device/Device";
+import { ColorControl } from "../../../../../../../bpl-tools/Components/ColorControl/ColorControl";
+import ColorsControl from "../../../../../../../bpl-tools/Components/ColorsControl/ColorsControl";
+import HelpPanel from "../../../../../../../bpl-tools/Components/HelpPanel/HelpPanel";
+import Typography from "../../../../../../../bpl-tools/Components/Typography/Typography";
+import ShadowControl from "../../../../../../../bpl-tools/Components/ShadowControl/ShadowControl";
+import ItemsPanel from "../../../../../../../bpl-tools/Components/ItemsPanel/ItemsPanel";
 import {
   BorderControl,
   SpaceControl,

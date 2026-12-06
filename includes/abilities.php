@@ -19,6 +19,9 @@ class VidGalBlk_Abilities {
 	}
 
 	public static function register_category() {
+		if ( ! function_exists( 'wp_register_ability_category' ) ) {
+			return;
+		}
 		wp_register_ability_category(
 			self::CATEGORY,
 			array(

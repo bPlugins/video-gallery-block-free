@@ -6,12 +6,13 @@ import {
 } from "react-router-dom";
 
 import Welcome from "../../../../bpl-tools/Admin/Welcome";
-import Demos from "../../../../bpl-tools/Admin/Demos";
+import Demos from "./DemosNewTab";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
 import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
 import Blocks from "../../../../bpl-tools/Admin/Blocks";
 import AiSetup from "./AiSetup";
+import GoogleFontsSetting from "./GoogleFontsSetting";
 import Layout from "./Layout";
 import Settings from "../../../../bpl-tools/Admin/Settings";
 import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
@@ -55,7 +56,12 @@ const App = (props) => {
           <Route path="our-plugins" element={<OurPlugins {...props} />} />
           <Route
             path="settings"
-            element={<Settings {...props} ajaxAction="vidgalblkSaveUninstallOption" />}
+            element={
+              <>
+                <GoogleFontsSetting {...props} ajaxAction="vidgalblkSaveGoogleFonts" />
+                <Settings {...props} ajaxAction="vidgalblkSaveUninstallOption" />
+              </>
+            }
           />
           <Route path="*" element={<Navigate to="/welcome" replace />} />
         </Route>

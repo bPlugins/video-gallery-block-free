@@ -1,9 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback } from "react";
 import { __, sprintf } from "@wordpress/i18n";
-import { Fancybox } from "@fancyapps/ui";
 import VideoThumbnail from "react-video-thumbnail";
-// Scoped to this plugin's own lightbox; see tools/scope-fancybox-css.js.
-import "../../fancybox-scoped.css";
 
 import Style from "./Style";
 import VideoGalleryFilter from "./VideoGalleryFilter";
@@ -17,92 +14,32 @@ import {
   getYoutubeThumbnails,
   isFacebookVideo,
   isYoutubeShort,
-  plyrOptions,
   videoProviderId,
   safeLightboxSrc,
-  slideAlt,
 } from "../../utils/functions";
 import { prefix } from "../../utils/data";
 import { animationClasses, animationOf } from "../../utils/animation";
-import { watchPlay } from "../../utils/playTracking";
+import { watchPlay, watchPlayer } from "../../utils/playTracking";
 import { itemDetails } from "../../utils/details";
-import fancyboxDragGuard from "../../utils/fancyboxDragGuard";
-import { getLightboxMount } from "../../utils/lightboxHost";
-import { stopOtherSlides, playCurrentSlide } from "../../utils/lightboxVideo";
-import { fillVideoThumbs, reserveVideoThumbs } from "../../utils/lightboxThumbs";
-import Plyr from "plyr";
+import { openLightbox, closeLightbox } from "../../utils/lightbox";
 import { sanitizeHTML } from "../../../../../../bpl-tools/utils/common";
 
-fancyboxDragGuard();
-
-/*
- * Our own lightbox attribute, never `data-fancybox`. That one is the default
- * selector every Fancybox copy (any other plugin's, any version) auto-binds on
- * the document, so sharing it made two copies fight over one click: the
- * lightbox opened twice, was blocked by the other copy, or never opened, and
- * the other plugin's copy also took over our items. Keep in sync with
- * `render.php`.
- */
-const LIGHTBOX_ATTR = "data-vgb-lightbox";
-
 /**
- * Turn the <video> in a lightbox slide into a Plyr player.
+ * Pushes a GA4-shaped `video_start` event to `window.dataLayer` for the video
+ * that just came on screen in the lightbox.
  *
- * `slide.el` is the slide's root DOM element -- confirmed by Fancybox's own
- * source, which finds a slide's video the same way (`slide.el.querySelector
- * ("video")`). The earlier code called a `getContentEl()` method that does
- * not exist on a CarouselSlide at all (the `?.()` optional call silently
- * no-op'd on `undefined`), and before that, `contentEl` turned out to be the
- * bare `<video>`/`<iframe>` element itself, not a container -- querying
- * *its own* descendants for "video" could never match the element itself.
- */
-const initPlyr = (slide) => {
-  const videoEls = slide?.el?.querySelectorAll(
-    "video, .fancybox__html5video",
-  );
-
-  if (!videoEls?.length) {
-    return;
-  }
-
-  videoEls.forEach((el) => {
-    if (!el.plyr) {
-      // Our own copy of Plyr, never a global another plugin may have loaded
-      // under the same name. In the isolated lightbox the icon sprite lives in
-      // that root (see lightboxHost.js), so Plyr must not fetch its own.
-      const isolated = el.getRootNode() instanceof ShadowRoot;
-      new Plyr(el, isolated ? { ...plyrOptions, loadSprite: false } : plyrOptions);
-    }
-  });
-};
-
-/**
- * Pushes a GA4-shaped `video_start` event to `window.dataLayer` for the slide
- * that just became active in the lightbox.
- *
- * Fired from Fancybox's `Carousel.contentReady` event rather than only when
- * a gallery item is first clicked, so browsing to the next video with the
- * lightbox's own Next/Prev controls -- not just the initial open -- counts
- * as a play too. `dataLayer.push` is a no-op when nothing is reading it (no
- * GTM/GA4 on the site), so this is safe to call unconditionally once the
- * option is on.
+ * Sent when a slide is shown, not only when a gallery item is first clicked,
+ * so browsing to the next video with the lightbox's own Next/Prev controls --
+ * not just the initial open -- counts as a play too. `dataLayer.push` is a
+ * no-op when nothing is reading it (no GTM/GA4 on the site), so this is safe
+ * to call unconditionally once the option is on.
  */
 const pushVideoEvent = (slide, eventName = "video_start", extra = {}) => {
   if (typeof window === "undefined") return;
 
-  /*
-   * `slide.src` is not always the real video URL by the time this reads it:
-   * Fancybox rewrites a YouTube or Vimeo URL into its own player-embed URL
-   * (full of its own query params), and a Facebook video's `src` is its
-   * embed iframe URL (see `facebookEmbedUrl()`) -- both make for an
-   * unreadable `video_url` in Analytics, and fail `videoProviderId()`'s
-   * plain URL check. `videoUrl` (set on the item by `showLightbox()`) is the
-   * real one; `triggerEl`'s `data-video-url` is the same thing for a slide
-   * Fancybox opened on its own via `[data-vgb-lightbox]` DOM binding, which
-   * never passes through `showLightbox()` at all.
-   */
-  const url =
-    slide?.videoUrl || slide?.triggerEl?.dataset?.videoUrl || slide?.src || "";
+  // `videoUrl` is the real video link: a Facebook slide opens its embed URL
+  // instead, which would be unreadable as `video_url` in Analytics.
+  const url = slide?.videoUrl || "";
 
   const params = {
     video_title: slide?.caption || "",
@@ -124,6 +61,15 @@ const pushVideoEvent = (slide, eventName = "video_start", extra = {}) => {
   }
 };
 
+/** The GA4 events for one video, as `watchPlay()` and `watchPlayer()` take them. */
+const playHandlers = (slide) => ({
+  onPlay: () => pushVideoEvent(slide, "video_play"),
+  onProgress: (mark) =>
+    pushVideoEvent(slide, "video_watch_progress", { video_percent: mark }),
+  onComplete: () =>
+    pushVideoEvent(slide, "video_watch_complete", { video_percent: 100 }),
+});
+
 /** The small picture for a video in the lightbox's thumbnail strip. */
 const stripThumb = (item) => {
   if (item?.poster) return item.poster;
@@ -132,97 +78,38 @@ const stripThumb = (item) => {
 };
 
 /**
- * Shared lightbox configuration.
- *
- * No `container`: the lightbox belongs to <body>, so it covers the screen. It
- * used to be mounted inside the gallery itself, which put it underneath any
- * themed ancestor with `overflow: hidden`, a `transform`, or a stacking
- * context of its own -- and then it was clipped rather than covering anything.
+ * What the lightbox needs to know about one video. YouTube and Vimeo are named
+ * outright so the player never has to guess from the link; a Facebook video
+ * opens its embed page; a poster with no video is a picture; anything else is
+ * left for the lightbox to read from the link (a video file, or a web page).
  */
-const fancyboxOptions = (
-  id,
-  { trackVideoEvents = false, isolated = false, autoplay = true } = {},
-) => ({
-  // Front end: mounted in a shadow root no other plugin's CSS can reach.
-  ...(isolated ? { parentEl: () => getLightboxMount() } : {}),
-  mainClass: `vidgalblkFancyBox ${id}-fancyBox`,
-  /*
-   * Group by our own attribute. Fancybox defaults to `data-fancybox`, which
-   * every other plugin's copy of Fancybox auto-binds on the whole document, so
-   * a shared attribute made two copies react to one click.
-   */
-  groupAttr: LIGHTBOX_ATTR,
-  Toolbar: {
-    display: {
-      left: ["counter"],
-      middle: [],
-      right: ["share", "zoom", "slideshow", "fullscreen", "close"],
-    },
-  },
-  Carousel: {
-    infinite: false,
-    // The "Autoplay videos in the lightbox" option: read by lightboxVideo.js,
-    // and Fancybox starts videos itself too unless told not to.
-    vgbAutoplay: autoplay,
-    Video: { autoplay },
-  },
-  Thumbs: { autoStart: true },
-  contentClick: "toggleZoom",
-  on: {
-    /*
-     * Picking another video: stop the one you left (its sound kept going) and
-     * start the new one. See lightboxVideo.js.
-     */
-    "Carousel.change": (fancybox, carousel) => {
-      stopOtherSlides(carousel);
-      playCurrentSlide(carousel);
-    },
-    // A video file opened before its tile had a picture: see lightboxThumbs.js.
-    initSlides: (fancybox, slides) => reserveVideoThumbs(slides),
-    ready: (fancybox) => {
-      // A video playing in place would keep playing under the lightbox; stop it.
-      window.dispatchEvent(
-        new CustomEvent("vidgalblkInlinePlay", { detail: "lightbox" }),
-      );
-      fillVideoThumbs(fancybox);
-    },
-    /*
-     * Not `done` -- that was never a real Fancybox v5 event, so the handler
-     * silently never ran and Plyr was never actually initialized on a video
-     * slide (default HTML5 controls masked this; nothing looked broken).
-     * `Carousel.contentReady` is: "content is loaded on one of the slides" --
-     * the correct point to both hand a freshly-loaded <video> to Plyr and
-     * count a video as started.
-     */
-    /*
-     * Three arguments, not two: the Fancybox API instance, then the
-     * Carousel instance the event is prefixed from, then the event's own
-     * argument -- here, the CarouselSlide. Easy to miss since most examples
-     * only show a two-argument `(fancybox, slide)` handler for Fancybox's
-     * own un-prefixed events (`close`, `ready`, ...), which carry no
-     * Carousel instance in front.
-     */
-    "Carousel.contentReady": (fancybox, carousel, slide) => {
-      initPlyr(slide);
-      // The video you opened starts on its own (a video file; YouTube and
-      // Vimeo start once their player is ready -- see lightboxVideo.js).
-      if (carousel?.getPage?.()?.slides?.[0] === slide) {
-        playCurrentSlide(carousel);
-      }
-      if (trackVideoEvents) {
-        pushVideoEvent(slide);
-        // `video_start` above means the video was opened; this is the real play.
-        watchPlay(slide, {
-      onPlay: () => pushVideoEvent(slide, "video_play"),
-      onProgress: (mark) =>
-        pushVideoEvent(slide, "video_watch_progress", { video_percent: mark }),
-      onComplete: () =>
-        pushVideoEvent(slide, "video_watch_complete", { video_percent: 100 }),
-    });
-      }
-    },
-  },
-});
+const lightboxItem = (item, thumb) => {
+  const rawSrc = item.video || item.poster;
+  const alt = captionText(item.caption) || "Video";
+  const base = {
+    description: sanitizeHTML(item.caption || ""),
+    alt,
+    thumb,
+    videoUrl: rawSrc,
+    caption: captionText(item.caption),
+  };
+
+  if (isFacebookVideo(rawSrc)) {
+    return { ...base, href: safeLightboxSrc(facebookEmbedUrl(rawSrc)), type: "external" };
+  }
+
+  const href = safeLightboxSrc(rawSrc);
+
+  if (getYoutubeId(rawSrc)) {
+    return { ...base, href, type: "video", videoProvider: "youtube" };
+  }
+
+  if (getVimeoId(rawSrc)) {
+    return { ...base, href, type: "video", videoProvider: "vimeo" };
+  }
+
+  return { ...base, href, ...(item.video ? {} : { type: "image" }) };
+};
 
 /**
  * Whether playing this video loads a third-party player -- what the consent
@@ -694,39 +581,11 @@ const VideoGallery = ({
   // "Show the rest of the videos" off (`pagination: "none"`): the first page only, no button.
   const hasMore = "none" !== attributes.pagination && revealedVideos.length < visibleVideos.length;
 
-  // Lightbox, front end only -- in the editor it is opened imperatively below
-  // so that clicking a thumbnail also selects that video for editing.
+  // A lightbox left open must not outlive its gallery (front end).
   useEffect(() => {
-    if (isEditor || !galleryRef.current) return;
-
-    const container = galleryRef.current;
-    /*
-     * Build the lightbox's isolated home now, so its stylesheets have loaded
-     * by the first click. Built on that click instead, Fancybox measured a
-     * lightbox with no styles yet, counted a single page, and opened every
-     * tile on the first video.
-     */
-    getLightboxMount();
-    Fancybox.bind(
-      container,
-      `[${LIGHTBOX_ATTR}]`,
-      fancyboxOptions(id, {
-        trackVideoEvents: gaTrackingEnabled,
-        isolated: true,
-        autoplay: lightboxAutoplay,
-      }),
-    );
-
-    return () => {
-      /*
-       * `unbind`, not `destroy`. `Fancybox.destroy()` is static and tears down
-       * every instance on the page, so a second gallery unmounting used to
-       * break the first one -- and any other plugin using Fancybox with it.
-       */
-      Fancybox.unbind(container);
-      Fancybox.close();
-    };
-  }, [id, isEditor, gaTrackingEnabled, lightboxAutoplay]);
+    if (isEditor) return;
+    return closeLightbox;
+  }, [isEditor]);
 
   // The same Analytics events as the lightbox sends, for a video played in place.
   useEffect(() => {
@@ -737,13 +596,7 @@ const VideoGallery = ({
 
     const slide = { el, videoUrl: item.video, caption: captionText(item.caption) };
     pushVideoEvent(slide);
-    watchPlay(slide, {
-      onPlay: () => pushVideoEvent(slide, "video_play"),
-      onProgress: (mark) =>
-        pushVideoEvent(slide, "video_watch_progress", { video_percent: mark }),
-      onComplete: () =>
-        pushVideoEvent(slide, "video_watch_complete", { video_percent: 100 }),
-    });
+    watchPlay(slide, playHandlers(slide));
   }, [playingIndex, gaTrackingEnabled]);
 
   /*
@@ -751,8 +604,7 @@ const VideoGallery = ({
    * on the front end alike. The editor shows every video regardless of
    * filters (that is a row someone may still be editing), so it groups from
    * the raw `videos` array; the front end groups from `revealedVideos` so the
-   * lightbox contains exactly the tiles a visitor can see and cycle through,
-   * matching what Fancybox's own DOM auto-binding would have grouped.
+   * lightbox contains exactly the tiles a visitor can see and cycle through.
    */
   const showLightbox = (index) => {
     if (isEditor) {
@@ -767,42 +619,32 @@ const VideoGallery = ({
       group.findIndex(({ index: i }) => i === index),
     );
 
-    Fancybox.show(
-      group.map(({ item }) => {
-        const rawSrc = item.video || item.poster;
-        const facebook = isFacebookVideo(rawSrc);
-
-        return {
-          // Facebook's embed needs its own iframe URL as `src` (see
-          // `facebookEmbedUrl()`), but `videoUrl` keeps the real, clean URL
-          // around for GA4 tracking below -- an embed URL full of query
-          // params makes for an unreadable `video_url` in Analytics reports,
-          // and would also fail the plain `isFacebookVideo()` check there.
-          src: facebook ? facebookEmbedUrl(rawSrc) : safeLightboxSrc(rawSrc),
-          alt: slideAlt(item.caption),
-          type: facebook ? "iframe" : undefined,
-          videoUrl: rawSrc,
-          /*
-           * `thumbSrc` is the name Fancybox 6 counts when it decides whether
-           * to show the thumbnail strip at all; with only `thumb` (its older
-           * name) the strip never appeared here -- in the editor preview, or
-           * on the page after the consent gate -- while the page's own
-           * DOM-bound lightbox, which reads the tile images, had one.
-           */
+    openLightbox(
+      group.map(({ item, index: i }) =>
+        lightboxItem(
+          item,
           // `mqdefault` (320x180) exists for every YouTube video, unlike
-          // maxres, which would show YouTube's grey placeholder here.
-          thumbSrc: stripThumb(item),
-          thumb: stripThumb(item),
-          caption: sanitizeHTML(item.caption || ""),
-        };
-      }),
+          // maxres, which would show YouTube's grey placeholder here. A video
+          // file has no such picture, so the strip takes the one on its tile.
+          stripThumb(item) ||
+            galleryRef.current?.querySelector(`[data-item-key="${i}"] img`)?.src ||
+            "",
+        ),
+      ),
       {
         startIndex,
-        ...fancyboxOptions(id, {
-          trackVideoEvents: gaTrackingEnabled,
-          isolated: !isEditor,
-          autoplay: lightboxAutoplay,
-        }),
+        className: `${id}-lightbox`,
+        autoplay: lightboxAutoplay,
+        // A video playing in place would keep playing under the lightbox; stop it.
+        onOpen: () =>
+          window.dispatchEvent(
+            new CustomEvent("vidgalblkInlinePlay", { detail: "lightbox" }),
+          ),
+        onStart: gaTrackingEnabled ? (slide) => pushVideoEvent(slide) : undefined,
+        // `video_start` means the video was opened; this is the real play.
+        onPlayer: gaTrackingEnabled
+          ? (slide, player) => watchPlayer(player, playHandlers(slide))
+          : undefined,
       },
     );
   };
@@ -915,27 +757,6 @@ const VideoGallery = ({
                 className={`galleryItem ${albumClasses(albums, albs)} ${
                   isEditor && (index === activeIndex || selectedIndexes?.includes(index)) ? "bPlNowEditing" : ""
                 }`}
-                {...(gated || inlineSrc ? {} : { [LIGHTBOX_ATTR]: true })}
-                {...(!gated && isFacebookVideo(video)
-                  ? { "data-src": facebookEmbedUrl(video), "data-type": "iframe" }
-                  : {})}
-                {...(gated
-                  ? {}
-                  : {
-                      /*
-                       * The real video URL, for GA4 tracking: Fancybox
-                       * rewrites YouTube/Vimeo URLs into its own player
-                       * embed URL (full of its own query params) by the time
-                       * `slide.src` is read at `Carousel.contentReady`, and
-                       * the Facebook case above needs its embed iframe URL
-                       * as `data-src` instead of the real one. This is the
-                       * one place `pushVideoEvent()` can still get the
-                       * original, clean URL from for a video opened via
-                       * native `[data-vgb-lightbox]` binding rather than
-                       * `showLightbox()`.
-                       */
-                      "data-video-url": video || poster,
-                    })}
                 href={video || poster}
                 aria-label={
                   label ||
@@ -954,10 +775,12 @@ const VideoGallery = ({
                   }
 
                   if (!isEditor) {
-                    // The lightbox opens itself through `data-vgb-lightbox`.
+                    // Ordinary click: the lightbox, or the video in place.
+                    e.preventDefault();
                     if (inlineSrc) {
-                      e.preventDefault();
                       startInline(index);
+                    } else {
+                      showLightbox(index);
                     }
                     return;
                   }
@@ -985,16 +808,7 @@ const VideoGallery = ({
                   e.preventDefault();
                   e.stopPropagation();
                   openVideo(index);
-                }}
-                data-caption={sanitizeHTML(caption)}
-                /*
-                 * What Fancybox writes into an image slide's alt="". It reads
-                 * this attribute's value back as plain text and puts it into
-                 * the tag as it is, so it is escaped here, once. Without it
-                 * Fancybox falls back to the caption, quotes and all, and a
-                 * caption could close the attribute and add an onerror.
-                 */
-                data-alt={slideAlt(caption)}>
+                }}>
                 <Thumbnail
                   video={video}
                   poster={poster}

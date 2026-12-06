@@ -6,7 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 class Init {
     function __construct() {
         add_action( 'init', [ $this, 'onInit' ] );
-        add_filter( 'block_editor_settings_all', [ $this, 'vidgalblk_dynamic_template_lock' ], 10, 2 );
         add_filter( 'block_type_metadata', [ $this, 'vidgalblk_version_block_assets' ] );
     }
     function vidgalblk_version_block_assets( $metadata ) {
@@ -48,7 +47,6 @@ class Init {
 			'query_var' => false,
 			'menu_icon' => 'data:image/svg+xml;base64,' . base64_encode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="#f0f6fc99" fill-rule="evenodd" d="M2.7 3h5.1a1.2 1.2 0 0 1 1.2 1.2v3.6a1.2 1.2 0 0 1-1.2 1.2H2.7a1.2 1.2 0 0 1-1.2-1.2V4.2a1.2 1.2 0 0 1 1.2-1.2zM4.5 4.5v3l2.4-1.5zM12.2 3h5.1a1.2 1.2 0 0 1 1.2 1.2v3.6a1.2 1.2 0 0 1-1.2 1.2H12.2a1.2 1.2 0 0 1-1.2-1.2V4.2a1.2 1.2 0 0 1 1.2-1.2zM14 4.5v3l2.4-1.5zM2.7 11h5.1a1.2 1.2 0 0 1 1.2 1.2v3.6a1.2 1.2 0 0 1-1.2 1.2H2.7a1.2 1.2 0 0 1-1.2-1.2V12.2a1.2 1.2 0 0 1 1.2-1.2zM4.5 12.5v3l2.4-1.5zM12.2 11h5.1a1.2 1.2 0 0 1 1.2 1.2v3.6a1.2 1.2 0 0 1-1.2 1.2H12.2a1.2 1.2 0 0 1-1.2-1.2V12.2a1.2 1.2 0 0 1 1.2-1.2zM14 12.5v3l2.4-1.5z"/></svg>'),
             'template' => [['vgb/video-gallery']],
-            'template_lock' => 'all',
         ]);
 
 	}
@@ -68,15 +66,5 @@ class Init {
 
 			register_block_type( $block_path );
         }
-    }
-
-    /**
-     * Dynamically lock the block editor once a video gallery layout has been selected.
-     */
-    function vidgalblk_dynamic_template_lock( $settings, $context ) {
-        if ( ! empty( $context->post ) && $context->post->post_type === 'video-gallery-block' ) {
-            $settings['templateLock'] = 'all'; 
-        }
-        return $settings;
     }
 }

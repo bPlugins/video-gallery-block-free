@@ -55,14 +55,12 @@ if ( ! class_exists( 'VGBF_BFCM_Notice' ) ) {
 				],
 				'action_link_color'   => '#d63638',
 				'show_row_notice'     => false,
-				'post_types'          => [ 'video-gallery-block', 'post', 'page' ],
+				'post_types'          => [ 'video-gallery-block' ],
 				'admin_screens'       => [
 					'edit-video-gallery-block',
 					'video-gallery-block',
 					'video-gallery-block_page_vgb-help-demo',
 					'vgb-help-demo',
-					'edit-post',
-					'edit-page',
 				],
 			];
 
@@ -282,7 +280,7 @@ if ( ! class_exists( 'VGBF_BFCM_Notice' ) ) {
 			$matched = false;
 
 			// 1. Direct match by screen post_type.
-			$post_types = (array) ( $this->config['post_types'] ?? [ 'video-gallery-block', 'post', 'page' ] );
+			$post_types = (array) ( $this->config['post_types'] ?? [ 'video-gallery-block' ] );
 			if ( ! empty( $screen->post_type ) && in_array( $screen->post_type, $post_types, true ) ) {
 				$matched = true;
 			}
@@ -810,16 +808,12 @@ function vgbf_init_bfcm_notice() {
 			],
 			'post_types'          => [
 				'video-gallery-block',
-				'post',
-				'page',
 			],
 			'admin_screens'       => [
 				'edit-video-gallery-block',
 				'video-gallery-block',
 				'video-gallery-block_page_vgb-help-demo',
 				'vgb-help-demo',
-				'edit-post',
-				'edit-page',
 			],
 		]
 	);

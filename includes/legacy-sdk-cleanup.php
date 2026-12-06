@@ -6,8 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  * fs_active_plugins option. Another Freemius plugin that still picks that path as the
  * newest SDK would stop with a fatal error, so remove the old entry once.
  */
-function vgb_forget_old_freemius_sdk() {
-	if ( get_option( 'vgb_sdk_entry_cleaned' ) ) {
+function vidgalblk_forget_old_freemius_sdk() {
+	if ( get_option( 'vidgalblk_sdk_entry_cleaned' ) ) {
 		return;
 	}
 	$path = plugin_basename( VIDGALBLK_DIR_PATH . 'vendor/freemius-lite' );
@@ -19,8 +19,8 @@ function vgb_forget_old_freemius_sdk() {
 		}
 		update_option( 'fs_active_plugins', $fs );
 	}
-	update_option( 'vgb_sdk_entry_cleaned', 1, true );
+	update_option( 'vidgalblk_sdk_entry_cleaned', 1, true );
 }
 if ( is_admin() ) {
-	add_action( 'admin_init', 'vgb_forget_old_freemius_sdk' );
+	add_action( 'admin_init', 'vidgalblk_forget_old_freemius_sdk' );
 }

@@ -920,7 +920,8 @@ export const dealPageInfo = (info) => {
   return {
     name: "Video Gallery Block",
     version,
-    media,
+    // The checkout runs on https and can't load a local http icon, so use the wp.org one.
+    media: { ...media, logo: pricingInfo.logo },
     freemius,
     deal: {
       endTime,

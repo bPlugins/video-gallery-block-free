@@ -35,12 +35,12 @@ if ( ! function_exists( 'vidgalblk_review_config' ) ) {
 			'domain'  => 'video-gallery-block',
 			'option'  => 'vidgalblk_review_state',
 			'param'   => 'vidgalblk_review',
-						'screens' => array( 'plugins', 'edit-video-gallery-block' ),
+			'screens' => array( 'plugins', 'edit-video-gallery-block' ),
 			'delay'   => 7 * DAY_IN_SECONDS,
 			'snooze'  => 30 * DAY_IN_SECONDS,
 			'max_later' => 3,
 			// Same key in every bPlugins plugin, on purpose.
-			'cooldown_option' => 'bpl_review_cooldown_until',
+			'cooldown_option' => 'bplugins_review_cooldown_until',
 			'cooldown'        => 14 * DAY_IN_SECONDS,
 		);
 	}
@@ -148,10 +148,10 @@ if ( ! function_exists( 'vidgalblk_review_config' ) ) {
 		}
 
 		// One request at a time across bPlugins plugins, and a pause after any answer.
-		if ( $now < (int) get_option( $cfg['cooldown_option'], 0 ) || ! empty( $GLOBALS['bpl_review_notice_shown'] ) ) {
+		if ( $now < (int) get_option( $cfg['cooldown_option'], 0 ) || ! empty( $GLOBALS['bplugins_review_notice_shown'] ) ) {
 			return;
 		}
-		$GLOBALS['bpl_review_notice_shown'] = true;
+		$GLOBALS['bplugins_review_notice_shown'] = true;
 
 		$link = function ( $action ) use ( $cfg ) {
 			return esc_url( wp_nonce_url( add_query_arg( $cfg['param'], $action ), $cfg['param'] . '_' . $action ) );

@@ -304,7 +304,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 == Changelog ==
 
 = 1.8.2 - 7 December 2026 =
-* Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one.
+* Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.
 * Fix: Video feeds are no longer cut at 50 videos. A feed now loads up to 1000 videos, or as many as the YouTube or Vimeo API allows.
 * Fix: The sample video in the ready-made patterns is now bundled with the plugin instead of loading from another site.
 * Fix: Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.

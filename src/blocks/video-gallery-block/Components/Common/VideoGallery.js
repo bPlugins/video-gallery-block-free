@@ -635,6 +635,7 @@ const VideoGallery = ({
         startIndex,
         className: `${id}-lightbox`,
         autoplay: lightboxAutoplay,
+        isolated: !isEditor,
         // A video playing in place would keep playing under the lightbox; stop it.
         onOpen: () =>
           window.dispatchEvent(

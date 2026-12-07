@@ -25,6 +25,8 @@ const sharePanel = (item) => {
   const panel = document.createElement("div");
   panel.className = "vgbLightboxShare";
   panel.setAttribute("data-peekbox-keyboard-ignore", "");
+  // PeekBox takes a click outside the slide for a backdrop click and closes.
+  panel.addEventListener("click", (event) => event.stopPropagation());
 
   [
     ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`],

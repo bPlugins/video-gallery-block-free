@@ -258,6 +258,10 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * **Video player** (`https://www.facebook.com/plugins/video.php`): only for Facebook videos you add. When a visitor plays one, the player loads from Facebook with the video's link, and Facebook receives the visitor's IP address and browser details.
 * Terms: [Meta Terms of Service](https://www.facebook.com/terms.php). Privacy: [Meta Privacy Policy](https://www.facebook.com/privacy/policy/).
 
+= Share buttons in the lightbox =
+* **Facebook, X and Pinterest share links** (`https://www.facebook.com/sharer/sharer.php`, `https://twitter.com/intent/tweet`, `https://www.pinterest.com/pin/create/button/`): the lightbox's Share button shows these links. Nothing is sent until a visitor clicks one. Then that site opens in a new tab with the video's link and title, and receives the visitor's IP address and browser details.
+* Terms and privacy: [Meta Terms](https://www.facebook.com/terms.php) / [Privacy](https://www.facebook.com/privacy/policy/), [X Terms](https://x.com/tos) / [Privacy](https://x.com/privacy), [Pinterest Terms](https://policy.pinterest.com/terms-of-service) / [Privacy](https://policy.pinterest.com/privacy-policy).
+
 = Google Fonts =
 * (`https://fonts.googleapis.com`, `https://fonts.gstatic.com`): used to display a Google font you pick in the block's typography settings. It is off by default. Nothing is requested from Google until an administrator turns on "Google Fonts" on the dashboard Settings page. With it on, the visitor's browser (and the editor, for the author) loads the font from Google when a block that uses one is shown, and Google receives the visitor's IP address and browser details. With it off, the chosen font family falls back to the system fonts.
 * Terms: [Google Terms of Service](https://policies.google.com/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
@@ -284,7 +288,7 @@ The non-minified source code is public on GitHub:
 This plugin uses the following third-party libraries:
 
 * [Plyr](https://github.com/sampotts/plyr) 3.8.5 - MIT License (compiled into the block's JavaScript, powers the video player UI). The same version is also bundled at `public/js/plyr.js`.
-* [GLightbox](https://github.com/biati-digital/glightbox) 3.3.1 - MIT License (compiled into the block's JavaScript and stylesheet, powers the lightbox).
+* [PeekBox](https://github.com/bPlugins/peekbox) 1.0.0 - MIT License (compiled into the block's JavaScript and stylesheet, powers the lightbox). Readable source: https://github.com/bPlugins/peekbox/tree/d94dfa6a973915aa940348e680494a131db707c2/src
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
@@ -300,7 +304,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 == Changelog ==
 
 = 1.8.2 - 7 December 2026 =
-* Improvement: The lightbox now runs on GLightbox (MIT licence). Opening a video, next and previous, thumbnails, close and the keyboard keys work as before. The share, slideshow and image zoom buttons of the old toolbar are gone.
+* Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one.
 * Fix: Video feeds are no longer cut at 50 videos. A feed now loads up to 1000 videos, or as many as the YouTube or Vimeo API allows.
 * Fix: The sample video in the ready-made patterns is now bundled with the plugin instead of loading from another site.
 * Fix: Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.

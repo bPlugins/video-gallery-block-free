@@ -260,7 +260,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "update",
       list: [
         __(
-          "<strong>Improvement:</strong> The lightbox now runs on GLightbox (MIT licence). Opening a video, next and previous, thumbnails, close and the keyboard keys work as before. The share, slideshow and image zoom buttons of the old toolbar are gone.",
+          "<strong>Improvement:</strong> The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one.",
           "video-gallery-block",
         ),
         __(

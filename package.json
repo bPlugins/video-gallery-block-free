@@ -24,6 +24,7 @@
 	"dependencies": {
 		"animejs": "^3.2.2",
 		"immer": "^10.1.1",
+		"peekbox": "github:bPlugins/peekbox#d94dfa6a973915aa940348e680494a131db707c2",
 		"react-ace": "^14.0.1",
 		"react-bootstrap": "^2.10.5",
 		"react-hot-toast": "^2.5.2",
@@ -48,7 +49,6 @@
 		"@wordpress/scripts": "^27.9.0",
 		"del": "^8.0.0",
 		"eslint-webpack-plugin": "^4.2.0",
-		"glightbox": "3.3.1",
 		"gulp": "^5.0.1",
 		"gulp-freemius-deploy": "^1.0.11",
 		"gulp-zip": "^6.1.0",

@@ -304,6 +304,10 @@ export const welcomeInfo = (adminUrl = "") => ({
           "<strong>Fix:</strong> The plugin now steps aside for Video Gallery Pro in any folder, and deleting it while Pro is installed keeps your galleries and API key for Pro.",
           "video-gallery-block",
         ),
+        __(
+          "<strong>Fix:</strong> Activating this version while an older copy of the plugin is active in another folder no longer stops with a fatal error. It shows a notice asking you to deactivate the other copy first.",
+          "video-gallery-block",
+        ),
       ],
     },
     {

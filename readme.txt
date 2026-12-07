@@ -311,6 +311,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Improvement: The readme lists every outside service with its Terms and Privacy links.
 * Fix: No errors on older WordPress versions that do not have the AI abilities feature.
 * Fix: The plugin now steps aside for Video Gallery Pro in any folder, and deleting it while Pro is installed keeps your galleries and API key for Pro.
+* Fix: Activating this version while an older copy of the plugin is active in another folder no longer stops with a fatal error. It shows a notice asking you to deactivate the other copy first.
 
 = 1.8.1 - 2 December 2026 =
 * Improvement: Clearer AI Setup screen under Dashboard > AI Setup. A "Use this" button picks the AI provider you want, a status line at the top shows whether AI is ready with a "Test connection" button, and the screen now says whether the MCP Adapter is installed and active.

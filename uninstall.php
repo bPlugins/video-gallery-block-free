@@ -22,6 +22,14 @@ if ( ! $vidgalblk_is_delete_data ) {
 	return;
 }
 
+// Pro uses the same galleries, API key and caches: leave them for it.
+require_once __DIR__ . '/includes/pro-check.php';
+if ( vidgalblk_has_pro( true ) ) {
+	delete_option( 'vidgalblk_delete_data_on_uninstall' );
+	delete_option( 'vidgalblk_google_fonts' );
+	return;
+}
+
 // 1. Delete all 'video-gallery-block' custom post type posts and their meta/revisions efficiently.
 $vidgalblk_post_ids = get_posts( array(
 	'post_type'   => 'video-gallery-block',

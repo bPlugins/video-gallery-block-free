@@ -18,11 +18,9 @@ if (!defined('ABSPATH')) {
 }
 
 // When the Pro plugin is active, this free plugin does nothing and switches itself off.
-$vgb_pro_file   = 'video-gallery-block-pro/index.php';
-$vgb_pro_active = in_array($vgb_pro_file, (array) get_option('active_plugins', []), true)
-    || (is_multisite() && isset(get_site_option('active_sitewide_plugins', [])[$vgb_pro_file]));
+require_once __DIR__ . '/includes/pro-check.php';
 
-if ($vgb_pro_active) {
+if (vidgalblk_has_pro()) {
     add_action('admin_init', function () {
         unset($_GET['activate']);
         deactivate_plugins(plugin_basename(__FILE__), true);

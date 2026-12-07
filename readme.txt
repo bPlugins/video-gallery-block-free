@@ -304,6 +304,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: Video feeds are no longer cut at 50 videos. A feed now loads up to 1000 videos, or as many as the YouTube or Vimeo API allows.
 * Fix: The sample video in the ready-made patterns is now bundled with the plugin instead of loading from another site.
 * Fix: Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.
+* Fix: The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.
 * Improvement: All texts in the block settings can now be translated, including the shared controls.
 * Improvement: The review request no longer shows on the Dashboard.
 * Improvement: Demos in the dashboard now open in a new browser tab.

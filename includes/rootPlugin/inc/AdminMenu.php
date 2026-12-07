@@ -9,23 +9,7 @@ class AdminMenu  {
     function __construct() {
         add_action('admin_menu', [$this, 'adminMenu']);
         add_filter('plugin_action_links_' . plugin_basename(VIDGALBLK_DIR_PATH . 'index.php'), [$this, 'actionLinks']);
-        add_action('admin_head', [$this, 'highlightHelpDemoMenu']);
     }
-
-    function highlightHelpDemoMenu() { ?>
-        <style>
-            #adminmenu a[href$="page=vgb-help-demo"],
-            #adminmenu a[href$="page=vgb-help-demo"] *,
-            #adminmenu a[href$="page=vgb-help-demo"]:hover,
-            #adminmenu a[href$="page=vgb-help-demo"]:hover *,
-            #adminmenu a[href$="page=vgb-help-demo"]:focus,
-            #adminmenu a[href$="page=vgb-help-demo"]:focus *,
-            #adminmenu li.current a[href$="page=vgb-help-demo"],
-            #adminmenu li.current a[href$="page=vgb-help-demo"] * {
-                color: #f18500 !important;
-            }
-        </style>
-    <?php }
 
     function actionLinks($links){
         $links[] = '<a href="' . esc_url(admin_url('edit.php?post_type=video-gallery-block&page=vgb-help-demo')) . '" target="_blank" rel="noopener" style="font-weight:700;color:#f18500;">' . esc_html__('Dashboard!', 'video-gallery-block') . '</a>';
@@ -37,7 +21,8 @@ class AdminMenu  {
         add_submenu_page(
             'edit.php?post_type=video-gallery-block',
             __('Help - bPlugins', 'video-gallery-block'),
-            __('Help & Demos', 'video-gallery-block'),
+            // Inline color, so no menu CSS is printed on other admin pages.
+            '<span style="color:#f18500;">' . esc_html__('Help & Demos', 'video-gallery-block') . '</span>',
             'manage_options',
             'vgb-help-demo',
             [$this, 'renderDashboardPage']

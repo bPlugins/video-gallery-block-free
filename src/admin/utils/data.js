@@ -272,7 +272,11 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> Dashboard fonts are bundled with the plugin. Nothing is loaded from Google Fonts until you pick a font in a block.",
+          "<strong>Fix:</strong> Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.",
           "video-gallery-block",
         ),
         __(

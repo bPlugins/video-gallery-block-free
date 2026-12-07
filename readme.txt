@@ -250,9 +250,9 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * **Thumbnails and player** (`https://i.vimeocdn.com`, `https://player.vimeo.com`): thumbnails are saved to your Media Library the same way; when a visitor plays a Vimeo video, the player loads from Vimeo with the video ID (with "do not track" on), and Vimeo receives the visitor's IP address and browser details.
 * Terms: [Vimeo Terms of Service](https://vimeo.com/terms), [Vimeo API Terms](https://vimeo.com/legal/service-terms/api). Privacy: [Vimeo Privacy Policy](https://vimeo.com/privacy).
 
-= noembed.com (YouTube video title) =
-* **Title lookup** (`https://noembed.com/embed`): when a YouTube video opens in the lightbox player, the player asks noembed.com for the video title by YouTube video URL, so it can label the player. The visitor's IP address and browser details reach noembed.com. Nothing is sent for Vimeo or self-hosted videos.
-* Terms and privacy: [noembed.com](https://noembed.com).
+= Google Analytics (Google) =
+* **Video events (off by default):** only when you turn on "Send play events to Google Analytics" in a gallery block. The plugin does not load Google Analytics itself. If your site already has Google Analytics 4 (gtag.js, for example through Site Kit) or Google Tag Manager, the visitor's browser passes the events video_start, video_play, video_watch_progress (25, 50 and 75 percent) and video_watch_complete to it, with the video's title, provider (YouTube, Vimeo, Facebook or other) and link. Google then receives them with the visitor's IP address and browser details, under your own Analytics account. Without Google Analytics on the site, nothing is sent.
+* Terms: [Google Analytics Terms of Service](https://marketingplatform.google.com/about/analytics/terms/us/). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Facebook (Meta) =
 * **Video player** (`https://www.facebook.com/plugins/video.php`): only for Facebook videos you add. When a visitor plays one, the player loads from Facebook with the video's link, and Facebook receives the visitor's IP address and browser details.
@@ -283,7 +283,7 @@ The non-minified source code is public on GitHub:
 
 This plugin uses the following third-party libraries:
 
-* [Plyr](https://github.com/sampotts/plyr) 3.8.4 - MIT License (compiled into the block's JavaScript, powers the video player UI). The same version is also bundled at `public/js/plyr.js`.
+* [Plyr](https://github.com/sampotts/plyr) 3.8.5 - MIT License (compiled into the block's JavaScript, powers the video player UI). The same version is also bundled at `public/js/plyr.js`.
 * [GLightbox](https://github.com/biati-digital/glightbox) 3.3.1 - MIT License (compiled into the block's JavaScript and stylesheet, powers the lightbox).
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).

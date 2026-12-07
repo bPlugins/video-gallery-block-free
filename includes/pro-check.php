@@ -26,10 +26,8 @@ if ( ! function_exists( 'vidgalblk_has_pro' ) ) {
 		}
 
 		if ( $installed ) {
-			if ( ! function_exists( 'get_plugins' ) ) {
-				require_once ABSPATH . 'wp-admin/includes/plugin.php';
-			}
-			$files = array_keys( get_plugins() );
+			// Only used on uninstall, where WordPress has already loaded get_plugins().
+			$files = function_exists( 'get_plugins' ) ? array_keys( get_plugins() ) : array();
 		} else {
 			$files = (array) get_option( 'active_plugins', array() );
 			if ( is_multisite() ) {

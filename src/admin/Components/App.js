@@ -55,10 +55,9 @@ const App = (props) => {
           <Route
             path="settings"
             element={
-              <>
+              <Settings {...props} ajaxAction="vidgalblkSaveUninstallOption">
                 <GoogleFontsSetting {...props} ajaxAction="vidgalblkSaveGoogleFonts" />
-                <Settings {...props} ajaxAction="vidgalblkSaveUninstallOption" />
-              </>
+              </Settings>
             }
           />
           <Route path="*" element={<Navigate to="/welcome" replace />} />

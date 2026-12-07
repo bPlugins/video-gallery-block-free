@@ -39,6 +39,10 @@ export const plyrOptions = {
   resetOnEnd: false,
   hideControls: true,
   blankVideo,
+  // Plyr asks noembed.com for each YouTube video's title. Point that lookup at
+  // an empty local value so it never leaves the site. The player then uses
+  // the ratio from its config.
+  urls: { youtube: { api: "data:," } },
 };
 
 /**

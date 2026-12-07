@@ -45,7 +45,6 @@ export const dashboardInfo = (info) => {
     freemius: {
       product_id: 20637,
       plan_id: 34353,
-      public_key: "pk_02d017aab6844d54db3238a59e91c",
     },
     startButton: {
       label: "Start Now",
@@ -890,9 +889,6 @@ export const demoInfo = {
 };
 
 export const pricingInfo = {
-  // Freemius puts this in the checkout iframe URL, so it has to stay a short
-  // https link. A data URI makes the URL about 11 KB and Cloudflare answers 520.
-  logo: `https://ps.w.org/${slug}/assets/icon.svg?rev=3623385`,
   pluginId: 20637,
   planId: 34353,
   licenses: [1, 3, null],

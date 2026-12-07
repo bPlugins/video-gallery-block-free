@@ -270,14 +270,14 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 The Help & Demos and Upgrade pages are shown only to users who can manage options (administrators). These are contacted by your browser, only while you have that dashboard page open. No data about your site is sent.
 * **bPlugins product API** (`https://api.bplugins.com`): the Pricing view asks for the plugin's plans and feature list. Only the plugin's product ID is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **WordPress.org Plugins API** (`https://api.wordpress.org/plugins/info/1.2/`): the dashboard lists other plugins by bPlugins. Only the author name is sent. [Privacy Policy](https://wordpress.org/about/privacy/).
-* **Plugin icon** (`https://ps.w.org`): the Pricing view loads the plugin's icon from the WordPress.org assets server. Your browser sends its IP address and browser details. [Privacy Policy](https://wordpress.org/about/privacy/).
 * **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. Your browser sends its IP address and browser details to that site. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Source Code ==
 
-The non-minified source code for this plugin is available on our public repository:
-[GitHub Repository](https://github.com/bPlugins/video-gallery-block-free)
+The non-minified source code is public on GitHub:
+* **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)
 
 == Third-Party Libraries ==
 
@@ -303,7 +303,8 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Improvement: The lightbox now runs on GLightbox (MIT licence). Opening a video, next and previous, thumbnails, close and the keyboard keys work as before. The share, slideshow and image zoom buttons of the old toolbar are gone.
 * Fix: Video feeds are no longer cut at 50 videos. A feed now loads up to 1000 videos, or as many as the YouTube or Vimeo API allows.
 * Fix: The sample video in the ready-made patterns is now bundled with the plugin instead of loading from another site.
-* Fix: Dashboard fonts are bundled with the plugin. Nothing is loaded from Google Fonts until you pick a font in a block.
+* Fix: Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.
+* Improvement: All texts in the block settings can now be translated, including the shared controls.
 * Improvement: The review request no longer shows on the Dashboard.
 * Improvement: Demos in the dashboard now open in a new browser tab.
 * Update: Removed the bundled Freemius SDK, so there is no opt-in screen.

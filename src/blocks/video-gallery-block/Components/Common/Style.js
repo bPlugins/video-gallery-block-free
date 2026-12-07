@@ -9,6 +9,7 @@ import {
 } from "../../../../../../bpl-tools/utils/getCSS";
 import { prefix } from "../../utils/data";
 import { sanitizeStyleTag } from '../../../utils/sanitizeStyleTag';
+import { syncGoogleFonts } from "../../utils/googleFonts";
 
 /**
  * Layout is driven by custom properties, not by generated rules.
@@ -158,10 +159,8 @@ const filterBarCSS = (filterBar, barSl, buttonSl) => {
   }).join("\n");
 };
 
-// Google Fonts load only after the site owner turns them on in the dashboard.
-const googleFontsOn = () => !!window.vidgalblkGoogleFonts;
 const googleFontLink = (typo) =>
-  googleFontsOn() ? getTypoCSS("", typo)?.googleFontLink || "" : "";
+  syncGoogleFonts() ? getTypoCSS("", typo)?.googleFontLink || "" : "";
 
 /**
  * The Load More button's own look. Each part is written only once it was set:
@@ -188,10 +187,11 @@ const loadMoreCSS = (style, btn) => {
   if (undefined !== style.spaceAbove && "" !== style.spaceAbove) {
     out.push(`${btn}{margin-top: ${Math.max(0, parseInt(style.spaceAbove) || 0)}px;}`);
   }
-  return { fonts: googleFontsOn() ? typo?.googleFontLink || "" : "", css: out.join("\n") };
+  return { fonts: syncGoogleFonts() ? typo?.googleFontLink || "" : "", css: out.join("\n") };
 };
 
 const Style = ({ attributes, id, isEditor, galleryRef }) => {
+  syncGoogleFonts();
   const {
     isPopupWidthAsRatio,
     background,
@@ -245,7 +245,7 @@ const Style = ({ attributes, id, isEditor, galleryRef }) => {
     // Load Google Font in the main document so the lightbox can use it outside the iframe
     const typo = captionStyles.typography || {};
     const isEmptyFamily = !typo.fontFamily || typo.fontFamily === "Default";
-    if (googleFontsOn() && !isEmptyFamily && typo.isUploadFont !== false) {
+    if (syncGoogleFonts() && !isEmptyFamily && typo.isUploadFont !== false) {
       const fontVariant = typo.fontVariant || 400;
       let linkQuery = "";
       if (fontVariant !== 400) {

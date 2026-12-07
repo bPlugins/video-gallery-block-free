@@ -53,6 +53,7 @@ import LoadMoreCount, { RestToggle } from "./LoadMoreCount";
 import LoadMoreStylePanel from "./LoadMoreStylePanel";
 import AnimationPanel from "./AnimationPanel";
 import AlignOptions from "./AlignOptions";
+import { syncGoogleFonts } from "../../../utils/googleFonts";
 import { isVimeoFeedUrl } from "../../../utils/youtubeFeed";
 import { getYoutubeId } from "../../../utils/functions";
 import { updateData } from "../../../../../../../bpl-tools/utils/functions";
@@ -120,6 +121,7 @@ const Settings = ({
   onMove,
   canMove,
 }) => {
+  syncGoogleFonts();
   const {
     albums,
     videos,

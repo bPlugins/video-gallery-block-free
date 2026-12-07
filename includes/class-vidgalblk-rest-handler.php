@@ -37,6 +37,14 @@ class VIDGALBLK_REST_Handler {
 	 * While they are off, administrators get the Settings page link for the typography note.
 	 */
 	public function google_fonts_flag() {
+		// In admin only the block editor needs the flag.
+		if ( is_admin() ) {
+			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+			if ( ! $screen || ! $screen->is_block_editor() ) {
+				return;
+			}
+		}
+
 		if ( get_option( 'vidgalblk_google_fonts', false ) ) {
 			wp_print_inline_script_tag( 'window.vidgalblkGoogleFonts=true;' );
 		} elseif ( is_admin() && current_user_can( 'manage_options' ) ) {

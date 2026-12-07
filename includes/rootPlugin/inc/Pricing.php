@@ -11,24 +11,17 @@ class Pricing {
 
     function __construct() {
         add_action( 'admin_menu', [ $this, 'addMenu' ], 20 );
-        add_action( 'admin_head', [ $this, 'menuStyle' ] );
     }
 
     function addMenu() {
         // No callback: WordPress then uses the slug itself as the link.
+        // Inline color, so no menu CSS is printed on other admin pages.
         add_submenu_page(
             self::PARENT_SLUG,
             __( 'Upgrade', 'video-gallery-block' ),
-            '<span class="vidgalblk-upgrade-menu">' . esc_html__( 'Upgrade', 'video-gallery-block' ) . '</span>',
+            '<span style="color:greenyellow;">' . esc_html__( 'Upgrade', 'video-gallery-block' ) . '</span>',
             'manage_options',
             self::PRICING_URL
         );
     }
-
-    /** Yellow-green for the "Upgrade" link. */
-    function menuStyle() { ?>
-        <style>
-            #adminmenu .vidgalblk-upgrade-menu { color: greenyellow; }
-        </style>
-    <?php }
 }

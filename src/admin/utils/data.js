@@ -277,7 +277,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Improvement:</strong> The sale banner shows only on the plugin's own screens, and the review request no longer shows on the Dashboard.",
+          "<strong>Improvement:</strong> The review request no longer shows on the Dashboard.",
           "video-gallery-block",
         ),
         __(
@@ -298,6 +298,10 @@ export const welcomeInfo = (adminUrl = "") => ({
         ),
         __(
           "<strong>Update:</strong> The video player uses Plyr 3.8.4.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The plugin now steps aside for Video Gallery Pro in any folder, and deleting it while Pro is installed keeps your galleries and API key for Pro.",
           "video-gallery-block",
         ),
       ],

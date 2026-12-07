@@ -13,7 +13,6 @@ add_filter( 'block_categories_all', function ( $categories ) {
 	array_unshift( $categories, [
 		'slug'  => 'videoblocks',
 		'title' => __( 'Video Gallery', 'video-gallery-block' ),
-		'icon'  => 'categories-icon dashicons dashicons-playlist-video',
 	] );
 	return $categories;
 } );

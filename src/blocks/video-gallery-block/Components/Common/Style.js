@@ -11,7 +11,18 @@ import { prefix } from "../../utils/data";
 import { sanitizeStyleTag } from '../../../utils/sanitizeStyleTag';
 import { syncGoogleFonts } from "../../utils/googleFonts";
 
-
+/**
+ * Layout is driven by custom properties, not by generated rules.
+ *
+ * The grid itself lives in style.scss and reads these. That is what lets the
+ * server render the gallery with the right number of columns before any
+ * JavaScript runs -- render.php sets the same properties inline -- and it is
+ * also what fixed the responsive columns. The old version wrote the desktop
+ * width in pixels and a `margin-right` gutter, then overrode only the width in
+ * the tablet and mobile media queries: each item ended up `50% + 10px` wide, two
+ * of them no longer fitted a row, and a gallery set to two columns on tablet
+ * rendered one.
+ */
 const layoutVars = (attributes) => {
   const {
     columnGap,
@@ -29,7 +40,17 @@ const layoutVars = (attributes) => {
       ? { desktop: columns, tablet: Math.max(1, columns - 1), mobile: 1 }
       : { desktop: 3, tablet: 2, mobile: 1, ...columns };
 
-
+  /*
+   * `columnGap`/`rowGap` are the original, single-number attributes --
+   * untouched, so a gallery saved before per-device gaps existed keeps
+   * reading correctly (retyping them would have made WordPress silently
+   * discard any customized value: see `feedback_block_json_additive_only`).
+   * `columnGapResponsive`/`rowGapResponsive` are new attributes the Settings
+   * panel actually writes to now. Prefer the new one once it has been
+   * customized away from its own default; otherwise fall back to the old
+   * number if that was customized, so neither an old nor a fresh gallery
+   * loses its gap.
+   */
   const toDeviceGap = (legacyValue, responsiveValue) => {
     const isResponsiveCustomized =
       responsiveValue &&
@@ -85,7 +106,12 @@ const varsToCSS = (vars) =>
     .map(([name, value]) => `${name}: ${value};`)
     .join(" ");
 
-
+/**
+ * Album filter bar spacing: space between the buttons, the bar's padding and
+ * margin, and the buttons' padding, per device. Only what was set is written,
+ * so a gallery saved before these options keeps the stylesheet's look
+ * (gap 12px, padding 20px 0, margin 0 0 20px, buttons 10px 20px).
+ */
 const FILTER_DEVICES = [
   ["desktop", ["desktop"]],
   ["tablet", ["tablet", "desktop"]],
@@ -184,6 +210,14 @@ const Style = ({ attributes, id, isEditor, galleryRef }) => {
   } = attributes;
 
   const videoGallerySl = `#${id} .${prefix}`;
+  // The Load More button rides along with the filter buttons' colours -- one
+  // fewer control to expose in the inspector for what is, visually, the same
+  // kind of button. Kept as two separate selectors (not just one joined by a
+  // comma) because appending `:hover`/`.current` to an already-comma-joined
+  // string only lands on the last item in that list -- the filter-button half
+  // came out as a bare, unmodified selector that matched every filter button
+  // all the time, so the "hover/active" colors were permanently on instead of
+  // only on hover or when current.
   const filterButtonSl = `${videoGallerySl} .filter button`;
   const loadMoreButtonSl = `${videoGallerySl} .vidgalblkLoadMore`;
   const buttonSl = `${filterButtonSl}, ${loadMoreButtonSl}`;

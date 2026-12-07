@@ -1,5 +1,5 @@
 // The product API (api.bplugins.com) sends feature names as HTML, for example
-// "Wistia &amp; Local Videos". The sale page prints them as plain text, so the
+// "Wistia &amp; Local Videos". The pricing pages print them as plain text, so the
 // "&amp;" would show. Decode the feature titles in that one response before the
 // page reads it. Nothing else is changed.
 const API = "https://api.bplugins.com/wp-json/bpl/v1/products/";

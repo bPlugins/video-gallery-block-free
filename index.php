@@ -63,12 +63,6 @@ if (vidgalblk_has_pro()) {
     // One polite, dismissible review request (admins only, after a week).
     require_once VIDGALBLK_DIR_PATH . '/includes/review-notice.php';
 
-    // Black Friday sale: its facts, its submenu page, and its page container.
-    require_once VIDGALBLK_DIR_PATH . '/includes/admin/Deal.php';
-
-    // BFCM promotional banner and action link.
-    require_once VIDGALBLK_DIR_PATH . '/includes/bfcm-notice.php';
-
     // Main plugin class
     if (!class_exists('VidGalBlkPlugin')) {
         class VidGalBlkPlugin {

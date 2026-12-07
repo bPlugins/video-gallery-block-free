@@ -270,7 +270,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 The Help & Demos and Upgrade pages are shown only to users who can manage options (administrators). These are contacted by your browser, only while you have that dashboard page open. No data about your site is sent.
 * **bPlugins product API** (`https://api.bplugins.com`): the Pricing view asks for the plugin's plans and feature list. Only the plugin's product ID is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **WordPress.org Plugins API** (`https://api.wordpress.org/plugins/info/1.2/`): the dashboard lists other plugins by bPlugins. Only the author name is sent. [Privacy Policy](https://wordpress.org/about/privacy/).
-* **Plugin icon** (`https://ps.w.org`): the Pricing view and the sale page (Black Friday menu) load the plugin's icon from the WordPress.org assets server. Your browser sends its IP address and browser details. [Privacy Policy](https://wordpress.org/about/privacy/).
+* **Plugin icon** (`https://ps.w.org`): the Pricing view loads the plugin's icon from the WordPress.org assets server. Your browser sends its IP address and browser details. [Privacy Policy](https://wordpress.org/about/privacy/).
 * **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. Your browser sends its IP address and browser details to that site. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
@@ -304,7 +304,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: Video feeds are no longer cut at 50 videos. A feed now loads up to 1000 videos, or as many as the YouTube or Vimeo API allows.
 * Fix: The sample video in the ready-made patterns is now bundled with the plugin instead of loading from another site.
 * Fix: Dashboard fonts are bundled with the plugin. Nothing is loaded from Google Fonts until you pick a font in a block.
-* Improvement: The sale banner shows only on the plugin's own screens, and the review request no longer shows on the Dashboard.
+* Update: Removed the Black Friday sale page and banner, and the review request no longer shows on the Dashboard.
 * Improvement: Demos in the dashboard now open in a new browser tab.
 * Update: Removed the bundled Freemius SDK, so there is no opt-in screen.
 * Update: The video player uses Plyr 3.8.4.

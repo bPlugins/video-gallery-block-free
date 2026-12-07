@@ -1,4 +1,4 @@
-import { __, sprintf } from "@wordpress/i18n";
+import { __ } from "@wordpress/i18n";
 import blocks from "./blocks";
 import { videoGalleryBanner } from "../assets/banner";
 
@@ -894,87 +894,4 @@ export const pricingInfo = {
   featured: {
     selected: 3, // choose from licenses item
   },
-};
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (VIDGALBLKDeal).
-export const dealPageInfo = (info) => {
-  const {
-    version,
-    logo = "",
-    endTime = 0,
-    discount = 0,
-    upTo = 0,
-    coupon = "",
-    dashboardUrl = "",
-  } = info;
-  const { media, freemius } = dashboardInfo({ version, logo });
-  const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
-
-  const endDate = new Date(endTime).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-
-  return {
-    name: "Video Gallery Block",
-    version,
-    // The checkout runs on https and can't load a local http icon, so use the wp.org one.
-    media: { ...media, logo: pricingInfo.logo },
-    freemius,
-    deal: {
-      endTime,
-      discount,
-      upTo,
-      coupon,
-      label: __("Black Friday and Cyber Monday", "video-gallery-block"),
-      licenses: [1, 3, null],
-      featured: 3,
-      hero: {
-        description: __(
-          "You are on the free version. Upgrade at our lowest price of the year and unlock sliders, carousels, Wistia and local videos, custom player styling and more.",
-          "video-gallery-block",
-        ),
-      },
-      spotlight: {
-        licenses: 1,
-        cycle: "lifetime",
-        items: [
-          {
-            title: __("YouTube, Vimeo, Wistia & Local Videos", "video-gallery-block"),
-            description: __("Mix videos from every source in one gallery", "video-gallery-block"),
-          },
-          {
-            title: __("Video Sliders, Carousels & Lightboxes", "video-gallery-block"),
-            description: __("Show your videos as a slider, a carousel or a popup", "video-gallery-block"),
-          },
-          {
-            title: __("Responsive Layouts per Device", "video-gallery-block"),
-            description: __("Set columns and spacing for desktop, tablet and phone", "video-gallery-block"),
-          },
-          {
-            title: __("Custom Video Player Styling", "video-gallery-block"),
-            description: __("Make the player match your brand", "video-gallery-block"),
-          },
-          {
-            title: __("Interactive Overlays & Hover Effects", "video-gallery-block"),
-            description: __("Add overlays and hover effects to every thumbnail", "video-gallery-block"),
-          },
-          {
-            title: __("Styled Arrows, Dots & Thumbnails", "video-gallery-block"),
-            description: __("Style the slider arrows, dots and thumbnail strip", "video-gallery-block"),
-          },
-        ],
-      },
-      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-      supportUrl: "https://bplugins.com/support/",
-      dashboardUrl,
-      terms: sprintf(
-        /* translators: %s: Last day of the sale. */
-        __("Sale ends %s. Prices are in USD.", "video-gallery-block"),
-        endDate,
-      ),
-    },
-  };
 };

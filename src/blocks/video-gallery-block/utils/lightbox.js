@@ -4,6 +4,7 @@ import "peekbox/style.css";
 import Plyr from "plyr";
 
 import { plyrOptions } from "./functions";
+import { fitToShadow, lightboxMount } from "./lightboxHost";
 import { shareItem, slideshowItem } from "./lightboxToolbar";
 
 /*
@@ -92,6 +93,7 @@ const labels = () => ({
  *                            caption HTML that has already been sanitized.
  * @param {Object}   options  `startIndex`, `className` (added to the lightbox
  *                            for the per-gallery styles), `autoplay`,
+ *                            `isolated` (front end: open in a shadow root),
  *                            `onOpen`, `onStart(item)` when a slide comes on
  *                            screen and `onPlayer(item, player)` when its
  *                            Plyr player is ready.
@@ -101,6 +103,7 @@ export const openLightbox = (items, options = {}) => {
     startIndex = 0,
     className = "",
     autoplay = true,
+    isolated = false,
     onOpen,
     onStart,
     onPlayer,
@@ -168,8 +171,12 @@ export const openLightbox = (items, options = {}) => {
     slideshow.waitOn(box, own);
   };
 
+  let unfit = () => {};
+
   const box = Peekbox.show(items.map(toSlide), {
     startIndex,
+    // PeekBox's own focus trap reads `document`, which cannot see into the root.
+    ...(isolated ? { parentEl: lightboxMount(className), trapFocus: false } : {}),
     mainClass: `vidgalblkLightbox ${className}`.trim(),
     mainStyle: {
       "--peekbox-btn-radius": "0",
@@ -214,6 +221,7 @@ export const openLightbox = (items, options = {}) => {
       },
       "Carousel.change": (instance) => visit(instance),
       close: () => {
+        unfit();
         slideshow.stop();
         dropPlayer();
         if (current === box) current = null;
@@ -221,5 +229,6 @@ export const openLightbox = (items, options = {}) => {
     },
   });
 
+  if (isolated) unfit = fitToShadow(box);
   current = box;
 };

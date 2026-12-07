@@ -260,7 +260,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "update",
       list: [
         __(
-          "<strong>Improvement:</strong> The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one.",
+          "<strong>Improvement:</strong> The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.",
           "video-gallery-block",
         ),
         __(

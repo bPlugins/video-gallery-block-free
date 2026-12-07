@@ -309,7 +309,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Improvement: The review request no longer shows on the Dashboard.
 * Improvement: Demos in the dashboard now open in a new browser tab.
 * Update: Removed the bundled Freemius SDK, so there is no opt-in screen.
-* Update: The video player uses Plyr 3.8.4.
+* Update: The video player uses Plyr 3.8.5.
 * Improvement: The readme lists every outside service with its Terms and Privacy links.
 * Fix: No errors on older WordPress versions that do not have the AI abilities feature.
 * Fix: The plugin now steps aside for Video Gallery Pro in any folder, and deleting it while Pro is installed keeps your galleries and API key for Pro.

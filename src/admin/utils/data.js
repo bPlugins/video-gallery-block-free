@@ -300,7 +300,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Update:</strong> The video player uses Plyr 3.8.4.",
+          "<strong>Update:</strong> The video player uses Plyr 3.8.5.",
           "video-gallery-block",
         ),
         __(

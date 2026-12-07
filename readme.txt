@@ -304,7 +304,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: Video feeds are no longer cut at 50 videos. A feed now loads up to 1000 videos, or as many as the YouTube or Vimeo API allows.
 * Fix: The sample video in the ready-made patterns is now bundled with the plugin instead of loading from another site.
 * Fix: Dashboard fonts are bundled with the plugin. Nothing is loaded from Google Fonts until you pick a font in a block.
-* Update: Removed the Black Friday sale page and banner, and the review request no longer shows on the Dashboard.
+* Improvement: The review request no longer shows on the Dashboard.
 * Improvement: Demos in the dashboard now open in a new browser tab.
 * Update: Removed the bundled Freemius SDK, so there is no opt-in screen.
 * Update: The video player uses Plyr 3.8.4.

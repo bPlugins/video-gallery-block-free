@@ -299,7 +299,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 
 == Changelog ==
 
-= 1.8.2 - 5 December 2026 =
+= 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on GLightbox (MIT licence). Opening a video, next and previous, thumbnails, close and the keyboard keys work as before. The share, slideshow and image zoom buttons of the old toolbar are gone.
 * Fix: Video feeds are no longer cut at 50 videos. A feed now loads up to 1000 videos, or as many as the YouTube or Vimeo API allows.
 * Fix: The sample video in the ready-made patterns is now bundled with the plugin instead of loading from another site.

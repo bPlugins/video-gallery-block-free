@@ -34,10 +34,13 @@ class VIDGALBLK_REST_Handler {
 
 	/**
 	 * Tells the block scripts (editor and frontend) that Google Fonts may be loaded.
+	 * While they are off, administrators get the Settings page link for the typography note.
 	 */
 	public function google_fonts_flag() {
 		if ( get_option( 'vidgalblk_google_fonts', false ) ) {
 			wp_print_inline_script_tag( 'window.vidgalblkGoogleFonts=true;' );
+		} elseif ( is_admin() && current_user_can( 'manage_options' ) ) {
+			wp_print_inline_script_tag( 'window.vidgalblkGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#/settings' ) ) . ';' );
 		}
 	}
 

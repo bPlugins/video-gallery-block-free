@@ -20,11 +20,23 @@ if (!defined('ABSPATH')) {
 // When the Pro plugin is active, this free plugin does nothing and switches itself off.
 require_once __DIR__ . '/includes/pro-check.php';
 
-if (vidgalblk_has_pro()) {
+// Another copy of this plugin in another folder (an older version uploaded as a
+// new plugin) already loaded. Loading both would crash, so this copy steps aside.
+$vidgalblk_other_copy = defined('VIDGALBLK_DIR_PATH');
+
+if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
     add_action('admin_init', function () {
         unset($_GET['activate']);
         deactivate_plugins(plugin_basename(__FILE__), true);
     });
+
+    if ($vidgalblk_other_copy) {
+        add_action('admin_notices', function () {
+            if (current_user_can('activate_plugins')) {
+                echo '<div class="notice notice-warning"><p>' . esc_html__('Video Gallery Block was not activated because another copy of it is already active. Deactivate the other copy, then activate this one.', 'video-gallery-block') . '</p></div>';
+            }
+        });
+    }
 } else {
     define('VIDGALBLK_PLUGIN_VERSION', (
         defined('WP_DEBUG') && WP_DEBUG

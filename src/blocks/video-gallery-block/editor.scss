@@ -609,6 +609,17 @@
  * untouched.
  */
 .vgbInspector {
+  // Buttons, toggles and focus rings use the brand blue, not the admin colour scheme.
+  --wp-admin-theme-color: #146ef5;
+  --wp-admin-theme-color--rgb: 20, 110, 245;
+  --wp-admin-theme-color-darker-10: #095edc;
+  --wp-admin-theme-color-darker-10--rgb: 9, 94, 220;
+  --wp-admin-theme-color-darker-20: #0749ab;
+  --wp-admin-theme-color-darker-20--rgb: 7, 73, 171;
+  --wp-components-color-accent: #146ef5;
+  --wp-components-color-accent-darker-10: #095edc;
+  --wp-components-color-accent-darker-20: #0749ab;
+
   // Help: small tinted rows instead of four big solid tiles.
   .bPlHelpPanel .helpItems {
     gap: 8px;

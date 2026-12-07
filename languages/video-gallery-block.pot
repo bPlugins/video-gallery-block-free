@@ -1,15 +1,15 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Video Gallery Block 1.8.1\n"
+"Project-Id-Version: Video Gallery Block 1.8.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/video-gallery-block-free\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T03:25:30+00:00\n"
+"POT-Creation-Date: 2026-12-07T07:08:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -20,9 +20,8 @@ msgid "Video Gallery Block"
 msgstr ""
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: index.php
-msgid "https://bplugins.com/"
+msgid "https://wordpress.org/plugins/video-gallery-block/"
 msgstr ""
 
 #. Description of the plugin
@@ -35,59 +34,64 @@ msgstr ""
 msgid "bPlugins"
 msgstr ""
 
-#: includes/abilities.php:25
+#. Author URI of the plugin
+#: index.php
+msgid "https://bplugins.com/"
+msgstr ""
+
+#: includes/abilities.php:28
 #: includes/block-category.php:15
-#: includes/rootPlugin/inc/Init.php:21
+#: includes/rootPlugin/inc/Init.php:20
+#: includes/rootPlugin/inc/Init.php:22
 #: includes/rootPlugin/inc/Init.php:23
-#: includes/rootPlugin/inc/Init.php:24
 msgid "Video Gallery"
 msgstr ""
 
-#: includes/abilities.php:26
+#: includes/abilities.php:29
 msgid "Abilities that read the site's video galleries."
 msgstr ""
 
-#: includes/abilities.php:62
+#: includes/abilities.php:78
 msgid "List video galleries"
 msgstr ""
 
-#: includes/abilities.php:63
+#: includes/abilities.php:79
 msgid "Lists the pages and posts that contain a video gallery, newest first, with each gallery's layout, number of videos and whether it uses a YouTube or Vimeo feed."
 msgstr ""
 
-#: includes/abilities.php:73
+#: includes/abilities.php:89
 msgid "How many pages to return."
 msgstr ""
 
-#: includes/abilities.php:103
+#: includes/abilities.php:119
 msgid "Get a video gallery"
 msgstr ""
 
-#: includes/abilities.php:104
+#: includes/abilities.php:120
 msgid "Returns the video galleries on one page or post: their layout, settings that matter, feed link and the list of videos (title and link)."
 msgstr ""
 
-#: includes/abilities.php:112
+#: includes/abilities.php:128
 msgid "The ID of the page or post."
 msgstr ""
 
-#: includes/abilities.php:138
+#: includes/abilities.php:154
 msgid "Get video feed status"
 msgstr ""
 
-#: includes/abilities.php:139
+#: includes/abilities.php:155
 msgid "Says whether a YouTube API key is saved (never the key itself) and lists any problems the YouTube or Vimeo feeds hit recently."
 msgstr ""
 
-#: includes/abilities.php:165
+#: includes/abilities.php:181
 msgid "Find where a video is used"
 msgstr ""
 
-#: includes/abilities.php:166
+#: includes/abilities.php:182
 msgid "Searches the video galleries for a word in a video's title or in its link, and says on which pages it appears. Use it for questions like \"which page has the pricing video?\"."
 msgstr ""
 
-#: includes/abilities.php:175
+#: includes/abilities.php:191
 msgid "Part of the video's title or link."
 msgstr ""
 
@@ -95,36 +99,8 @@ msgstr ""
 msgid "Give at least two characters to search for."
 msgstr ""
 
-#: includes/abilities.php:353
+#: includes/abilities.php:338
 msgid "That page was not found."
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:94
-msgid "up to %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:96
-msgid "%d%%"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:123
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:125
-msgid "%d%% OFF"
-msgstr ""
-
-#: includes/admin/Deal.php:129
-msgid "Black Friday Deal"
-msgstr ""
-
-#: includes/admin/Deal.php:130
-msgid "Black Friday"
 msgstr ""
 
 #: includes/ai-assistant.php:129
@@ -160,7 +136,7 @@ msgid "Fixed height"
 msgstr ""
 
 #: includes/ai-assistant.php:261
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Thumbnail shape"
 msgstr ""
 
@@ -193,27 +169,27 @@ msgid "Fit (no crop)"
 msgstr ""
 
 #: includes/ai-assistant.php:295
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Thumbnail fit"
 msgstr ""
 
 #: includes/ai-assistant.php:301
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Left"
 msgstr ""
 
 #: includes/ai-assistant.php:302
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Center"
 msgstr ""
 
 #: includes/ai-assistant.php:303
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Right"
 msgstr ""
 
 #: includes/ai-assistant.php:305
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Row alignment"
 msgstr ""
 
@@ -222,17 +198,17 @@ msgid "Open in a popup"
 msgstr ""
 
 #: includes/ai-assistant.php:312
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Play in place"
 msgstr ""
 
 #: includes/ai-assistant.php:314
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "When a video is clicked"
 msgstr ""
 
 #: includes/ai-assistant.php:320
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Manual"
 msgstr ""
 
@@ -254,17 +230,17 @@ msgid "All videos"
 msgstr ""
 
 #: includes/ai-assistant.php:331
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Hide Shorts"
 msgstr ""
 
 #: includes/ai-assistant.php:332
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Only Shorts"
 msgstr ""
 
 #: includes/ai-assistant.php:334
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "YouTube Shorts"
 msgstr ""
 
@@ -319,7 +295,7 @@ msgid "Too many AI requests in a short time. Please wait a few minutes and try a
 msgstr ""
 
 #: includes/ai-assistant.php:614
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Connected. AI is working."
 msgstr ""
 
@@ -404,56 +380,21 @@ msgid "Off"
 msgstr ""
 
 #: includes/ai-assistant.php:1459
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "None"
 msgstr ""
 
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/bfcm-notice.php:579
-msgid "Biggest Black Friday Sale – Flat %s OFF!"
-msgstr ""
-
-#. translators: %s: Pro plugin name
-#: includes/bfcm-notice.php:591
-msgid "Showcase your videos in a responsive, filterable gallery. Upgrade to %s to unlock 31+ advanced layouts, YouTube & Vimeo auto-feeds, Wistia support, and enhanced video SEO during this limited-time sale!"
-msgstr ""
-
-#: includes/bfcm-notice.php:612
-msgid "Unlock PRO Features →"
-msgstr ""
-
-#: includes/bfcm-notice.php:614
-msgid "Dismiss notice"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/bfcm-notice.php:677
-#: includes/bfcm-notice.php:723
-msgid "Black Friday: %s OFF"
-msgstr ""
-
-#. translators: 1: Coupon code, 2: Last day of the sale, e.g. "December 7th".
-#: includes/bfcm-notice.php:733
-msgid "Use coupon code %1$s (Ends %2$s)."
-msgstr ""
-
-#: includes/bfcm-notice.php:740
-msgid "Claim Discount →"
-msgstr ""
-
-#: includes/bfcm-notice.php:743
-msgid "Dismiss"
-msgstr ""
-
-#: includes/class-vidgalblk-rest-handler.php:19
+#: includes/class-vidgalblk-rest-handler.php:22
+#: includes/class-vidgalblk-rest-handler.php:53
 msgid "Invalid security token."
 msgstr ""
 
-#: includes/class-vidgalblk-rest-handler.php:23
+#: includes/class-vidgalblk-rest-handler.php:26
+#: includes/class-vidgalblk-rest-handler.php:57
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-vidgalblk-rest-handler.php:33
+#: includes/class-vidgalblk-rest-handler.php:67
 msgid "Setting saved successfully."
 msgstr ""
 
@@ -508,7 +449,7 @@ msgid "Since %s ago"
 msgstr ""
 
 #: includes/feed-alerts.php:395
-msgid "Where to fix the YouTube connection: edit any page with a video feed, select the block, then open Video Source → Connect YouTube and click Change key."
+msgid "Where to fix the YouTube connection: edit any page with a video feed, select the block, then open Video Source > Connect YouTube and click Change key."
 msgstr ""
 
 #: includes/feed-alerts.php:399
@@ -528,49 +469,49 @@ msgid "Email me about feed problems"
 msgstr ""
 
 #. translators: %s: a number of years.
-#: includes/helpers.php:714
+#: includes/helpers.php:724
 msgid "%s year ago"
 msgid_plural "%s years ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of months.
-#: includes/helpers.php:716
+#: includes/helpers.php:726
 msgid "%s month ago"
 msgid_plural "%s months ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of weeks.
-#: includes/helpers.php:718
+#: includes/helpers.php:728
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of days.
-#: includes/helpers.php:720
+#: includes/helpers.php:730
 msgid "%s day ago"
 msgid_plural "%s days ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of hours.
-#: includes/helpers.php:722
+#: includes/helpers.php:732
 msgid "%s hour ago"
 msgid_plural "%s hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of minutes.
-#: includes/helpers.php:724
+#: includes/helpers.php:734
 msgid "%s minute ago"
 msgid_plural "%s minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/helpers.php:732
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: includes/helpers.php:742
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Just now"
 msgstr ""
 
@@ -631,11 +572,11 @@ msgid "Filters, albums and the lightbox"
 msgstr ""
 
 #: includes/patterns.php:144
-msgid "Module 1 — Basics"
+msgid "Module 1: Basics"
 msgstr ""
 
 #: includes/patterns.php:145
-msgid "Module 2 — Layouts"
+msgid "Module 2: Layouts"
 msgstr ""
 
 #: includes/patterns.php:149
@@ -727,15 +668,15 @@ msgid "In their own words"
 msgstr ""
 
 #: includes/patterns.php:217
-msgid "Sarah Jenkins — Northwind"
+msgid "Sarah Jenkins, Northwind"
 msgstr ""
 
 #: includes/patterns.php:218
-msgid "Michael Chang — Latitude Studio"
+msgid "Michael Chang, Latitude Studio"
 msgstr ""
 
 #: includes/patterns.php:219
-msgid "Emily Watson — Meridian"
+msgid "Emily Watson, Meridian"
 msgstr ""
 
 #: includes/patterns.php:233
@@ -747,35 +688,35 @@ msgid "A dense four-column wall with tight gaps and no captions on the thumbnail
 msgstr ""
 
 #: includes/patterns.php:240
-msgid "Aurora — title sequence"
+msgid "Aurora: title sequence"
 msgstr ""
 
 #: includes/patterns.php:241
-msgid "Meridian — brand film"
+msgid "Meridian: brand film"
 msgstr ""
 
 #: includes/patterns.php:242
-msgid "Northwind — product spot"
+msgid "Northwind: product spot"
 msgstr ""
 
 #: includes/patterns.php:243
-msgid "Latitude — case study"
+msgid "Latitude: case study"
 msgstr ""
 
 #: includes/patterns.php:244
-msgid "Harbour — documentary cut"
+msgid "Harbour: documentary cut"
 msgstr ""
 
 #: includes/patterns.php:245
-msgid "Sable — motion tests"
+msgid "Sable: motion tests"
 msgstr ""
 
 #: includes/patterns.php:246
-msgid "Foundry — launch reel"
+msgid "Foundry: launch reel"
 msgstr ""
 
 #: includes/patterns.php:247
-msgid "Kestrel — short"
+msgid "Kestrel: short"
 msgstr ""
 
 #: includes/patterns.php:269
@@ -836,7 +777,7 @@ msgid "Help & Demos"
 msgstr ""
 
 #: includes/rootPlugin/inc/BlockEditor.php:80
-msgid "Video Gallery needs the WordPress block editor, and something on this site has switched it off for this screen — usually the Classic Editor plugin, a \"Disable Gutenberg\" plugin, or a theme option. The empty box below is the classic editor; the gallery builder cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work."
+msgid "Video Gallery needs the WordPress block editor, and something on this site has switched it off for this screen: usually the Classic Editor plugin, a \"Disable Gutenberg\" plugin, or a theme option. The empty box below is the classic editor; the gallery builder cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work."
 msgstr ""
 
 #: includes/rootPlugin/inc/BlockEditor.php:84
@@ -853,56 +794,56 @@ msgid "Date"
 msgstr ""
 
 #: includes/rootPlugin/inc/CustomColumn.php:39
-#: build/admin/post.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/post.js build/blocks/video-gallery-block/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:25
+#: includes/rootPlugin/inc/Init.php:24
 msgid "Add New"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:26
+#: includes/rootPlugin/inc/Init.php:25
 msgid "Add New Video Gallery"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:27
+#: includes/rootPlugin/inc/Init.php:26
 msgid "Edit Video Gallery"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:28
+#: includes/rootPlugin/inc/Init.php:27
 msgid "New Video Gallery"
 msgstr ""
 
+#: includes/rootPlugin/inc/Init.php:28
 #: includes/rootPlugin/inc/Init.php:29
-#: includes/rootPlugin/inc/Init.php:30
 msgid "View Video Gallery"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:31
+#: includes/rootPlugin/inc/Init.php:30
 msgid "Search Video Gallery"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:32
+#: includes/rootPlugin/inc/Init.php:31
 msgid "No Video Gallery found."
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:33
+#: includes/rootPlugin/inc/Init.php:32
 msgid "No Video Gallery found in Trash."
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:34
+#: includes/rootPlugin/inc/Init.php:33
 msgid "All Video Gallery"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:35
+#: includes/rootPlugin/inc/Init.php:34
 msgid "Video Gallery Archives"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:36
+#: includes/rootPlugin/inc/Init.php:35
 msgid "Video Gallery Published"
 msgstr ""
 
-#: includes/rootPlugin/inc/Init.php:37
+#: includes/rootPlugin/inc/Init.php:36
 msgid "Video Gallery Updated"
 msgstr ""
 
@@ -916,7 +857,7 @@ msgid "Too many requests. Please wait a little and try again."
 msgstr ""
 
 #: includes/vimeo-feed.php:11
-msgid "This is a link to one video, not a list. Paste the link of a Vimeo profile (vimeo.com/name), channel (vimeo.com/channels/…) or showcase (vimeo.com/showcase/…) instead."
+msgid "This is a link to one video, not a list. Paste the link of a Vimeo profile (vimeo.com/name), channel (vimeo.com/channels/...) or showcase (vimeo.com/showcase/...) instead."
 msgstr ""
 
 #: includes/vimeo-feed.php:32
@@ -960,7 +901,7 @@ msgid "That is not a YouTube or Vimeo link. Paste a channel link (youtube.com/@n
 msgstr ""
 
 #: includes/youtube-feed.php:84
-msgid "This is a link to one video, not a list. Paste the channel link (youtube.com/@name) or a playlist link (…/playlist?list=…) instead."
+msgid "This is a link to one video, not a list. Paste the channel link (youtube.com/@name) or a playlist link (.../playlist?list=...) instead."
 msgstr ""
 
 #: includes/youtube-feed.php:87
@@ -1012,9 +953,13 @@ msgstr ""
 msgid "Too many refreshes. Please wait a little and try again."
 msgstr ""
 
+#: index.php:36
+msgid "Video Gallery Block was not activated because another copy of it is already active. Deactivate the other copy, then activate this one."
+msgstr ""
+
 #. translators: %d: video number within the gallery.
 #: src/blocks/video-gallery-block/render.php:163
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Play video %d"
 msgstr ""
 
@@ -1035,7 +980,7 @@ msgstr ""
 msgid "%1$s %2$s"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Connected"
 msgstr ""
 
@@ -1056,7 +1001,7 @@ msgstr ""
 msgid "Checking the key"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Save key"
 msgstr ""
 
@@ -1109,7 +1054,7 @@ msgstr ""
 msgid "Checking, please wait"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Test connection"
 msgstr ""
 
@@ -1117,7 +1062,7 @@ msgstr ""
 msgid "Check connection"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Connect an AI provider"
 msgstr ""
 
@@ -1150,7 +1095,7 @@ msgstr ""
 msgid "WordPress asks you to approve each plugin that uses your AI provider. It takes one click."
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Open Connector Approvals"
 msgstr ""
 
@@ -1170,7 +1115,7 @@ msgstr ""
 msgid "This sends one tiny request, so you know it works before you edit a gallery."
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Open Connectors"
 msgstr ""
 
@@ -1182,7 +1127,7 @@ msgstr ""
 msgid "WordPress did not answer. Check your connection and try again."
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Try again"
 msgstr ""
 
@@ -1206,7 +1151,7 @@ msgstr ""
 msgid "A setting or another plugin turned AI off for this site, so Video Gallery Block cannot use it. Turn it back on, then check again."
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Check again"
 msgstr ""
 
@@ -1256,7 +1201,7 @@ msgstr ""
 msgid "Better video titles"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Sort videos into albums"
 msgstr ""
 
@@ -1301,7 +1246,7 @@ msgstr ""
 msgid "Use it from other AI apps"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Optional"
 msgstr ""
 
@@ -1353,9 +1298,50 @@ msgstr ""
 msgid "Copy config"
 msgstr ""
 
+#: build/admin/dashboard.js
+msgid "Saved."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Could not save the setting."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Google Fonts"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Loads a Google font you pick in the block's typography settings. Visitors' browsers then connect to Google, which sees their IP address. When off, the block uses the visitor's system fonts."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Load Google Fonts"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Google Fonts are ON"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Google Fonts are OFF"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Fonts load from Google"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "System fonts are used"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Saving..."
+msgstr ""
+
 msgid "Are you sure? This will permanently delete all Video Gallery Block posts and settings when the plugin is uninstalled."
 msgstr ""
 
+#: build/admin/dashboard.js
 msgid "Failed to save setting."
 msgstr ""
 
@@ -1374,16 +1360,17 @@ msgstr ""
 msgid "All plugin settings and configurations"
 msgstr ""
 
-msgid "⚠️ This action cannot be undone. Your data will be safe if you only deactivate the plugin."
+msgid "This action cannot be undone. Your data will be safe if you only deactivate the plugin."
 msgstr ""
 
 msgid "Data will be deleted on uninstall"
 msgstr ""
 
+#: build/admin/dashboard.js
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
-#: build/admin/post.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/post.js build/blocks/video-gallery-block/index.js
 msgid "Copied Successfully!"
 msgstr ""
 
@@ -1391,7 +1378,7 @@ msgstr ""
 msgid "Channel Feed"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Albums"
 msgstr ""
 
@@ -1399,7 +1386,7 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Lightbox"
 msgstr ""
 
@@ -1568,6 +1555,54 @@ msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with t
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "<strong>Improvement:</strong> The lightbox now runs on GLightbox (MIT licence). Opening a video, next and previous, thumbnails, close and the keyboard keys work as before. The share, slideshow and image zoom buttons of the old toolbar are gone."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Video feeds are no longer cut at 50 videos. A feed now loads up to 1000 videos, or as many as the YouTube or Vimeo API allows."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The sample video in the ready-made patterns is now bundled with the plugin instead of loading from another site."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Dashboard fonts are bundled with the plugin. Nothing is loaded from Google Fonts until you pick a font in a block."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Improvement:</strong> The review request no longer shows on the Dashboard."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Improvement:</strong> Demos in the dashboard now open in a new browser tab."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Improvement:</strong> The readme lists every outside service with its Terms and Privacy links."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> No errors on older WordPress versions that do not have the AI abilities feature."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> Removed the bundled Freemius SDK, so there is no opt-in screen."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> The video player uses Plyr 3.8.4."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The plugin now steps aside for Video Gallery Pro in any folder, and deleting it while Pro is installed keeps your galleries and API key for Pro."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Activating this version while an older copy of the plugin is active in another folder no longer stops with a fatal error. It shows a notice asking you to deactivate the other copy first."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "<strong>Improvement:</strong> Clearer AI Setup screen under Dashboard > AI Setup. A \"Use this\" button picks the AI provider you want, a status line at the top shows whether AI is ready with a \"Test connection\" button, and the screen now says whether the MCP Adapter is installed and active."
 msgstr ""
 
@@ -1612,7 +1647,7 @@ msgid "<strong>Improvement:</strong> Faster galleries. Cached YouTube and Vimeo 
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Lightbox video playback fixes — videos start reliably when opened, background audio stops upon switching slides, and returning to a watched YouTube video no longer freezes at 0:00."
+msgid "<strong>Fix:</strong> Lightbox video playback fixes. Videos start reliably when opened, background audio stops upon switching slides, and returning to a watched YouTube video no longer freezes at 0:00."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1672,7 +1707,7 @@ msgid "<strong>Fix:</strong> The lightbox no longer keeps following the mouse af
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> The lightbox no longer conflicts with other plugins that also load Fancybox."
+msgid "<strong>Fix:</strong> The lightbox no longer conflicts with other plugins that also load a lightbox."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1700,91 +1735,91 @@ msgid "<strong>Fix:</strong> Facebook Reel links now open as Facebook videos."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Editor Hover Tooltip Visibility — fixed an issue where the tooltip for the first row of videos in the gallery would be clipped by Gutenberg's block boundaries."
+msgid "<strong>Fix:</strong> Editor Hover Tooltip Visibility. Fixed an issue where the tooltip for the first row of videos in the gallery would be clipped by Gutenberg's block boundaries."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Editor Selection Border — fixed an issue where the blue selection outline would be hidden behind poster images in the editor."
+msgid "<strong>Fix:</strong> Editor Selection Border. Fixed an issue where the blue selection outline would be hidden behind poster images in the editor."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Animated Album Filtering — switching album filters now features smooth FLIP layout transitions (sliding into place, fade-in, and scale effects) with zero external library overhead."
+msgid "<strong>New:</strong> Animated Album Filtering. Switching album filters now features smooth FLIP layout transitions (sliding into place, fade-in, and scale effects) with zero external library overhead."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Editor Interaction & Double-Click Preview — single-clicking any video tile in the block editor selects it in the sidebar, while double-clicking opens the lightbox preview."
+msgid "<strong>New:</strong> Editor Interaction & Double-Click Preview. Single-clicking any video tile in the block editor selects it in the sidebar, while double-clicking opens the lightbox preview."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Editor Hover Tooltip Visibility — fixed an issue where the hover hint tooltip was clipped and hidden by thumbnail overflow boundaries in the editor."
+msgid "<strong>Fix:</strong> Editor Hover Tooltip Visibility. Fixed an issue where the hover hint tooltip was clipped and hidden by thumbnail overflow boundaries in the editor."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Sort Order — show the gallery in the order you added the videos, or set it to Newest First / Oldest First and let the block keep it sorted automatically."
+msgid "<strong>New:</strong> Sort Order. Show the gallery in the order you added the videos, or set it to Newest First / Oldest First and let the block keep it sorted automatically."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Row Alignment — when the last row of a gallery doesn't fill every column, align it left, center, or right instead of it always stretching to one side."
+msgid "<strong>New:</strong> Row Alignment. When the last row of a gallery doesn't fill every column, align it left, center, or right instead of it always stretching to one side."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Per-Device Column & Row Gap — set the spacing between tiles separately for desktop, tablet, and mobile, the same way column counts already work per device."
+msgid "<strong>New:</strong> Per-Device Column & Row Gap. Set the spacing between tiles separately for desktop, tablet, and mobile, the same way column counts already work per device."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Facebook Video Support — add Facebook videos to the gallery alongside YouTube and Vimeo, using Facebook's public embed player. No app or API key required."
+msgid "<strong>New:</strong> Facebook Video Support. Add Facebook videos to the gallery alongside YouTube and Vimeo, using Facebook's public embed player. No app or API key required."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> GDPR Consent-Gated Embeds — a Require Consent Before Playing option shows a consent overlay in place of the player until a visitor agrees, so no third-party cookie is set before that."
+msgid "<strong>New:</strong> GDPR Consent-Gated Embeds. A Require Consent Before Playing option shows a consent overlay in place of the player until a visitor agrees, so no third-party cookie is set before that."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Google Analytics 4 Video Tracking — a Send Video Play Events to Google Analytics option pushes a video_start event (title, provider, URL) to window.dataLayer whenever a visitor plays a video. Works with GA4 or Google Tag Manager already on the site."
+msgid "<strong>New:</strong> Google Analytics 4 Video Tracking. A Send Video Play Events to Google Analytics option pushes a video_start event (title, provider, URL) to window.dataLayer whenever a visitor plays a video. Works with GA4 or Google Tag Manager already on the site."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Cached Thumbnails — YouTube and Vimeo thumbnails are downloaded into your Media Library the first time they're needed and served from your own site after that, so a thumbnail can never 404 again just because a provider reshuffled its sizes. Warms up gradually, at most one new thumbnail per page view."
+msgid "<strong>New:</strong> Cached Thumbnails. YouTube and Vimeo thumbnails are downloaded into your Media Library the first time they're needed and served from your own site after that, so a thumbnail can never 404 again just because a provider reshuffled its sizes. Warms up gradually, at most one new thumbnail per page view."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Load More Pagination — a Videos Per Page setting under Layout Settings starts the gallery with that many tiles and reveals the rest behind a Load More button. Off by default (0 = show everything) so no existing gallery's appearance changes on upgrade."
+msgid "<strong>New:</strong> Load More Pagination. A Videos Per Page setting under Layout Settings starts the gallery with that many tiles and reveals the rest behind a Load More button. Off by default (0 = show everything) so no existing gallery's appearance changes on upgrade."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> YouTube Shorts Filter — show every video, hide Shorts, or show only Shorts, detected from the link itself with no API key needed."
+msgid "<strong>New:</strong> YouTube Shorts Filter. Show every video, hide Shorts, or show only Shorts, detected from the link itself with no API key needed."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Play Icon on Thumbnails — a play icon now sits over every tile by default, so a gallery reads as video content before anyone hovers or clicks. Its color, background, size, and hover zoom are all customizable under Style → Item, or it can be turned off entirely under Options."
+msgid "<strong>New:</strong> Play Icon on Thumbnails. A play icon now sits over every tile by default, so a gallery reads as video content before anyone hovers or clicks. Its color, background, size, and hover zoom are all customizable under Style > Item, or it can be turned off entirely under Options."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Item Border & Shadow — Style → Item now has Border and Shadow controls for each individual thumbnail tile, the same way the overall gallery box already did."
+msgid "<strong>New:</strong> Item Border & Shadow. Style > Item now has Border and Shadow controls for each individual thumbnail tile, the same way the overall gallery box already did."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Filter button active/hover colors — the Button Hover/Active Colors control under Style → Filter had no effect on the active (current) filter button, and could leave the hover color stuck on the Load More button permanently instead of only on hover. Both now behave correctly."
+msgid "<strong>Fix:</strong> Filter button active/hover colors. The Button Hover/Active Colors control under Style > Filter had no effect on the active (current) filter button, and could leave the hover color stuck on the Load More button permanently instead of only on hover. Both now behave correctly."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Custom player controls in the lightbox — videos now consistently get the plugin's Plyr-based controls instead of occasionally falling back to the browser's default video controls."
+msgid "<strong>Fix:</strong> Custom player controls in the lightbox. Videos now consistently get the plugin's Plyr-based controls instead of occasionally falling back to the browser's default video controls."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Bulk Import — paste a list of video links, one per line, and the whole gallery is built with titles and posters filled in automatically via WordPress oEmbed."
+msgid "<strong>New:</strong> Bulk Import. Paste a list of video links, one per line, and the whole gallery is built with titles and posters filled in automatically via WordPress oEmbed."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Thumbnail Shape — tiles can be 16∶9, 4∶3, 1∶1 or 9∶16 instead of a fixed pixel height, so vertical Shorts and Reels are no longer cropped."
+msgid "<strong>New:</strong> Thumbnail Shape. Tiles can be 16:9, 4:3, 1:1 or 9:16 instead of a fixed pixel height, so vertical Shorts and Reels are no longer cropped."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Video SEO markup (free) — each video gets Schema.org VideoObject JSON-LD so galleries can appear as video results in search."
+msgid "<strong>New:</strong> Video SEO markup (free). Each video gets Schema.org VideoObject JSON-LD so galleries can appear as video results in search."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> Five ready-made sections — Video gallery with album filters, Course video library, Product demo showcase, Customer video stories, and Portfolio showreel wall."
+msgid "<strong>New:</strong> Five ready-made sections. Video gallery with album filters, Course video library, Product demo showcase, Customer video stories, and Portfolio showreel wall."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1804,7 +1839,7 @@ msgid "<strong>Update:</strong> Pattern thumbnails are drawn inline for instant 
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Update:</strong> Vimeo thumbnails — pasting a Vimeo URL now fills in the title and poster."
+msgid "<strong>Update:</strong> Vimeo thumbnails. Pasting a Vimeo URL now fills in the title and poster."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1820,7 +1855,7 @@ msgid "<strong>Fix:</strong> The gallery now appears on sites that delay JavaScr
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Tablet and mobile column counts — items no longer overflow their columns."
+msgid "<strong>Fix:</strong> Tablet and mobile column counts. Items no longer overflow their columns."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1828,7 +1863,7 @@ msgid "<strong>Fix:</strong> Album filters now work for non-English album names 
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Broken YouTube thumbnails — the block now steps down through available sizes."
+msgid "<strong>Fix:</strong> Broken YouTube thumbnails. The block now steps down through available sizes."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1872,7 +1907,7 @@ msgid "<strong>Update:</strong> Greatly improved page performance when several v
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Update:</strong> Videos no longer load data in the background — they now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth."
+msgid "<strong>Update:</strong> Videos no longer load data in the background. They now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1920,7 +1955,7 @@ msgid "<strong>New:</strong> Added new dashboard."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Update:</strong> Updated Fancybox library to v5."
+msgid "<strong>Update:</strong> Updated the lightbox library."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2015,193 +2050,132 @@ msgstr ""
 msgid "Priority support."
 msgstr ""
 
-#: build/admin/dashboard.js
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock sliders, carousels, Wistia and local videos, custom player styling and more."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "YouTube, Vimeo, Wistia & Local Videos"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Mix videos from every source in one gallery"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Video Sliders, Carousels & Lightboxes"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Show your videos as a slider, a carousel or a popup"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Responsive Layouts per Device"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Set columns and spacing for desktop, tablet and phone"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Custom Video Player Styling"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Make the player match your brand"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Interactive Overlays & Hover Effects"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Add overlays and hover effects to every thumbnail"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Styled Arrows, Dots & Thumbnails"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Style the slider arrows, dots and thumbnail strip"
-msgstr ""
-
-#. translators: %s: Last day of the sale.
-#: build/admin/dashboard.js
-msgid "Sale ends %s. Prices are in USD."
-msgstr ""
-
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Dark and modern"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Tight 4-column grid"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Big, rounded and spacious"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Hide Shorts, newest first"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "We could not reach your AI provider right now."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Could not save the choice."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Automatic"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "AI provider"
 msgstr ""
 
 #. translators: %s: provider names, comma-separated.
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "WordPress picks from %s"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Done"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Change"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "AI settings"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Testing…"
+#: build/blocks/video-gallery-block/index.js
+msgid "Testing..."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Edit with AI"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Edit with AI needs WordPress 7.0 or newer. Update WordPress to use it."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "AI is switched off on this site. Ask the site administrator to turn it on."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Pick a provider, install its plugin if asked, and paste its API key. Google has a free plan with limits; OpenAI and Anthropic need a paid account."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Allow this plugin to use it"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Approve Video Gallery Block for your provider."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Your AI provider is connected, but we could not reach it right now. Check the key under Settings, Connectors, then test the connection."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Describe the gallery you want and AI sets it up for you. Turn it on once:"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Get a key:"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Come back here"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Edit with AI turns on by itself."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Checking…"
+#: build/blocks/video-gallery-block/index.js
+msgid "Checking..."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The AI could not answer right now. Please try again."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "What should the gallery look like?"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Press Ctrl+Enter (Cmd+Enter on a Mac) to preview."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "e.g. 4 columns, dark background, round corners"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Thinking…"
+#: build/blocks/video-gallery-block/index.js
+msgid "Thinking..."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Preview changes"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Or let AI help with your videos:"
 msgstr ""
 
@@ -2211,24 +2185,24 @@ msgid_plural "Write titles for %d videos without one"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Nothing needed to change. Try describing it a little differently."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Preview: nothing has changed yet. Check the list, then press Apply."
 msgstr ""
 
 #. translators: %d: number of settings that will change
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Apply %d changes"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Discard"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The file names did not say enough to write a title. You can type them yourself."
 msgstr ""
 
@@ -2238,11 +2212,11 @@ msgid_plural "Add %d titles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The titles did not suggest clear groups. Try again after adding more videos."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "new"
 msgstr ""
 
@@ -2253,19 +2227,19 @@ msgid_plural "%d videos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Apply albums"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Applied."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Undo"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Remove these videos from the gallery"
 msgstr ""
 
@@ -2275,79 +2249,79 @@ msgid_plural "Remove %d videos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Cancel"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Updating videos…"
+#: build/blocks/video-gallery-block/index.js
+msgid "Updating videos..."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "YouTube links need a one-time setup: connect YouTube in the block settings on the right, under Video Source. It takes about 2 minutes."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "YouTube links need a site administrator to connect YouTube once (block settings → Video Source)."
+#: build/blocks/video-gallery-block/index.js
+msgid "YouTube links need a site administrator to connect YouTube once (block settings > Video Source)."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Paste a YouTube or Vimeo channel or playlist link. New uploads will appear here by themselves."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Vimeo links work right away."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Check the link, or paste a different one."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Channel or playlist gallery"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Animation"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Hover effect"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The picture grows a little inside its tile."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The thumbnails stay still."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Zoom"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Speed"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Visitors who turned on “reduce motion” on their device see no movement."
+#: build/blocks/video-gallery-block/index.js
+msgid "Visitors who turned on 'reduce motion' on their device see no movement."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Slow"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Normal"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Fast"
 msgstr ""
 
@@ -2363,7 +2337,7 @@ msgid_plural "%d lines were not links."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Paste one video link per line."
 msgstr ""
 
@@ -2374,12 +2348,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: titles found, 2: thumbnails found, 3: videos added.
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "%1$d of %3$d got a title, %2$d got a thumbnail."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "All vertical — thumbnail shape set to 9:16."
+#: build/blocks/video-gallery-block/index.js
+msgid "All vertical: thumbnail shape set to 9:16."
 msgstr ""
 
 #. translators: %d: number of links.
@@ -2389,42 +2363,42 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of lines.
-msgid "%d line skipped — not a link."
-msgid_plural "%d lines skipped — not links."
+msgid "%d line skipped: not a link."
+msgid_plural "%d lines skipped: not links."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of videos.
-msgid "%d video skipped — already in this gallery."
-msgid_plural "%d videos skipped — already in this gallery."
+msgid "%d video skipped: already in this gallery."
+msgid_plural "%d videos skipped: already in this gallery."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Add videos"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Add from Media Library"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Pick or upload many video files at once. You can also drop video files on the gallery."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Video links"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "One link per line. YouTube and Vimeo links bring their own title and thumbnail."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Importing…"
+#: build/blocks/video-gallery-block/index.js
+msgid "Importing..."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Import videos"
 msgstr ""
 
@@ -2440,282 +2414,282 @@ msgid_plural "%d were already there."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Copy these videos to My videos"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Copied videos are yours to reorder and edit, but won’t update by themselves."
+#: build/blocks/video-gallery-block/index.js
+msgid "Copied videos are yours to reorder and edit, but won't update by themselves."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "YouTube or Vimeo link"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "A channel or playlist link from YouTube, or a profile, channel or showcase from Vimeo."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Favorites: put them in a public playlist and paste its link."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Update link"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Show videos"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Paste a different link to update."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Vimeo showcase"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Vimeo"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "YouTube playlist"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "YouTube channel"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Loading videos…"
+#: build/blocks/video-gallery-block/index.js
+msgid "Loading videos..."
 msgstr ""
 
 #. translators: %s: channel or creator name.
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Show all videos from %s"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Show all videos from this creator"
 msgstr ""
 
 #. translators: %s: e.g. "5 min ago".
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "updated %s"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Showing the last videos we got. Could not update just now:"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "No public videos found here. Only public videos can be shown -- private and unlisted ones are left out."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "No public videos found here. If you hid Shorts or kept only Shorts, try All Videos."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "A free key from Google lets your site read your channel. One-time setup, about 2 minutes."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Sign in to Google Cloud and create a project (any name)."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Open Google Cloud"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Turn on “YouTube Data API v3”: click Enable."
+#: build/blocks/video-gallery-block/index.js
+msgid "Turn on 'YouTube Data API v3': click Enable."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Open the API page"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Go to Credentials → Create credentials → API key, and copy the key."
+#: build/blocks/video-gallery-block/index.js
+msgid "Go to Credentials > Create credentials > API key, and copy the key."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Paste it here and click Save."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "YouTube API key"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Checking key…"
+#: build/blocks/video-gallery-block/index.js
+msgid "Checking key..."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Checking the key…"
+#: build/blocks/video-gallery-block/index.js
+msgid "Checking the key..."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Key works. Click Save key to finish."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The key stays on your server and is used for every gallery on this site. Visitors never see it."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "1 h"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Every hour"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "6 h"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Every 6 hours"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "12 h"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Every 12 hours"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Daily"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Once a day"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Choose a channel or playlist"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "This is a YouTube link: connect YouTube in step 2 to show its videos."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Connect YouTube"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Change key"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Only needed for YouTube links. Ask a site administrator to connect YouTube once."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Only needed for YouTube links. Vimeo links work without it."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "How many & how often"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Number of videos"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The newest videos first. Up to 1,000 for YouTube; Vimeo gives up to 60."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Uses YouTube's own videos-only or Shorts-only list."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Works with YouTube channel links only."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Check for new videos"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "New uploads appear on your site within this time."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Check now"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Pages & loading"
 msgstr ""
 
 #. translators: %d: videos on the first page.
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "%d first · Load more button"
+#: build/blocks/video-gallery-block/index.js
+msgid "%d first, then a Load more button"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "All at once"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Videos on first page"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Then a Load More button shows the rest. 0 shows all."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Load More button text"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "Video"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Paste a link or upload"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Thumbnail"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Image link or upload"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "This video is on another website, so a thumbnail cannot be made from it automatically and the tile may look black. Add a thumbnail image above."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Title"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Then show per click"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "How many more videos each Load More click shows."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Show all the rest on one click"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Show the rest of the videos"
 msgstr ""
 
@@ -2725,478 +2699,478 @@ msgid_plural "Only the first %d videos show, with no Load More button."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Turn off to show only these videos, with no Load More button."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Load more button"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Typography"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Colors"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Hover colors"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Padding"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Corner radius"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Alignment"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Full width"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Space above"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
 msgid "All"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Hide"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Only"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Cover"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Contain"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Fill"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Shows the whole picture, with bars where the shapes differ."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Stretches the picture to fill the thumbnail."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Shows the picture at its own size, centred."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Fills the thumbnail; the edges may be cropped."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Feed order"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Newest"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Oldest"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The order YouTube or Vimeo lists the videos in."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The order of your video list."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "By the day each video was published."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "By the day each video was added; older ones without a date count as the oldest."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Video source"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Where do the videos come from?"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The newest videos from a YouTube or Vimeo channel or playlist, updated by itself."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Add videos one by one, or paste many links under Import videos."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "My videos"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "YouTube / Vimeo"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Your own video list is kept. Switch back to “My videos” any time to get it back."
+#: build/blocks/video-gallery-block/index.js
+msgid "Your own video list is kept. Switch back to 'My videos' any time to get it back."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Videos"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "To remove several videos, Ctrl/⌘ + click them on the canvas (Shift + click picks a run), then Remove in the toolbar."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Drag videos on the canvas to reorder them, or move this one:"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Move earlier"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Move later"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Album filter bar"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Albums become filter buttons above the gallery."
 msgstr ""
 
 #. translators: %d: album number.
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Album %d"
 msgstr ""
 
 #. translators: %d: album number.
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Album %d name"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Remove this album"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Add album"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Filter bar"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Show filter bar"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "A button for each album above the gallery."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "“All” button label"
+#: build/blocks/video-gallery-block/index.js
+msgid "'All' button label"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Leave empty to hide the filter bar."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Layout"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Columns"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Gaps"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Between columns"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Between rows"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Where a last row that isn't full sits."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Thumbnails"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Every thumbnail keeps this shape on all screens."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Every thumbnail gets the height set below."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Height"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Order"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Sort order"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Display"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Show title"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "The video's title over the bottom of each thumbnail."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Show channel name"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "From YouTube / Vimeo feeds."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Show upload time"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "How long ago each video was uploaded, like “3 days ago”. YouTube videos you add yourself need your YouTube API key (the one channel galleries use)."
+#: build/blocks/video-gallery-block/index.js
+msgid "How long ago each video was uploaded, like '3 days ago'. YouTube videos you add yourself need your YouTube API key (the one channel galleries use)."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Show play icon"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "A play icon over each thumbnail, so it reads as a video."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Videos shown"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Uses YouTube's own videos-only or Shorts-only list for this channel."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Applies to the YouTube videos in this gallery."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "No YouTube videos are left in this gallery; set this back to All."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "0 shows every video; otherwise the rest wait behind a Load more button."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Load more button text"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Playback"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Plays inside its own tile, one video at a time."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Plays inside its own tile. Tip: a 16:9 Thumbnail shape (Layout) makes it fill the tile."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Opens in a lightbox, with the other videos below it."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Lightbox follows the video’s shape"
+#: build/blocks/video-gallery-block/index.js
+msgid "Lightbox follows the video's shape"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Autoplay videos in the lightbox"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Starts each video when the lightbox opens or you pick another one. Turn it off to wait for a click on play."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Privacy & SEO"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Ask before loading YouTube / Vimeo (GDPR)"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Shows a privacy notice and loads the video only after the visitor agrees. The choice is remembered for the whole site."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Send play events to Google Analytics"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Sends play, progress and finish events to GA4 or Google Tag Manager."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Video SEO markup"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Video schema for search results; turn it off if your SEO plugin adds it."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Gallery"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Background"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Border"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Shadow"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Title & text"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Play icon"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Size"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Hover zoom"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "How much the icon grows on hover; 1 turns it off."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Button typography"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Button colors"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Hover & active colors"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Space between buttons"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Button padding"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Bar padding"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Bar margin"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Divider line"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Line color"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Line thickness"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Lightbox caption"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Add new video"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Drag to move"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Move left"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Move right"
 msgstr ""
 
 #. translators: 1: number of the video uploading now, 2: number of videos.
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
-msgid "Uploading %1$d of %2$d…"
+#: build/blocks/video-gallery-block/index.js
+msgid "Uploading %1$d of %2$d..."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Drop videos to add them"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Only YouTube, Vimeo or video file links can be dropped here."
 msgstr ""
 
@@ -3212,90 +3186,90 @@ msgid_plural "%d videos could not be uploaded."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "YouTube"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Facebook"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "its provider"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Close video"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Click to play"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Click to preview"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
-msgid "Click to select · Double-click to play"
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Click to select, double-click to play"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
-msgid "Click to select · Double-click to preview"
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Click to select, double-click to preview"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Load More"
 msgstr ""
 
 #. translators: %s: video provider name, e.g. YouTube.
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "This video is hosted by %s. Playing it loads their player and shares data with them, in line with their privacy policy."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Play Video"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "General"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Style"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Fixed"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "All Videos"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Newest First"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Oldest First"
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "just now"
 msgstr ""
 
 #. translators: %d: minutes.
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "%d min ago"
 msgstr ""
 
 #. translators: %d: hours.
-#: build/blocks/index.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js
 msgid "%d h ago"
 msgstr ""
 

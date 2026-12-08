@@ -57,7 +57,7 @@ import { syncGoogleFonts } from "../../../utils/googleFonts";
 import { isVimeoFeedUrl } from "../../../utils/youtubeFeed";
 import { getYoutubeId } from "../../../utils/functions";
 import { updateData } from "../../../../../../../bpl-tools/utils/functions";
-import { AdvertiseCard } from "../../../../../../../bpl-tools/ProControls";
+import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
 import { pricingUrl } from "../../../utils/data";
 import LivePreview from "./LivePreview";
 

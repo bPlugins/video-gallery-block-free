@@ -332,15 +332,17 @@
  * The lightbox (PeekBox). `vidgalblkLightbox` is on its container, next to
  * the gallery's own `<id>-lightbox` class.
  */
-.vidgalblkLightbox {
-  --peekbox-content-padding: 0;
-  --peekbox-content-bg: transparent;
-  --peekbox-shadow: none;
+.peekbox.vidgalblkLightbox {
+  --peekbox-radius: 0;
+  --peekbox-backdrop: rgba(18, 18, 22, 0.98);
 
-  // A video slide: 16:9, as wide as the screen allows above the thumbnails.
-  .peekbox__slide:not(.has-image):not(.has-iframe) > .peekbox__content {
-    width: 100%;
-    max-width: min(1280px, calc((100vh - 230px) * 16 / 9));
+  // A video slide: 16:9, as wide as the space between the toolbar and the thumbnails allows.
+  .peekbox-media--html {
+    width: min(1280px, 100cqw, 177.78cqh);
+    max-width: none;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
   }
 
   .vgbLightboxMedia {
@@ -376,11 +378,6 @@
 
   input[type="range"]::-ms-fill-lower {
     box-shadow: none;
-  }
-
-  // Zoom only does something on a picture, so it shows only there.
-  [data-peekbox-item="toggleZoom"].is-disabled {
-    display: none;
   }
 
   // The share box under the toolbar.

@@ -232,7 +232,7 @@ const Style = ({ attributes: savedAttributes, id, isEditor, galleryRef }) => {
   const lightboxSl = `.${id}-lightbox`;
   const itemCaption = `${videoGallerySl} .videoGallery .galleryItemCaption`;
   // The caption box holds the colours and padding; the text inside takes the typography.
-  const lightBoxCaption = `${lightboxSl} .peekbox__caption`;
+  const lightBoxCaption = `${lightboxSl} .peekbox-caption`;
   const lightBoxCaptionText = `${lightBoxCaption}, ${lightBoxCaption} *`;
   const videoSizeFit = `${lightboxSl} .plyr__video-wrapper video`;
 
@@ -316,8 +316,8 @@ const Style = ({ attributes: savedAttributes, id, isEditor, galleryRef }) => {
       const doc2 = galleryRef.current?.ownerDocument;
 
       const elements = new Set();
-      if (doc1) doc1.querySelectorAll(".peekbox__caption").forEach(el => elements.add(el));
-      if (doc2) doc2.querySelectorAll(".peekbox__caption").forEach(el => elements.add(el));
+      if (doc1) doc1.querySelectorAll(".peekbox-caption").forEach(el => elements.add(el));
+      if (doc2) doc2.querySelectorAll(".peekbox-caption").forEach(el => elements.add(el));
 
       elements.forEach(applyStylesToCaption);
     };
@@ -331,7 +331,7 @@ const Style = ({ attributes: savedAttributes, id, isEditor, galleryRef }) => {
           if (node.nodeType === 1) {
             if (
               node.classList?.contains("peekbox") ||
-              node.querySelector?.(".peekbox__caption")
+              node.querySelector?.(".peekbox-caption")
             ) {
               shouldApply = true;
               break;

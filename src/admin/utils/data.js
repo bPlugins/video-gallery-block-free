@@ -292,6 +292,10 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
+          "<strong>Update:</strong> The lightbox library, PeekBox, is updated to 1.1.1. The lightbox keeps the same buttons, thumbnails, share box and slideshow.",
+          "video-gallery-block",
+        ),
+        __(
           "<strong>Update:</strong> Tested up to WordPress 7.2.",
           "video-gallery-block",
         ),

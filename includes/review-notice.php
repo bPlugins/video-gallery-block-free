@@ -149,6 +149,7 @@ function vidgalblk_review_notice() {
 	if ( $now < (int) get_option( $cfg['cooldown_option'], 0 ) || ! empty( $GLOBALS['bplugins_review_notice_shown'] ) ) {
 		return;
 	}
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- shared on purpose by all bPlugins plugins, so only one asks per page.
 	$GLOBALS['bplugins_review_notice_shown'] = true;
 
 	$link = function ( $action ) use ( $cfg ) {

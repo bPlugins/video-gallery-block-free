@@ -93,6 +93,7 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
             }
 
             delete_option( 'vidgalblk_activation_redirect' );
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WordPress sets this after a bulk activation; it only skips the redirect.
             $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
             if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
                 return;

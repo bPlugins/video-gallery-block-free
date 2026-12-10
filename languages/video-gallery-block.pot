@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Video Gallery Block 1.8.2\n"
+"Project-Id-Version: Video Gallery Block 1.8.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/video-gallery-block-free\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T07:08:47+00:00\n"
+"POT-Creation-Date: 2026-12-10T09:33:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -272,129 +272,129 @@ msgstr ""
 msgid "YouTube / Vimeo channel or playlist"
 msgstr ""
 
-#: includes/ai-assistant.php:543
+#: includes/ai-assistant.php:554
 msgid "Text generation with Mistral AI models."
 msgstr ""
 
-#: includes/ai-assistant.php:544
+#: includes/ai-assistant.php:555
 msgid "Models from many providers through one Vercel API key."
 msgstr ""
 
-#: includes/ai-assistant.php:545
+#: includes/ai-assistant.php:556
 msgid "Text generation with DeepSeek models."
 msgstr ""
 
-#: includes/ai-assistant.php:546
+#: includes/ai-assistant.php:557
 msgid "Models from many providers through one OpenRouter key."
 msgstr ""
 
-#: includes/ai-assistant.php:601
-#: includes/ai-assistant.php:653
-#: includes/ai-assistant.php:717
+#: includes/ai-assistant.php:612
+#: includes/ai-assistant.php:664
+#: includes/ai-assistant.php:728
 msgid "Too many AI requests in a short time. Please wait a few minutes and try again."
 msgstr ""
 
-#: includes/ai-assistant.php:614
+#: includes/ai-assistant.php:625
 #: build/blocks/video-gallery-block/index.js
 msgid "Connected. AI is working."
 msgstr ""
 
-#: includes/ai-assistant.php:644
+#: includes/ai-assistant.php:655
 msgid "Write what you would like the gallery to look like."
 msgstr ""
 
-#: includes/ai-assistant.php:659
+#: includes/ai-assistant.php:670
 msgid "This block has no settings the AI can change."
 msgstr ""
 
-#: includes/ai-assistant.php:671
+#: includes/ai-assistant.php:682
 msgid "The AI answered in a way we could not use. Please try again, or word the request a little differently."
 msgstr ""
 
-#: includes/ai-assistant.php:770
+#: includes/ai-assistant.php:781
 msgid "Every video already has a title."
 msgstr ""
 
-#: includes/ai-assistant.php:818
-#: includes/ai-assistant.php:934
+#: includes/ai-assistant.php:829
+#: includes/ai-assistant.php:945
 msgid "The AI answered in a way we could not use. Please try again."
 msgstr ""
 
-#: includes/ai-assistant.php:858
+#: includes/ai-assistant.php:869
 msgid "Add titles to at least 4 videos first, so there is something to sort."
 msgstr ""
 
-#: includes/ai-assistant.php:1026
+#: includes/ai-assistant.php:1037
 msgid "AI needs WordPress 7.0 or newer."
 msgstr ""
 
-#: includes/ai-assistant.php:1028
+#: includes/ai-assistant.php:1039
 msgid "AI is switched off on this site."
 msgstr ""
 
-#: includes/ai-assistant.php:1030
-#: includes/ai-assistant.php:1182
+#: includes/ai-assistant.php:1041
+#: includes/ai-assistant.php:1193
 msgid "Your AI connector is waiting for approval. Approve it under Tools, Connector Approvals, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1032
+#: includes/ai-assistant.php:1043
 msgid "We could not reach your AI provider right now. Check the key under Settings, Connectors, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1034
+#: includes/ai-assistant.php:1045
 msgid "AI is not set up yet. Connect an AI provider under Settings, Connectors."
 msgstr ""
 
-#: includes/ai-assistant.php:1093
-#: includes/ai-assistant.php:1221
+#: includes/ai-assistant.php:1104
+#: includes/ai-assistant.php:1232
 msgid "The AI could not answer right now. Please try again in a moment."
 msgstr ""
 
-#: includes/ai-assistant.php:1190
+#: includes/ai-assistant.php:1201
 msgid "The AI provider took too long to answer. Please try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1198
+#: includes/ai-assistant.php:1209
 msgid "The AI provider is busy right now. Please try again in a moment."
 msgstr ""
 
 #. translators: %s: AI provider name, for example Google
-#: includes/ai-assistant.php:1209
+#: includes/ai-assistant.php:1220
 msgid "%s says its usage limit has been reached. Free keys allow very few requests: wait a few minutes, or turn on billing for the key, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1210
+#: includes/ai-assistant.php:1221
 msgid "The AI provider says its usage limit has been reached. Wait a few minutes, or check the plan or billing with your provider, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1217
+#: includes/ai-assistant.php:1228
 msgid "The AI provider did not accept the saved key. Check it under Settings, Connectors."
 msgstr ""
 
-#: includes/ai-assistant.php:1453
+#: includes/ai-assistant.php:1464
 msgid "On"
 msgstr ""
 
-#: includes/ai-assistant.php:1453
+#: includes/ai-assistant.php:1464
 msgid "Off"
 msgstr ""
 
-#: includes/ai-assistant.php:1459
+#: includes/ai-assistant.php:1470
 #: build/blocks/video-gallery-block/index.js
 msgid "None"
 msgstr ""
 
 #: includes/class-vidgalblk-rest-handler.php:22
-#: includes/class-vidgalblk-rest-handler.php:53
+#: includes/class-vidgalblk-rest-handler.php:61
 msgid "Invalid security token."
 msgstr ""
 
 #: includes/class-vidgalblk-rest-handler.php:26
-#: includes/class-vidgalblk-rest-handler.php:57
+#: includes/class-vidgalblk-rest-handler.php:65
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-vidgalblk-rest-handler.php:67
+#: includes/class-vidgalblk-rest-handler.php:75
 msgid "Setting saved successfully."
 msgstr ""
 
@@ -469,48 +469,48 @@ msgid "Email me about feed problems"
 msgstr ""
 
 #. translators: %s: a number of years.
-#: includes/helpers.php:724
+#: includes/helpers.php:722
 msgid "%s year ago"
 msgid_plural "%s years ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of months.
-#: includes/helpers.php:726
+#: includes/helpers.php:724
 msgid "%s month ago"
 msgid_plural "%s months ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of weeks.
-#: includes/helpers.php:728
+#: includes/helpers.php:726
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of days.
-#: includes/helpers.php:730
+#: includes/helpers.php:728
 msgid "%s day ago"
 msgid_plural "%s days ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of hours.
-#: includes/helpers.php:732
+#: includes/helpers.php:730
 msgid "%s hour ago"
 msgid_plural "%s hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of minutes.
-#: includes/helpers.php:734
+#: includes/helpers.php:732
 msgid "%s minute ago"
 msgid_plural "%s minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/helpers.php:742
+#: includes/helpers.php:740
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Just now"
 msgstr ""
@@ -744,43 +744,43 @@ msgid "Rate ★★★★★"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/review-notice.php:165
+#: includes/review-notice.php:164
 msgid "Enjoying %s?"
 msgstr ""
 
-#: includes/review-notice.php:170
+#: includes/review-notice.php:169
 msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
 msgstr ""
 
-#: includes/review-notice.php:173
+#: includes/review-notice.php:172
 msgid "Leave a review"
 msgstr ""
 
-#: includes/review-notice.php:174
+#: includes/review-notice.php:173
 msgid "Maybe later"
 msgstr ""
 
-#: includes/review-notice.php:175
+#: includes/review-notice.php:174
 msgid "I already did / don't show again"
 msgstr ""
 
-#: includes/rootPlugin/inc/AdminMenu.php:31
+#: includes/rootPlugin/inc/AdminMenu.php:15
 msgid "Dashboard!"
 msgstr ""
 
-#: includes/rootPlugin/inc/AdminMenu.php:39
+#: includes/rootPlugin/inc/AdminMenu.php:23
 msgid "Help - bPlugins"
 msgstr ""
 
-#: includes/rootPlugin/inc/AdminMenu.php:40
+#: includes/rootPlugin/inc/AdminMenu.php:25
 msgid "Help & Demos"
 msgstr ""
 
-#: includes/rootPlugin/inc/BlockEditor.php:80
+#: includes/rootPlugin/inc/BlockEditor.php:78
 msgid "Video Gallery needs the WordPress block editor, and something on this site has switched it off for this screen: usually the Classic Editor plugin, a \"Disable Gutenberg\" plugin, or a theme option. The empty box below is the classic editor; the gallery builder cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work."
 msgstr ""
 
-#: includes/rootPlugin/inc/BlockEditor.php:84
+#: includes/rootPlugin/inc/BlockEditor.php:82
 msgid "The gallery builder cannot load."
 msgstr ""
 
@@ -852,7 +852,7 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: includes/upload-dates.php:69
+#: includes/upload-dates.php:64
 msgid "Too many requests. Please wait a little and try again."
 msgstr ""
 
@@ -964,10 +964,6 @@ msgid "Play video %d"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "The plugin was not found on this site."
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "That key was not accepted. Check it and try again."
 msgstr ""
 
@@ -1023,15 +1019,7 @@ msgid "Activate"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Turning on"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "Install"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Installing"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1080,7 +1068,7 @@ msgid "Pick one provider below. Google has a free plan with limits. OpenAI and A
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Everything happens on this page. Press a button, then paste your key. You do not need to leave."
+msgid "Install and turn on the provider's plugin on the Plugins screen, then come back here and paste your key."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1290,7 +1278,7 @@ msgstr ""
 msgid "Works with Claude Desktop, Claude Code, Cursor and other apps that read an MCP config. Replace the username and password, then restart the app."
 msgstr ""
 
-#: build/admin/dashboard.js
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Copied"
 msgstr ""
 
@@ -1471,7 +1459,7 @@ msgid "Copy the Shortcode"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Go to <strong>Video Gallery -> All Video Gallery</strong> to find and copy your gallery shortcode (e.g. <code>[video_gallery id=\"123\"]</code>)."
+msgid "Go to <strong>Video Gallery -> All Video Gallery</strong> to find and copy your gallery shortcode (e.g. <code>[vidgalblk_video_gallery id=\"123\"]</code>)."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1515,7 +1503,7 @@ msgid "Paste Shortcode"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Paste your gallery shortcode (e.g., <code>[video_gallery id=\"123\"]</code>) into the widget input field and save your changes."
+msgid "Paste your gallery shortcode (e.g., <code>[vidgalblk_video_gallery id=\"123\"]</code>) into the widget input field and save your changes."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1535,7 +1523,7 @@ msgid "Copy PHP Function"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[video_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>"
+msgid "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[vidgalblk_video_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1555,7 +1543,47 @@ msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with t
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Improvement:</strong> The lightbox now runs on GLightbox (MIT licence). Opening a video, next and previous, thumbnails, close and the keyboard keys work as before. The share, slideshow and image zoom buttons of the old toolbar are gone."
+msgid "<strong>Security:</strong> Block style values that could break out of their CSS rule are now ignored."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The dashboard no longer loads anything from other sites. Pricing and the feature comparison come from the plugin itself."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> AI Setup no longer installs or turns on plugins for you. It links to the Plugins screen, where you install or turn on the AI provider yourself."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Demo cards on the dashboard are plain links. Each one opens the demo in a new tab."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> The Pro list and the feature comparison show only what Pro adds. Video sources, the lightbox, responsive columns, channel feeds, typography, the consent option and video SEO markup are now listed under Free."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> New shortcode name <code>[vidgalblk_video_gallery]</code>. The old <code>[video_gallery]</code> keeps working, so nothing on your pages changes."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> Removed the Our Plugins tab from the dashboard. Old links to it open the Welcome tab."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> Removed the Check Pro Version button from the block toolbar. Pro details are still on the Pricing tab of the dashboard."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> The lightbox library, PeekBox, is updated to 1.1.1. The lightbox keeps the same buttons, thumbnails, share box and slideshow."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> Tested up to WordPress 7.2."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Improvement:</strong> The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1567,7 +1595,11 @@ msgid "<strong>Fix:</strong> The sample video in the ready-made patterns is now 
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Dashboard fonts are bundled with the plugin. Nothing is loaded from Google Fonts until you pick a font in a block."
+msgid "<strong>Fix:</strong> Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1591,7 +1623,7 @@ msgid "<strong>Update:</strong> Removed the bundled Freemius SDK, so there is no
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Update:</strong> The video player uses Plyr 3.8.4."
+msgid "<strong>Update:</strong> The video player uses Plyr 3.8.5."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2011,7 +2043,7 @@ msgid "Live streams with LIVE and Upcoming badges, and a live player above the g
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Merge up to 10 channels or playlists, show up to 1,000 videos, filter by title keywords."
+msgid "Merge up to 10 channels or playlists in one feed, and filter by title keywords."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2031,7 +2063,7 @@ msgid "View counts and like counts."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "GDPR consent in every block."
+msgid "The ask-before-loading consent option in every Pro block too."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2301,7 +2333,7 @@ msgstr ""
 msgid "The thumbnails stay still."
 msgstr ""
 
-#: build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Zoom"
 msgstr ""
 
@@ -2653,7 +2685,7 @@ msgstr ""
 msgid "Load More button text"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Video"
 msgstr ""
 
@@ -2925,7 +2957,7 @@ msgstr ""
 msgid "Where a last row that isn't full sits."
 msgstr ""
 
-#: build/blocks/video-gallery-block/index.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Thumbnails"
 msgstr ""
 
@@ -3198,7 +3230,7 @@ msgstr ""
 msgid "its provider"
 msgstr ""
 
-#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Close video"
 msgstr ""
 
@@ -3229,6 +3261,80 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Play Video"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Video viewer"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "You can close this with the Esc key"
+msgstr ""
+
+#. translators: {current}: video number, {total}: number of videos. Keep the braces.
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Video {current} of {total}"
+msgstr ""
+
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Close"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Previous"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Next"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Full screen"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Exit full screen"
+msgstr ""
+
+#. translators: {n}: video number. Keep the braces.
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Go to video {n}"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Loading"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Image not found"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Something went wrong, please try again later"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Error loading page"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Open in a new tab"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Video link"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Copy"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Share"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "Slideshow"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js

@@ -120,7 +120,6 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
 
         public function vidgalblkEnqueueBlockEditorAssets() {
             wp_enqueue_script('plyr');
-
 			wp_set_script_translations( 'vgb-video-gallery-editor-script', 'video-gallery-block', VIDGALBLK_DIR_PATH . 'languages' );
         }
     }

@@ -9,7 +9,6 @@ import Welcome from "../../../../bpl-tools/Admin/Welcome";
 import Demos from "./DemosNewTab";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
-import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
 import AiSetup from "./AiSetup";
 import GoogleFontsSetting from "./GoogleFontsSetting";
 import Layout from "./Layout";
@@ -50,8 +49,6 @@ const App = (props) => {
             element={<FeatureCompare plans={["free", "pro"]} {...props} />}
           />
 
-
-          <Route path="our-plugins" element={<OurPlugins {...props} />} />
           <Route
             path="settings"
             element={

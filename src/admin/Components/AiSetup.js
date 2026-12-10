@@ -39,22 +39,6 @@ const copy = (text, done) => {
   }
 };
 
-// Install and turn on a provider plugin without leaving this page, with
-// WordPress's own plugins REST route. Needs the "install plugins" permission.
-const installProvider = (slug) =>
-  apiFetch({ path: "/wp/v2/plugins", method: "POST", data: { slug, status: "active" } });
-
-const activateProvider = async (slug) => {
-  const list = await apiFetch({ path: "/wp/v2/plugins?per_page=100" });
-  const found = (Array.isArray(list) ? list : []).find(
-    (row) => "string" === typeof row.plugin && row.plugin.split("/")[0] === slug,
-  );
-  if (!found) {
-    throw new Error(__("The plugin was not found on this site.", "video-gallery-block"));
-  }
-  return apiFetch({ path: "/wp/v2/plugins/" + found.plugin, method: "POST", data: { status: "active" } });
-};
-
 // WordPress keeps each provider's key in its own setting. It checks the key
 // when it is saved and empties the setting again when the provider says no.
 const saveProviderKey = async (id, key) => {
@@ -65,10 +49,8 @@ const saveProviderKey = async (id, key) => {
   }
 };
 
-// One provider. Each row has one next step and does it right here: install,
-// turn on, then paste the key. If WordPress will not allow it (for example
-// plugin changes are switched off on the site), the row says so and links to
-// the WordPress screen that can do it.
+// One provider. Each row has one next step: install or turn on the provider
+// plugin on the WordPress Plugins screen, then paste the key here.
 const ProviderRow = ({ p, adminUrl, connectorsUrl, current, onUse, busy, inline, onChanged }) => {
   const [working, setWorking] = useState("");
   const [error, setError] = useState("");
@@ -165,28 +147,22 @@ const ProviderRow = ({ p, adminUrl, connectorsUrl, current, onUse, busy, inline,
     );
   } else if (inline && p.installed && p.slug) {
     action = (
-      <button
-        type="button"
+      <a
         className="button button-primary"
-        disabled={!!working}
-        aria-label={label(__("Activate", "video-gallery-block"))}
-        onClick={() => run("activate", () => activateProvider(p.slug))}>
-        {"activate" === working ? __("Turning on", "video-gallery-block") : __("Activate", "video-gallery-block")}
-      </button>
+        href={(adminUrl || "") + "plugins.php?plugin_status=inactive&s=" + encodeURIComponent(p.slug)}
+        aria-label={label(__("Activate", "video-gallery-block"))}>
+        {__("Activate", "video-gallery-block")}
+      </a>
     );
-    fallback = (adminUrl || "") + "plugins.php";
   } else if (inline && p.slug) {
     action = (
-      <button
-        type="button"
+      <a
         className="button button-primary"
-        disabled={!!working}
-        aria-label={label(__("Install", "video-gallery-block"))}
-        onClick={() => run("install", () => installProvider(p.slug))}>
-        {"install" === working ? __("Installing", "video-gallery-block") : __("Install", "video-gallery-block")}
-      </button>
+        href={(adminUrl || "") + "plugin-install.php?tab=search&type=term&s=" + encodeURIComponent(p.slug)}
+        aria-label={label(__("Install", "video-gallery-block"))}>
+        {__("Install", "video-gallery-block")}
+      </a>
     );
-    fallback = (adminUrl || "") + "plugin-install.php?tab=plugin-information&plugin=" + p.slug;
   }
 
   return (
@@ -437,7 +413,7 @@ const AiSetup = ({ restUrl, adminUrl }) => {
           />
           <p className="vgbWiz__hint">
             {__(
-              "Everything happens on this page. Press a button, then paste your key. You do not need to leave.",
+              "Install and turn on the provider's plugin on the Plugins screen, then come back here and paste your key.",
               "video-gallery-block",
             )}
           </p>

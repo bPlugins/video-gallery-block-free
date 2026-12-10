@@ -31,7 +31,7 @@ export const dashboardInfo = (info) => {
     googleFontsNonce,
     adminUrl,
     restUrl,
-    displayOurPlugins: true,
+    displayOurPlugins: false,
     media: {
       logo,
       thumbnail: videoGalleryBanner,

@@ -1,0 +1,117 @@
+{
+  "id": "20637",
+  "plans": [
+    {
+      "id": "34351",
+      "name": "free",
+      "title": "Free",
+      "features": [
+        {
+          "title": "Video Albums with Filters"
+        },
+        {
+          "title": "Hide Default Album Button"
+        },
+        {
+          "title": "Auto Video Thumbnails"
+        },
+        {
+          "title": "Custom Video Posters"
+        },
+        {
+          "title": "Popup Video Captions"
+        },
+        {
+          "title": "Columns, Gaps & Aspect Ratio"
+        },
+        {
+          "title": "Gallery Background & Shadows"
+        },
+        {
+          "title": "Filter Button Style Controls"
+        },
+        {
+          "title": "Set Gallery Item Height"
+        }
+      ]
+    },
+    {
+      "id": "34353",
+      "name": "pro",
+      "title": "Pro",
+      "pricing": [
+        {
+          "licenses": 1,
+          "lifetime": 29
+        },
+        {
+          "licenses": 3,
+          "lifetime": 79
+        },
+        {
+          "licenses": null,
+          "lifetime": 199
+        }
+      ],
+      "features": [
+        {
+          "title": "Video Albums with Filters"
+        },
+        {
+          "title": "Hide Default Album Button"
+        },
+        {
+          "title": "Auto Video Thumbnails"
+        },
+        {
+          "title": "Custom Video Posters"
+        },
+        {
+          "title": "Popup Video Captions"
+        },
+        {
+          "title": "Columns, Gaps & Aspect Ratio"
+        },
+        {
+          "title": "Gallery Background & Shadows"
+        },
+        {
+          "title": "Filter Button Style Controls"
+        },
+        {
+          "title": "Set Gallery Item Height"
+        },
+        {
+          "title": "YouTube, Vimeo, Wistia & Local Videos"
+        },
+        {
+          "title": "Video Sliders, Carousels & Lightboxes"
+        },
+        {
+          "title": "Advanced Column & Spacing Controls"
+        },
+        {
+          "title": "Custom Video Player Styling"
+        },
+        {
+          "title": "Styled Arrows, Dots & Thumbnails"
+        },
+        {
+          "title": "Responsive Layouts per Device"
+        },
+        {
+          "title": "Interactive Overlays & Hover Effects"
+        },
+        {
+          "title": "Custom Typography for Video Text"
+        },
+        {
+          "title": "Global Background & Shadow Styles"
+        },
+        {
+          "title": "Advanced Navigation Toggles"
+        }
+      ]
+    }
+  ]
+}

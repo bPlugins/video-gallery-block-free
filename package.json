@@ -19,7 +19,9 @@
 		"i18n-clean": "node scripts/clean-languages.js",
 		"i18n": "npm run i18n-pot",
 		"plugin-zip": "powershell -ExecutionPolicy Bypass -File tools/make-zip.ps1",
-		"bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
+		"clean": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\"",
+		"zip": "npm run clean && npm run build && npm run i18n && npm run plugin-zip",
+		"bundle": "npm run lint && npm run zip"
 	},
 	"dependencies": {
 		"animejs": "^3.2.2",

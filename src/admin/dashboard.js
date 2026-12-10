@@ -1,8 +1,5 @@
 import { createRoot } from "react-dom/client";
 
-// Decodes "&amp;" in the feature names the pricing pages read from the product API
-import "./utils/decodeApiTitles";
-
 import "./dashboard.scss";
 import App from "./Components/App";
 import { dashboardInfo } from "./utils/data";

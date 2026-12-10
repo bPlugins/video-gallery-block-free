@@ -260,6 +260,10 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "update",
       list: [
         __(
+          "<strong>Security:</strong> Block style values that could break out of their CSS rule are now ignored.",
+          "video-gallery-block",
+        ),
+        __(
           "<strong>Fix:</strong> The dashboard no longer loads anything from other sites. Pricing and the feature comparison come from the plugin itself.",
           "video-gallery-block",
         ),
@@ -268,11 +272,11 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Update:</strong> Removed the Our Plugins tab from the dashboard. Old links to it open the Welcome tab.",
+          "<strong>Fix:</strong> Demo cards on the dashboard are plain links. Each one opens the demo in a new tab.",
           "video-gallery-block",
         ),
         __(
-          "<strong>Update:</strong> The readme no longer lists the bPlugins product API and the WordPress.org Plugins API as outside services, because the plugin does not call them any more.",
+          "<strong>Update:</strong> The Pro list and the feature comparison show only what Pro adds. Video sources, the lightbox, responsive columns, channel feeds, typography, the consent option and video SEO markup are now listed under Free.",
           "video-gallery-block",
         ),
         __(
@@ -280,19 +284,11 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
+          "<strong>Update:</strong> Removed the Our Plugins tab from the dashboard. Old links to it open the Welcome tab.",
+          "video-gallery-block",
+        ),
+        __(
           "<strong>Update:</strong> Removed the Check Pro Version button from the block toolbar. Pro details are still on the Pricing tab of the dashboard.",
-          "video-gallery-block",
-        ),
-        __(
-          "<strong>Security:</strong> Block style values that could break out of their CSS rule are ignored, so that setting falls back to the default look.",
-          "video-gallery-block",
-        ),
-        __(
-          "<strong>Fix:</strong> Demo cards on the dashboard are plain links to the demo site.",
-          "video-gallery-block",
-        ),
-        __(
-          "<strong>Update:</strong> The Pro list and the feature comparison show only what Pro adds. Video sources, the lightbox, responsive columns, channel feeds, typography and the consent option are marked as free.",
           "video-gallery-block",
         ),
         __(

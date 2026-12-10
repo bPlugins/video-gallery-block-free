@@ -304,15 +304,14 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 == Changelog ==
 
 = 1.8.3 - 10 December 2026 =
+* Security: Block style values that could break out of their CSS rule are now ignored.
 * Fix: The dashboard no longer loads anything from other sites. Pricing and the feature comparison come from the plugin itself.
 * Fix: AI Setup no longer installs or turns on plugins for you. It links to the Plugins screen, where you install or turn on the AI provider yourself.
-* Update: Removed the Our Plugins tab from the dashboard. Old links to it open the Welcome tab.
-* Update: The readme no longer lists the bPlugins product API and the WordPress.org Plugins API as outside services, because the plugin does not call them any more.
+* Fix: Demo cards on the dashboard are plain links. Each one opens the demo in a new tab.
+* Update: The Pro list and the feature comparison show only what Pro adds. Video sources, the lightbox, responsive columns, channel feeds, typography, the consent option and video SEO markup are now listed under Free.
 * Update: New shortcode name `[vidgalblk_video_gallery]`. The old `[video_gallery]` keeps working, so nothing on your pages changes.
+* Update: Removed the Our Plugins tab from the dashboard. Old links to it open the Welcome tab.
 * Update: Removed the Check Pro Version button from the block toolbar. Pro details are still on the Pricing tab of the dashboard.
-* Security: Block style values that could break out of their CSS rule are ignored, so that setting falls back to the default look.
-* Fix: Demo cards on the dashboard are plain links to the demo site.
-* Update: The Pro list and the feature comparison show only what Pro adds. Video sources, the lightbox, responsive columns, channel feeds, typography and the consent option are marked as free.
 * Update: Tested up to WordPress 7.2.
 
 = 1.8.2 - 7 December 2026 =
@@ -429,57 +428,5 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Video URLs are looked up through WordPress's own oEmbed proxy instead of a third-party service the site owner never agreed to.
 * Fixed a stray `align` class on every gallery, a stylesheet rule that forced the dashicons font onto unrelated elements on the front end, and two galleries on one page overriding each other's poster fit.
 
-= 1.4.1 - 24 June 2026 =
-* Improved block metadata, keywords, and search discoverability in the Gutenberg editor.
-
-= 1.4.0 - 18 June 2026 =
-* Added 23 new premium blocks including Video Shorts Reel, Video Showcase Wall, Video Curriculum Accordion, Video Hotspot Scene, Video Tabs Gallery, Video Scrollytelling Showcase, Video Timeline Gallery, Video Bento Grid, Video Comparison Gallery, Video Justified Gallery, Video Expanding Panels, Video Wall with Floating Player (PiP), Video Swipe Deck, Video Marquee Wall, Video Flip Cards Gallery, Video Map Gallery, Video Stories, Video Podcast Episodes, Video Property Tour Gallery, Video Workout Planner, Video Wedding Story Gallery, Video Menu Showcase, and Video Feature Tour.
-* Introduced a redesigned admin dashboard with an improved user experience.
-* Performance: Greatly improved page performance when several video blocks are used on the same page.
-* Performance: Videos no longer load data in the background - they now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth.
-* Parallax Row Video Gallery: Fixed scroll stuttering by switching the parallax effect to GPU-accelerated, requestAnimationFrame-based updates and rendering posters instead of video elements until played.
-* Video Carousel Gallery: Cards now show a poster image and load the video only on hover; off-screen videos are fully released.
-* Video Slider: Now uses click-to-play, so videos no longer stream in the background.
-* Video Testimonial Section: Idle cards render lightweight poster images instead of video elements, and card heights are now consistent.
-* Video Playlist Gallery: Up Next durations now load lazily, and fixed an issue where selecting a video from the playlist did not start playing.
-* Minor fixes and styling updates.
-
-= 1.1.2 - 10 May 2026 =
-* Compliance updates and security enhancements for directory guidelines.
-
-= 1.1.1 - 12 Aug 2025 =
-* Fixed minor issues.
-* Added 8 new block styles.
-* Added new shortcode styles.
-* Added new dashboard.
-
-= 1.1.0 - 30 Jan 2025 =
-* Updated the lightbox library.
-
-= 1.0.8 - 27 Nov 2024 =
-* Added option to hide the "All" album filter.
-
-= 1.0.7 - 27 Nov 2024 =
-* Added custom label option for common filter.
-
-= 1.0.6 =
-* Added gallery shadow options.
-
-= 1.0.5 =
-* Improved vertical video height handling.
-
-= 1.0.4 =
-* Added video captions.
-* Prevented loading scripts when block is not used.
-
-= 1.0.3 =
-* Added translation support.
-
-= 1.0.2 =
-* Fixed add/remove video issues.
-
-= 1.0.1 =
-* Automatic video thumbnail generation.
-
-= 1.0.0 =
-* Initial release.
+= Older versions =
+* See [changelog.txt](https://github.com/bPlugins/video-gallery-block-free/blob/main/changelog.txt) for 1.4.1 and earlier.

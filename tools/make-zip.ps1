@@ -23,6 +23,7 @@ $include = @(
 	'index.php',
 	'uninstall.php',
 	'readme.txt',
+	'changelog.txt',
 	'includes',
 	'public',
 	'build',

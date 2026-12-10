@@ -32,6 +32,27 @@
         },
         {
           "title": "Set Gallery Item Height"
+        },
+        {
+          "title": "YouTube, Vimeo, Facebook & Self-Hosted Videos"
+        },
+        {
+          "title": "Lightbox Video Popup"
+        },
+        {
+          "title": "Responsive Columns per Device"
+        },
+        {
+          "title": "Self-Updating YouTube & Vimeo Channel Feeds"
+        },
+        {
+          "title": "Caption & Button Typography"
+        },
+        {
+          "title": "Ask Before Loading (Consent)"
+        },
+        {
+          "title": "Video SEO Markup"
         }
       ]
     },
@@ -82,34 +103,61 @@
           "title": "Set Gallery Item Height"
         },
         {
-          "title": "YouTube, Vimeo, Wistia & Local Videos"
+          "title": "YouTube, Vimeo, Facebook & Self-Hosted Videos"
         },
         {
-          "title": "Video Sliders, Carousels & Lightboxes"
+          "title": "Lightbox Video Popup"
         },
         {
-          "title": "Advanced Column & Spacing Controls"
+          "title": "Responsive Columns per Device"
         },
         {
-          "title": "Custom Video Player Styling"
+          "title": "Self-Updating YouTube & Vimeo Channel Feeds"
         },
         {
-          "title": "Styled Arrows, Dots & Thumbnails"
+          "title": "Caption & Button Typography"
         },
         {
-          "title": "Responsive Layouts per Device"
+          "title": "Ask Before Loading (Consent)"
         },
         {
-          "title": "Interactive Overlays & Hover Effects"
+          "title": "Video SEO Markup"
         },
         {
-          "title": "Custom Typography for Video Text"
+          "title": "31 More Video Blocks: Sliders, Carousels, Playlists & More"
         },
         {
-          "title": "Global Background & Shadow Styles"
+          "title": "Cards, List & Showcase Layouts"
         },
         {
-          "title": "Advanced Navigation Toggles"
+          "title": "Title Position & Length"
+        },
+        {
+          "title": "Live Streams with LIVE & Upcoming Badges"
+        },
+        {
+          "title": "View & Like Counts"
+        },
+        {
+          "title": "Preview on Hover"
+        },
+        {
+          "title": "Actions When a Video Ends"
+        },
+        {
+          "title": "Merge Up to 10 Channels or Playlists"
+        },
+        {
+          "title": "Channel Feeds in 20 More Blocks"
+        },
+        {
+          "title": "Wistia Videos"
+        },
+        {
+          "title": "Choice of Video Player"
+        },
+        {
+          "title": "Priority Support"
         }
       ]
     }

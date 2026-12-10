@@ -284,6 +284,18 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
+          "<strong>Security:</strong> Block style values that could break out of their CSS rule are ignored, so that setting falls back to the default look.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Demo cards on the dashboard are plain links to the demo site.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> The Pro list and the feature comparison show only what Pro adds. Video sources, the lightbox, responsive columns, channel feeds, typography and the consent option are marked as free.",
+          "video-gallery-block",
+        ),
+        __(
           "<strong>Update:</strong> Tested up to WordPress 7.2.",
           "video-gallery-block",
         ),
@@ -894,7 +906,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       "video-gallery-block",
     ),
     __(
-      "Merge up to 10 channels or playlists, show up to 1,000 videos, filter by title keywords.",
+      "Merge up to 10 channels or playlists in one feed, and filter by title keywords.",
       "video-gallery-block",
     ),
     __("Channel feeds in 20 more blocks.", "video-gallery-block"),
@@ -907,7 +919,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       "video-gallery-block",
     ),
     __("View counts and like counts.", "video-gallery-block"),
-    __("GDPR consent in every block.", "video-gallery-block"),
+    __("The ask-before-loading consent option in every Pro block too.", "video-gallery-block"),
     __("Wistia videos in most Pro blocks.", "video-gallery-block"),
     __("WooCommerce product video carousel.", "video-gallery-block"),
     __("Advanced typography and overlays.", "video-gallery-block"),
@@ -915,13 +927,11 @@ export const welcomeInfo = (adminUrl = "") => ({
   ],
 });
 
+// Each card is a plain link that opens the demo in a new tab.
 export const demoInfo = {
-  allInOneLabel: "See All Demos",
-  allInOneLink: "https://bblockswp.com/demo/video-gallery-block-all-demos/",
   demos: blocks.map((block) => ({
     icon: block.icon,
     title: block.title,
-    type: "iframe",
     url: block.demo,
   })),
 };

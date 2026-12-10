@@ -27,7 +27,7 @@ class CustomColumn {
 
     function manageCustomColumns($column_name, $post_id) {
         if ($column_name === 'shortcode') {
-            $shortcode = sprintf( '[video_gallery id=%d]', $post_id );
+            $shortcode = sprintf( '[vidgalblk_video_gallery id=%d]', $post_id );
             printf(
                 '<div class="bPlAdminShortcode" id="bPlAdminShortcode-%s">
                     <input value="%s" onclick="copyBPlAdminShortcode(\'%s\')" readonly>

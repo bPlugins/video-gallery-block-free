@@ -144,7 +144,7 @@ export const welcomeInfo = (adminUrl = "") => ({
             num: 3,
             title: __("Copy the Shortcode", "video-gallery-block"),
             body: __(
-              'Go to <strong>Video Gallery -> All Video Gallery</strong> to find and copy your gallery shortcode (e.g. <code>[video_gallery id="123"]</code>).',
+              'Go to <strong>Video Gallery -> All Video Gallery</strong> to find and copy your gallery shortcode (e.g. <code>[vidgalblk_video_gallery id="123"]</code>).',
               "video-gallery-block",
             ),
             link: {
@@ -200,7 +200,7 @@ export const welcomeInfo = (adminUrl = "") => ({
             num: 4,
             title: __("Paste Shortcode", "video-gallery-block"),
             body: __(
-              'Paste your gallery shortcode (e.g., <code>[video_gallery id="123"]</code>) into the widget input field and save your changes.',
+              'Paste your gallery shortcode (e.g., <code>[vidgalblk_video_gallery id="123"]</code>) into the widget input field and save your changes.',
               "video-gallery-block",
             ),
           },
@@ -228,7 +228,7 @@ export const welcomeInfo = (adminUrl = "") => ({
             num: 2,
             title: __("Copy PHP Function", "video-gallery-block"),
             body: __(
-              "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[video_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+              "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[vidgalblk_video_gallery id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
               "video-gallery-block",
             ),
           },
@@ -273,6 +273,14 @@ export const welcomeInfo = (adminUrl = "") => ({
         ),
         __(
           "<strong>Update:</strong> The readme no longer lists the bPlugins product API and the WordPress.org Plugins API as outside services, because the plugin does not call them any more.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> New shortcode name <code>[vidgalblk_video_gallery]</code>. The old <code>[video_gallery]</code> keeps working, so nothing on your pages changes.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Removed the Check Pro Version button from the block toolbar. Pro details are still on the Pricing tab of the dashboard.",
           "video-gallery-block",
         ),
         __(

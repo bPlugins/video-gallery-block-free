@@ -477,7 +477,7 @@ add_action(
 				),
 				'callback'            => function ( WP_REST_Request $request ) {
 					// A forced refresh goes straight to YouTube and spends the site's API quota.
-					if ( $request['force'] && function_exists( 'vidgalblk_throttled' ) && vidgalblk_throttled( 'feed_force', 30 ) ) {
+					if ( $request['force'] && vidgalblk_throttled( 'feed_force', 30 ) ) {
 						return new WP_Error( 'vidgalblk_rate', __( 'Too many refreshes. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
 					}
 					// Whole pages of 50: the editor applies "Number of videos" itself,

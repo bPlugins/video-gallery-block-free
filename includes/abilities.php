@@ -345,18 +345,16 @@ class VidGalBlk_Abilities {
 	}
 
 	public static function get_feed_status( $input = array() ) {
-		$key_saved = function_exists( 'vidgalblk_feed_api_key' ) && '' !== (string) vidgalblk_feed_api_key();
+		$key_saved = '' !== (string) vidgalblk_feed_api_key();
 
 		$issues = array();
-		if ( function_exists( 'vidgalblk_feed_alerts_open' ) ) {
-			foreach ( vidgalblk_feed_alerts_open() as $issue ) {
-				$issues[] = array(
-					'problem'   => isset( $issue['message'] ) ? wp_strip_all_tags( (string) $issue['message'] ) : '',
-					'code'      => isset( $issue['code'] ) ? (string) $issue['code'] : '',
-					'last_seen' => isset( $issue['last'] ) ? gmdate( 'c', (int) $issue['last'] ) : '',
-					'links'     => isset( $issue['links'] ) && is_array( $issue['links'] ) ? array_map( 'esc_url_raw', array_slice( array_keys( $issue['links'] ), 0, 5 ) ) : array(),
-				);
-			}
+		foreach ( vidgalblk_feed_alerts_open() as $issue ) {
+			$issues[] = array(
+				'problem'   => isset( $issue['message'] ) ? wp_strip_all_tags( (string) $issue['message'] ) : '',
+				'code'      => isset( $issue['code'] ) ? (string) $issue['code'] : '',
+				'last_seen' => isset( $issue['last'] ) ? gmdate( 'c', (int) $issue['last'] ) : '',
+				'links'     => isset( $issue['links'] ) && is_array( $issue['links'] ) ? array_map( 'esc_url_raw', array_slice( array_keys( $issue['links'] ), 0, 5 ) ) : array(),
+			);
 		}
 
 		return array(

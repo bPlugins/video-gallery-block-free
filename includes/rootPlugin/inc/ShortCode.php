@@ -7,12 +7,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class ShortCode {
     function __construct() {
+        add_shortcode('vidgalblk_video_gallery', [$this, 'vidgalblk_shortcode']);
+        // Old name, kept so galleries already placed with it keep working.
         add_shortcode('video_gallery', [$this, 'vidgalblk_shortcode']);
     }
-    function vidgalblk_shortcode($atts){
+    function vidgalblk_shortcode($atts, $content = null, $tag = 'vidgalblk_video_gallery'){
         $atts = shortcode_atts( array(
             'id' => 0,
-        ), $atts, 'video_gallery' );
+        ), $atts, $tag );
 
         $post_id = absint( $atts['id'] );
         if ( ! $post_id ) {

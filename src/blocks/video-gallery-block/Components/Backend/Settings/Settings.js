@@ -59,7 +59,6 @@ import { getYoutubeId } from "../../../utils/functions";
 import { updateData } from "../../../../../../../bpl-tools/utils/functions";
 import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
 import { pricingUrl } from "../../../utils/data";
-import LivePreview from "./LivePreview";
 
 /* Short words, so the three fit one row under "YouTube Shorts". */
 const shortsChoices = [
@@ -1253,10 +1252,6 @@ const Settings = ({
             </ToolbarButton>
           </ToolbarGroup>
         )}
-
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <LivePreview isPro={false} />
-        </div>
       </BlockControls>
     </>
   );

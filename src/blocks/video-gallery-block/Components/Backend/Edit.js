@@ -213,7 +213,7 @@ const Edit = (props) => {
         {isGalleryPostType && (
           <FrontShortCode
             postType={currentPostType}
-            shortCode={`[video_gallery id=${currentPostId}]`}
+            shortCode={`[vidgalblk_video_gallery id=${currentPostId}]`}
           />
         )}
 

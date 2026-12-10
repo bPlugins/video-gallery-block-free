@@ -154,7 +154,7 @@ Yes. Each video gets Schema.org `VideoObject` markup. If your SEO plugin already
 Yes. Under Layout choose to show all videos, hide Shorts or show only Shorts. It also works for channel feeds.
 
 = Can I use it with Elementor or the classic editor? =
-Yes. Use the `[video_gallery]` shortcode, and the shortcode generator in the plugin dashboard, anywhere shortcodes work.
+Yes. Use the `[vidgalblk_video_gallery]` shortcode (the older `[video_gallery]` still works), and the shortcode generator in the plugin dashboard, anywhere shortcodes work.
 
 = Can I create a Vimeo video gallery in WordPress? =
 Yes. Vimeo videos are supported and can be displayed in responsive video galleries.
@@ -308,6 +308,8 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: AI Setup no longer installs or turns on plugins for you. It links to the Plugins screen, where you install or turn on the AI provider yourself.
 * Update: Removed the Our Plugins tab from the dashboard. Old links to it open the Welcome tab.
 * Update: The readme no longer lists the bPlugins product API and the WordPress.org Plugins API as outside services, because the plugin does not call them any more.
+* Update: New shortcode name `[vidgalblk_video_gallery]`. The old `[video_gallery]` keeps working, so nothing on your pages changes.
+* Update: Removed the Check Pro Version button from the block toolbar. Pro details are still on the Pricing tab of the dashboard.
 * Update: Tested up to WordPress 7.2.
 
 = 1.8.2 - 7 December 2026 =

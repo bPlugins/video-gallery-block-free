@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, himur98
 Tags: video gallery, youtube gallery, vimeo gallery, youtube feed, video playlist
 Tested up to: 7.2
-Stable tag: 1.8.2
+Stable tag: 1.8.3
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -302,6 +302,13 @@ This plugin uses the following third-party libraries:
 The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack, Babel, PostCSS). To build: clone the repository, clone https://github.com/bPlugins/bpl-tools next to the plugin folder, then run `npm install` and `npm run build`.
 
 == Changelog ==
+
+= 1.8.3 - 10 December 2026 =
+* Fix: The dashboard no longer loads anything from other sites. Pricing and the feature comparison come from the plugin itself.
+* Fix: AI Setup no longer installs or turns on plugins for you. It links to the Plugins screen, where you install or turn on the AI provider yourself.
+* Update: Removed the Our Plugins tab from the dashboard. Old links to it open the Welcome tab.
+* Update: The readme no longer lists the bPlugins product API and the WordPress.org Plugins API as outside services, because the plugin does not call them any more.
+* Update: Tested up to WordPress 7.2.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

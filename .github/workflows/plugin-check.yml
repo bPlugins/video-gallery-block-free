@@ -20,7 +20,7 @@ jobs:
       - name: Copy the release files
         run: |
           mkdir -p "dist/video-gallery-block"
-          for item in index.php uninstall.php readme.txt includes public languages; do
+          for item in index.php uninstall.php readme.txt changelog.txt includes public languages; do
             if [ -e "$item" ]; then cp -r "$item" "dist/video-gallery-block/"; fi
           done
           find "dist/video-gallery-block" \( -name '.*' -o -name '*.zip' \) -prune -exec rm -rf {} +

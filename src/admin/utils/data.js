@@ -256,6 +256,32 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
+      version: "1.8.3 - 10 December 2026",
+      type: "update",
+      list: [
+        __(
+          "<strong>Fix:</strong> The dashboard no longer loads anything from other sites. Pricing and the feature comparison come from the plugin itself.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> AI Setup no longer installs or turns on plugins for you. It links to the Plugins screen, where you install or turn on the AI provider yourself.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Removed the Our Plugins tab from the dashboard. Old links to it open the Welcome tab.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> The readme no longer lists the bPlugins product API and the WordPress.org Plugins API as outside services, because the plugin does not call them any more.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> Tested up to WordPress 7.2.",
+          "video-gallery-block",
+        ),
+      ],
+    },
+    {
       version: "1.8.2 - 7 December 2026",
       type: "update",
       list: [

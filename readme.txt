@@ -288,7 +288,7 @@ To build it, clone both repositories into the same parent folder, so `bpl-tools`
 This plugin uses the following third-party libraries:
 
 * [Plyr](https://github.com/sampotts/plyr) 3.8.5 - MIT License (compiled into the block's JavaScript, powers the video player UI). The same version is also bundled at `public/js/plyr.js`.
-* [PeekBox](https://github.com/bPlugins/peekbox) 1.0.0 - MIT License (compiled into the block's JavaScript and stylesheet, powers the lightbox). Readable source: https://github.com/bPlugins/peekbox/tree/d94dfa6a973915aa940348e680494a131db707c2/src
+* [PeekBox](https://github.com/bPlugins/peekbox) 1.1.1 - MIT License (compiled into the block's JavaScript and stylesheet, powers the lightbox). Readable source: https://github.com/bPlugins/peekbox/tree/v1.1.1/src
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
@@ -312,6 +312,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Update: New shortcode name `[vidgalblk_video_gallery]`. The old `[video_gallery]` keeps working, so nothing on your pages changes.
 * Update: Removed the Our Plugins tab from the dashboard. Old links to it open the Welcome tab.
 * Update: Removed the Check Pro Version button from the block toolbar. Pro details are still on the Pricing tab of the dashboard.
+* Update: The lightbox library, PeekBox, is updated to 1.1.1. The lightbox keeps the same buttons, thumbnails, share box and slideshow.
 * Update: Tested up to WordPress 7.2.
 
 = 1.8.2 - 7 December 2026 =

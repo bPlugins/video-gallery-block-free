@@ -1,12 +1,9 @@
 import { __ } from "@wordpress/i18n";
-import Peekbox from "peekbox";
+import { icons } from "peekbox";
 
-const { icons } = Peekbox;
-const attr = (value) =>
-  String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;");
+// Same 24px line style as PeekBox's own icons, which have no share icon.
+const shareIcon =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
 
 // A slide without a player (a Facebook video, a picture) stays this long.
 const SLIDESHOW_WAIT = 5000;
@@ -24,9 +21,6 @@ const sharePanel = (item) => {
 
   const panel = document.createElement("div");
   panel.className = "vgbLightboxShare";
-  panel.setAttribute("data-peekbox-keyboard-ignore", "");
-  // PeekBox takes a click outside the slide for a backdrop click and closes.
-  panel.addEventListener("click", (event) => event.stopPropagation());
 
   [
     ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`],
@@ -74,60 +68,45 @@ const sharePanel = (item) => {
   return panel;
 };
 
-/** Toolbar item: opens or closes the share box for the video on screen. */
-export const shareItem = (items) => {
-  const label = __("Share", "video-gallery-block");
-  const watched = new WeakSet();
+/** Toolbar button: opens or closes the share box for the video on screen. */
+export const shareButton = (items) => {
+  const close = (viewer) => {
+    viewer.shell?.querySelector(".vgbLightboxShare")?.remove();
+    viewer.controls?.get("vgbShare")?.setAttribute("aria-expanded", "false");
+  };
+
   return {
-    tpl: `<button type="button" class="peekbox-btn" title="${attr(
-      label,
-    )}" aria-label="${attr(label)}" aria-expanded="false">${
-      icons.share
-    }</button>`,
-    click: (instance, event) => {
-      const button = event.target.closest("button");
-      const container = instance.container;
-      const open = container.querySelector(".vgbLightboxShare");
-      const close = () => {
-        container.querySelector(".vgbLightboxShare")?.remove();
-        button.setAttribute("aria-expanded", "false");
-      };
-
-      if (open) return close();
-
-      container.append(sharePanel(items[instance.getSlide()?.index] || {}));
-      button.setAttribute("aria-expanded", "true");
-      if (!watched.has(instance)) {
-        watched.add(instance);
-        instance.on("Carousel.change", close);
-      }
+    button: {
+      label: __("Share", "video-gallery-block"),
+      icon: shareIcon,
+      onClick: (viewer) => {
+        if (viewer.shell.querySelector(".vgbLightboxShare")) return close(viewer);
+        viewer.shell.append(sharePanel(items[viewer.index] || {}));
+        viewer.controls.get("vgbShare")?.setAttribute("aria-expanded", "true");
+      },
     },
+    close,
   };
 };
 
 /**
- * Toolbar item: the slideshow. `waitOn(instance, player)` is called for every
- * slide that comes on screen, with its Plyr player or null.
+ * Toolbar button: the slideshow. A video plays to its end before the next
+ * one. `waitOn(viewer, player)` is called for every slide that comes on
+ * screen, with its Plyr player or null.
  */
-export const slideshowItem = (items) => {
+export const slideshowButton = (items) => {
   let active = false;
   let timer = null;
-  let instance = null;
+  let viewer = null;
+  let currentPlayer = null;
 
-  const button = () =>
-    instance?.container?.querySelector('[data-peekbox-item="vgbSlideshow"]');
+  const label = __("Slideshow", "video-gallery-block");
 
   const show = () => {
-    const el = button();
+    const el = viewer?.controls?.get("vgbSlideshow");
     if (!el) return;
-    el.classList.toggle("is-active", active);
+    el.innerHTML = active ? icons.pause : icons.play;
     el.setAttribute("aria-pressed", active ? "true" : "false");
-  };
-
-  const next = () => {
-    if (!active || !instance) return;
-    if (instance.getSlide()?.index < items.length - 1) instance.next();
-    else stop();
   };
 
   const stop = () => {
@@ -136,7 +115,12 @@ export const slideshowItem = (items) => {
     show();
   };
 
-  let currentPlayer = null;
+  const next = () => {
+    if (!active || !viewer) return;
+    if (viewer.index < items.length - 1) viewer.next();
+    else stop();
+  };
+
   const run = () => {
     clearTimeout(timer);
     if (!active) return;
@@ -144,24 +128,12 @@ export const slideshowItem = (items) => {
     else timer = setTimeout(next, SLIDESHOW_WAIT);
   };
 
-  const label = __("Slideshow", "video-gallery-block");
-
   return {
-    item: {
-      tpl:
-        items.length > 1
-          ? `<button type="button" class="peekbox-btn" title="${attr(
-              label,
-            )}" aria-label="${attr(
-              label,
-            )}" aria-pressed="false"><span class="peekbox-icon-off">${
-              icons.play
-            }</span><span class="peekbox-icon-on">${
-              icons.pause
-            }</span></button>`
-          : "",
-      click: (box) => {
-        instance = box;
+    button: {
+      label,
+      icon: icons.play,
+      onClick: (box) => {
+        viewer = box;
         active = !active;
         show();
         if (active) run();
@@ -169,7 +141,7 @@ export const slideshowItem = (items) => {
       },
     },
     waitOn: (box, player) => {
-      instance = box;
+      viewer = box;
       currentPlayer = player;
       if (player) {
         player.on("ended", () => player === currentPlayer && next());

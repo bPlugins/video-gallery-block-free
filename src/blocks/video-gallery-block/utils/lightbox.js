@@ -4,8 +4,8 @@ import "peekbox/style.css";
 import Plyr from "plyr";
 
 import { plyrOptions } from "./functions";
-import { fitToShadow, lightboxMount } from "./lightboxHost";
-import { shareItem, slideshowItem } from "./lightboxToolbar";
+import { lightboxMount } from "./lightboxHost";
+import { shareButton, slideshowButton } from "./lightboxToolbar";
 
 /*
  * The gallery lightbox, built on PeekBox (MIT). YouTube, Vimeo and video files
@@ -24,6 +24,9 @@ const escAttr = (value) =>
     .replace(/"/g, "&quot;")
     .replace(/</g, "&lt;");
 
+// Keys pressed here belong to the player or the share box, not the lightbox.
+const OWN_KEYS = ".plyr, .vgbLightboxShare";
+
 let current = null;
 
 /** Closes the open lightbox, if there is one. */
@@ -32,14 +35,10 @@ export const closeLightbox = () => {
   current = null;
 };
 
-/** The PeekBox slide for one gallery item. */
-const toSlide = (item) => {
+/** The PeekBox item for one gallery item. */
+const toItem = (item) => {
   const { href, type, videoProvider, description, alt, thumb } = item;
-  const common = {
-    caption: description,
-    thumbSrc: thumb || undefined,
-    thumbAlt: alt,
-  };
+  const common = { caption: description, thumb: thumb || undefined, alt };
 
   if (videoProvider) {
     return {
@@ -64,25 +63,26 @@ const toSlide = (item) => {
 };
 
 const labels = () => ({
-  CLOSE: __("Close", "video-gallery-block"),
-  NEXT: __("Next", "video-gallery-block"),
-  PREV: __("Previous", "video-gallery-block"),
-  DIALOG: __("Video viewer", "video-gallery-block"),
-  MODAL: __("You can close this with the Esc key", "video-gallery-block"),
-  LOADING: __("Loading", "video-gallery-block"),
-  ERROR: __(
-    "Something went wrong, please try again later",
-    "video-gallery-block",
-  ),
-  IMAGE_ERROR: __("Image not found", "video-gallery-block"),
-  IFRAME_ERROR: __("Error loading page", "video-gallery-block"),
-  TOGGLE_ZOOM: __("Zoom", "video-gallery-block"),
-  TOGGLE_THUMBS: __("Thumbnails", "video-gallery-block"),
-  TOGGLE_FULLSCREEN: __("Full screen", "video-gallery-block"),
-  /* translators: %d: slide number */
-  GOTO: __("Go to video %d", "video-gallery-block"),
-  /* translators: %d: slide number, %t: number of slides */
-  SLIDE: __("Video %d of %t", "video-gallery-block"),
+  dialog: __("Video viewer", "video-gallery-block"),
+  hint: __("You can close this with the Esc key", "video-gallery-block"),
+  /* translators: {current}: video number, {total}: number of videos. Keep the braces. */
+  position: __("Video {current} of {total}", "video-gallery-block"),
+  close: __("Close", "video-gallery-block"),
+  prev: __("Previous", "video-gallery-block"),
+  next: __("Next", "video-gallery-block"),
+  zoom: __("Zoom", "video-gallery-block"),
+  fullscreen: __("Full screen", "video-gallery-block"),
+  exitFullscreen: __("Exit full screen", "video-gallery-block"),
+  thumbnails: __("Thumbnails", "video-gallery-block"),
+  /* translators: {n}: video number. Keep the braces. */
+  goTo: __("Go to video {n}", "video-gallery-block"),
+  loading: __("Loading", "video-gallery-block"),
+  video: __("Video", "video-gallery-block"),
+  page: __("Video", "video-gallery-block"),
+  imageError: __("Image not found", "video-gallery-block"),
+  contentError: __("Something went wrong, please try again later", "video-gallery-block"),
+  frameBlocked: __("Error loading page", "video-gallery-block"),
+  openInTab: __("Open in a new tab", "video-gallery-block"),
 });
 
 /**
@@ -130,7 +130,8 @@ export const openLightbox = (items, options = {}) => {
   const started = new Set();
   let player = null;
   let playerIndex = -1;
-  const slideshow = slideshowItem(items);
+  const share = shareButton(items);
+  const slideshow = slideshowButton(items);
 
   const dropPlayer = () => {
     player?.destroy();
@@ -138,10 +139,8 @@ export const openLightbox = (items, options = {}) => {
     playerIndex = -1;
   };
 
-  // Gives the slide on screen its player, once its markup is in place.
-  const visit = (box) => {
-    const slide = box.getSlide();
-    if (!slide) return;
+  // Gives the slide on screen its player. HTML slides are ready at once.
+  const visit = (viewer, slide) => {
     const { index } = slide;
     const item = items[index];
 
@@ -153,11 +152,11 @@ export const openLightbox = (items, options = {}) => {
     if (playerIndex === index) return;
     dropPlayer();
 
-    const media = slide.contentEl?.querySelector(
+    const media = slide.media?.querySelector(
       ".vgbLightboxMedia > div, .vgbLightboxMedia > video",
     );
     if (!media) {
-      slideshow.waitOn(box, null);
+      slideshow.waitOn(viewer, null);
       return;
     }
 
@@ -168,67 +167,53 @@ export const openLightbox = (items, options = {}) => {
       if (own === player && autoplay) own.play()?.catch?.(() => {});
     });
     onPlayer?.(item, own);
-    slideshow.waitOn(box, own);
+    slideshow.waitOn(viewer, own);
   };
 
-  let unfit = () => {};
+  const finish = (viewer) => {
+    slideshow.stop();
+    dropPlayer();
+    if (current === viewer) current = null;
+  };
 
-  const box = Peekbox.show(items.map(toSlide), {
-    startIndex,
-    // PeekBox's own focus trap reads `document`, which cannot see into the root.
-    ...(isolated ? { parentEl: lightboxMount(className), trapFocus: false } : {}),
-    mainClass: `vidgalblkLightbox ${className}`.trim(),
-    mainStyle: {
-      "--peekbox-btn-radius": "0",
-      "--peekbox-thumb-radius": "0",
-      "--peekbox-content-radius": "0",
-      "--peekbox-backdrop-bg": "rgba(18, 18, 22, 0.98)",
+  const box = Peekbox.open(items.map(toItem), {
+    start: startIndex,
+    ...(isolated ? { parent: lightboxMount(className) } : {}),
+    className: `vidgalblkLightbox ${className}`.trim(),
+    labels: labels(),
+    loop: false,
+    imageClick: false,
+    wheel: "navigate",
+    thumbnails: { style: "strip", open: true, minItems: 2 },
+    toolbar: {
+      start: ["counter"],
+      center: [],
+      end: ["vgbShare", "zoom", "vgbSlideshow", "fullscreen", "thumbnails", "close"],
     },
-    l10n: labels(),
-    Hash: false,
-    Slideshow: false,
-    contentClick: false,
-    // The toolbar has the close button; no second one on the video.
-    closeButton: false,
-    wheel: "slide",
-    Carousel: { infinite: false },
-    Html: {
-      frameHosts: ["www.facebook.com/plugins/video.php"],
-    },
-    Thumbs: { type: "classic", showOnStart: true, minCount: 2 },
-    Toolbar: {
-      display: {
-        left: ["infobar"],
-        middle: [],
-        right: [
-          "share",
-          "toggleZoom",
-          "vgbSlideshow",
-          "fullscreen",
-          "thumbs",
-          "close",
-        ],
-      },
-      items: {
-        share: shareItem(items),
-        vgbSlideshow: slideshow.item,
-      },
+    buttons: {
+      vgbShare: share.button,
+      ...(items.length > 1 ? { vgbSlideshow: slideshow.button } : {}),
     },
     on: {
-      ready: () => onOpen?.(),
-      done: (instance, slide) => {
-        if (slide.index === instance.getSlide()?.index) visit(instance);
+      open: (viewer) => {
+        viewer.controls.get("vgbShare")?.setAttribute("aria-expanded", "false");
+        viewer.controls.get("vgbSlideshow")?.setAttribute("aria-pressed", "false");
+        viewer.root.addEventListener("keydown", (event) => {
+          if ("Escape" !== event.key && event.target.closest?.(OWN_KEYS)) {
+            event.stopPropagation();
+          }
+        });
+        onOpen?.();
       },
-      "Carousel.change": (instance) => visit(instance),
-      close: () => {
-        unfit();
-        slideshow.stop();
-        dropPlayer();
-        if (current === box) current = null;
+      change: (viewer, slide) => {
+        share.close(viewer);
+        visit(viewer, slide);
       },
+      // `close` starts the closing animation; `destroy` also covers a viewer removed without it.
+      close: finish,
+      destroy: finish,
     },
   });
 
-  if (isolated) unfit = fitToShadow(box);
   current = box;
 };

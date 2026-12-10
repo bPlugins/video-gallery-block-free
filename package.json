@@ -26,7 +26,7 @@
 	"dependencies": {
 		"animejs": "^3.2.2",
 		"immer": "^10.1.1",
-		"peekbox": "github:bPlugins/peekbox#d94dfa6a973915aa940348e680494a131db707c2",
+		"peekbox": "github:bPlugins/peekbox#b659fdad1b240c6b8322cb52430fd0a2b3a1151a",
 		"react-ace": "^14.0.1",
 		"react-bootstrap": "^2.10.5",
 		"react-hot-toast": "^2.5.2",

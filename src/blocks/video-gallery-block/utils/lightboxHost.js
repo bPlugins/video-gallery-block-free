@@ -8,11 +8,6 @@
 const VIEW_CSS = 'link[rel="stylesheet"][href*="/build/blocks/video-gallery-block/view.css"]';
 const VIEW_INLINE = "#vgb-video-gallery-style-inline-css";
 const OWN_RULES = /peekbox|plyr|vidgalblk|vgbLightbox/i;
-const IGNORE_ATTR = "data-peekbox-keyboard-ignore";
-const KEYS_STAY_IN =
-  "input, textarea, select, [contenteditable], .plyr, video, audio, [data-peekbox-keyboard-ignore]";
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input, select, textarea, iframe, [tabindex]:not([tabindex^="-"])';
 
 let shadow = null;
 
@@ -107,55 +102,4 @@ export const lightboxMount = (className) => {
     .filter((css) => className && css.includes(className))
     .join("\n");
   return shadow.mount;
-};
-
-/**
- * PeekBox reads keys, focus and full screen from `document`, where anything
- * inside the root shows up as the host. This puts the real element back.
- * Returns the function that undoes it, for when the lightbox closes.
- */
-export const fitToShadow = (box) => {
-  if (!shadow || !box.container) return () => {};
-  const { host, root } = shadow;
-  const container = box.container;
-
-  // Keys pressed in the player or a text field are theirs, as outside a root.
-  const onKey = (event) => {
-    const target = event.composedPath()[0];
-    if (!target?.closest || target.getRootNode() !== root) return;
-    if (!target.closest(KEYS_STAY_IN)) return;
-    host.setAttribute(IGNORE_ATTR, "");
-    setTimeout(() => host.removeAttribute(IGNORE_ATTR));
-  };
-
-  // Tab stays inside the lightbox.
-  const onTab = (event) => {
-    if ("Tab" !== event.key) return;
-    const list = [...container.querySelectorAll(FOCUSABLE)].filter(
-      (el) => el.getClientRects().length && !el.closest("[hidden]"),
-    );
-    const active = root.activeElement;
-    const first = list[0];
-    const last = list[list.length - 1];
-    if (!first) {
-      event.preventDefault();
-      container.focus();
-    } else if (event.shiftKey && (!active || active === first || active === container)) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && active === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  };
-
-  const fullscreen = box.plugins?.Fullscreen;
-  if (fullscreen) fullscreen.isActive = () => root.fullscreenElement === container;
-
-  window.addEventListener("keydown", onKey, true);
-  root.addEventListener("keydown", onTab);
-  return () => {
-    window.removeEventListener("keydown", onKey, true);
-    root.removeEventListener("keydown", onTab);
-  };
 };

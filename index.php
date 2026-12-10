@@ -38,11 +38,7 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
         });
     }
 } else {
-    define('VIDGALBLK_PLUGIN_VERSION', (
-        defined('WP_DEBUG') && WP_DEBUG
-        && isset($_SERVER['HTTP_HOST'])
-        && 'localhost' === strtok(sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])), ':')
-    ) ? time() : '1.8.3');
+    define('VIDGALBLK_PLUGIN_VERSION', '1.8.3');
     define('VIDGALBLK_DIR_URL', plugin_dir_url(__FILE__));
     define('VIDGALBLK_PUBLIC_DIR', VIDGALBLK_DIR_URL . 'public/');
     define('VIDGALBLK_DIR_PATH', plugin_dir_path(__FILE__));

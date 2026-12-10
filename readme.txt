@@ -278,7 +278,7 @@ The Help & Demos and Upgrade pages are shown only to users who can manage option
 == Source Code ==
 
 The non-minified source code is public on GitHub:
-* **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free)
+* **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free), version [1.8.3](https://github.com/bPlugins/video-gallery-block-free/tree/v1.8.3)
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2)
 
 To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
@@ -310,6 +310,9 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Update: The readme no longer lists the bPlugins product API and the WordPress.org Plugins API as outside services, because the plugin does not call them any more.
 * Update: New shortcode name `[vidgalblk_video_gallery]`. The old `[video_gallery]` keeps working, so nothing on your pages changes.
 * Update: Removed the Check Pro Version button from the block toolbar. Pro details are still on the Pricing tab of the dashboard.
+* Security: Block style values that could break out of their CSS rule are ignored, so that setting falls back to the default look.
+* Fix: Demo cards on the dashboard are plain links to the demo site.
+* Update: The Pro list and the feature comparison show only what Pro adds. Video sources, the lightbox, responsive columns, channel feeds, typography and the consent option are marked as free.
 * Update: Tested up to WordPress 7.2.
 
 = 1.8.2 - 7 December 2026 =

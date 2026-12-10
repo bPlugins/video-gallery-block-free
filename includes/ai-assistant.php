@@ -488,15 +488,25 @@ class VidGalBlk_AI_Assistant {
 		if ( rest_get_server()->get_routes( 'mcp' ) ) {
 			return 'ready';
 		}
+		return self::has_plugin_folder( self::installed_plugins(), 'mcp-adapter' ) ? 'installed' : 'missing';
+	}
+
+	/** Installed plugins, as WordPress lists them, so nothing is looked up outside this plugin's folder. */
+	private static function installed_plugins() {
 		if ( ! function_exists( 'get_plugins' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
-		foreach ( array_keys( get_plugins() ) as $file ) {
-			if ( 0 === strpos( $file, 'mcp-adapter/' ) ) {
-				return 'installed';
+		return get_plugins();
+	}
+
+	/** Whether an installed plugin sits in the folder named $slug. */
+	private static function has_plugin_folder( $plugins, $slug ) {
+		foreach ( array_keys( $plugins ) as $file ) {
+			if ( 0 === strpos( $file, $slug . '/' ) ) {
+				return true;
 			}
 		}
-		return 'missing';
+		return false;
 	}
 
 	/**
@@ -509,6 +519,7 @@ class VidGalBlk_AI_Assistant {
 			return $list;
 		}
 		$connected = self::connected_providers();
+		$plugins   = self::installed_plugins();
 		foreach ( wp_get_connectors() as $id => $connector ) {
 			if ( 'ai_provider' !== ( $connector['type'] ?? '' ) || ! is_string( $id ) || '' === $id || count( $list ) >= 20 ) {
 				continue;
@@ -516,7 +527,7 @@ class VidGalBlk_AI_Assistant {
 			$file      = isset( $connector['plugin']['file'] ) && is_string( $connector['plugin']['file'] ) ? $connector['plugin']['file'] : '';
 			$slug      = '' !== $file ? dirname( $file ) : '';
 			$slug      = preg_match( '/^[a-z0-9-]+$/', $slug ) ? $slug : '';
-			$installed = '' === $file || file_exists( trailingslashit( dirname( untrailingslashit( VIDGALBLK_DIR_PATH ) ) ) . $file );
+			$installed = '' === $file || isset( $plugins[ $file ] );
 			$active    = isset( $connector['plugin']['is_active'] ) && is_callable( $connector['plugin']['is_active'] )
 				? (bool) call_user_func( $connector['plugin']['is_active'] )
 				: '' === $file;
@@ -558,7 +569,7 @@ class VidGalBlk_AI_Assistant {
 				'id'        => 'suggested-' . $slug,
 				'name'      => $name,
 				'slug'      => $slug,
-				'installed' => is_dir( trailingslashit( dirname( untrailingslashit( VIDGALBLK_DIR_PATH ) ) ) . $slug ),
+				'installed' => self::has_plugin_folder( $plugins, $slug ),
 				'active'    => false,
 				'connected'   => false,
 				'suggested'   => true,

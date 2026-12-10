@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Loaded before the "another copy" check in index.php, so a second copy of
+// this plugin in another folder must not declare it again.
 if ( ! function_exists( 'vidgalblk_has_pro' ) ) {
 	/**
 	 * Whether Video Gallery Pro is active, or with $installed, on the site at all.

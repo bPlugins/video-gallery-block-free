@@ -6,8 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( __NAMESPACE__ . '\BlockEditor' ) ) {
-
 class BlockEditor {
 
 	/**
@@ -85,5 +83,4 @@ class BlockEditor {
 			esc_html( $message )
 		);
 	}
-}
 }

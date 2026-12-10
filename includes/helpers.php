@@ -158,20 +158,18 @@ function vidgalblk_vimeo_thumbnail( $video_id ) {
  * @param int    $window Seconds.
  * @return bool
  */
-if ( ! function_exists( 'vidgalblk_throttled' ) ) {
-	function vidgalblk_throttled( $bucket, $max, $window = HOUR_IN_SECONDS ) {
-		$max = (int) apply_filters( 'vidgalblk_rate_limit', $max, $bucket );
-		if ( $max <= 0 ) {
-			return false;
-		}
-		$key   = 'vidgalblk_rl_' . sanitize_key( $bucket ) . '_' . get_current_user_id();
-		$count = (int) get_transient( $key );
-		if ( $count >= $max ) {
-			return true;
-		}
-		set_transient( $key, $count + 1, $window );
+function vidgalblk_throttled( $bucket, $max, $window = HOUR_IN_SECONDS ) {
+	$max = (int) apply_filters( 'vidgalblk_rate_limit', $max, $bucket );
+	if ( $max <= 0 ) {
 		return false;
 	}
+	$key   = 'vidgalblk_rl_' . sanitize_key( $bucket ) . '_' . get_current_user_id();
+	$count = (int) get_transient( $key );
+	if ( $count >= $max ) {
+		return true;
+	}
+	set_transient( $key, $count + 1, $window );
+	return false;
 }
 
 function vidgalblk_cache_remote_thumbnail( $remote_url, $cache_key ) {

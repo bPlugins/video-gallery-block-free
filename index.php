@@ -76,58 +76,56 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
     require_once VIDGALBLK_DIR_PATH . '/includes/review-notice.php';
 
     // Main plugin class
-    if (!class_exists('VidGalBlkPlugin')) {
-        class VidGalBlkPlugin {
-            public function __construct() {
-                add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
-                add_action( 'enqueue_block_editor_assets', [$this, 'enqueueBlockEditorAssets'] );
-                add_action('enqueue_block_editor_assets', [$this, 'vidgalblkEnqueueBlockEditorAssets']);
+    class VidGalBlkPlugin {
+        public function __construct() {
+            add_action('enqueue_block_assets', [$this, 'enqueueBlockAssets']);
+            add_action( 'enqueue_block_editor_assets', [$this, 'enqueueBlockEditorAssets'] );
+            add_action('enqueue_block_editor_assets', [$this, 'vidgalblkEnqueueBlockEditorAssets']);
 
-                // Redirect to the Help & Demos page on first activation.
-                register_activation_hook( __FILE__, [$this, 'onActivation'] );
-                add_action( 'admin_init', [$this, 'maybeRedirectAfterActivation'] );
-            }
-
-            public function onActivation() {
-                update_option( 'vidgalblk_activation_redirect', true );
-            }
-
-            public function maybeRedirectAfterActivation() {
-                if ( ! get_option( 'vidgalblk_activation_redirect', false ) ) {
-                    return;
-                }
-
-                delete_option( 'vidgalblk_activation_redirect' );
-                $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
-                if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
-                    return;
-                }
-
-                wp_safe_redirect( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo' ) );
-                exit;
-            }
-
-            public function enqueueBlockAssets() {
-                wp_register_script('plyr', VIDGALBLK_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5', true);
-                wp_register_style('plyr', VIDGALBLK_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5');
-                // Plyr's icons come from this plugin, never from a remote server.
-                wp_add_inline_script( 'plyr', 'window.vidgalblkPlyrSprite = ' . wp_json_encode( esc_url_raw( VIDGALBLK_PUBLIC_DIR . 'plyr.svg' ) ) . ';', 'before' );
-                wp_set_script_translations( 'vgb-video-gallery-view-script', 'video-gallery-block', VIDGALBLK_DIR_PATH . 'languages' );
-            }
-
-			public function enqueueBlockEditorAssets(){
-				wp_add_inline_script( 'vgb-video-gallery-editor-script', sprintf(
-					'const vidgalblkpricingurl = %s;',
-					wp_json_encode( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#pricing' ) )
-				), 'before' );
-			}
-
-            public function vidgalblkEnqueueBlockEditorAssets() {
-                wp_enqueue_script('plyr');
-
-				wp_set_script_translations( 'vgb-video-gallery-editor-script', 'video-gallery-block', VIDGALBLK_DIR_PATH . 'languages' );
-            }
+            // Redirect to the Help & Demos page on first activation.
+            register_activation_hook( __FILE__, [$this, 'onActivation'] );
+            add_action( 'admin_init', [$this, 'maybeRedirectAfterActivation'] );
         }
-        new VidGalBlkPlugin();
+
+        public function onActivation() {
+            update_option( 'vidgalblk_activation_redirect', true );
+        }
+
+        public function maybeRedirectAfterActivation() {
+            if ( ! get_option( 'vidgalblk_activation_redirect', false ) ) {
+                return;
+            }
+
+            delete_option( 'vidgalblk_activation_redirect' );
+            $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
+            if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
+                return;
+            }
+
+            wp_safe_redirect( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo' ) );
+            exit;
+        }
+
+        public function enqueueBlockAssets() {
+            wp_register_script('plyr', VIDGALBLK_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5', true);
+            wp_register_style('plyr', VIDGALBLK_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5');
+            // Plyr's icons come from this plugin, never from a remote server.
+            wp_add_inline_script( 'plyr', 'window.vidgalblkPlyrSprite = ' . wp_json_encode( esc_url_raw( VIDGALBLK_PUBLIC_DIR . 'plyr.svg' ) ) . ';', 'before' );
+            wp_set_script_translations( 'vgb-video-gallery-view-script', 'video-gallery-block', VIDGALBLK_DIR_PATH . 'languages' );
+        }
+
+		public function enqueueBlockEditorAssets(){
+			wp_add_inline_script( 'vgb-video-gallery-editor-script', sprintf(
+				'const vidgalblkpricingurl = %s;',
+				wp_json_encode( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#pricing' ) )
+			), 'before' );
+		}
+
+        public function vidgalblkEnqueueBlockEditorAssets() {
+            wp_enqueue_script('plyr');
+
+			wp_set_script_translations( 'vgb-video-gallery-editor-script', 'video-gallery-block', VIDGALBLK_DIR_PATH . 'languages' );
+        }
     }
+    new VidGalBlkPlugin();
 }

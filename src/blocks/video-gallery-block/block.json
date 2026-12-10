@@ -266,12 +266,7 @@
     ],
     "html": false
   },
-  "example": {
-    "attributes": {
-      "preview": true,
-      "link": "https://www.youtube.com/watch?v=Pa5WSaRVRho"
-    }
-  },
+  "example": {},
   "editorScript": [
     "file:./index.js"
   ],

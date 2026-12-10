@@ -1,7 +1,7 @@
 === Video Gallery Block - display your videos in a filterable gallery ===
 Contributors: bplugins, abuhayat, himur98
 Tags: video gallery, youtube gallery, vimeo gallery, youtube feed, video playlist
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.8.2
 Requires PHP: 7.4
 Requires at least: 6.5
@@ -279,7 +279,9 @@ The Help & Demos and Upgrade pages are shown only to users who can manage option
 
 The non-minified source code is public on GitHub:
 * **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free)
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2)
+
+To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
 
 == Third-Party Libraries ==
 

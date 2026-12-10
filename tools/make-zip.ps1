@@ -5,9 +5,8 @@
 	and docs stay out, so the zip passes Plugin Check. The source code lives
 	in the public GitHub repository linked from readme.txt.
 
-	Run after a production build:
-	npm run build
-	npm run plugin-zip
+	npm run zip does a clean production build and then runs this. Stop
+	the npm start watcher first.
 #>
 
 $ErrorActionPreference = 'Stop'

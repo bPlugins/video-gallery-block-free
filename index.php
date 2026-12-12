@@ -18,7 +18,10 @@ if (!defined('ABSPATH')) {
 }
 
 // When the Pro plugin is active, this free plugin does nothing and switches itself off.
-require_once __DIR__ . '/includes/pro-check.php';
+// A second copy of this plugin in another folder may have loaded the check already.
+if (!function_exists('vidgalblk_has_pro')) {
+    require_once __DIR__ . '/includes/pro-check.php';
+}
 
 // Another copy of this plugin in another folder (an older version uploaded as a
 // new plugin) already loaded. Loading both would crash, so this copy steps aside.

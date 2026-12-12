@@ -23,7 +23,10 @@ if ( ! $vidgalblk_is_delete_data ) {
 }
 
 // Pro uses the same galleries, API key and caches: leave them for it.
-require_once __DIR__ . '/includes/pro-check.php';
+// Another active copy of this plugin may have declared it already.
+if ( ! function_exists( 'vidgalblk_has_pro' ) ) {
+	require_once __DIR__ . '/includes/pro-check.php';
+}
 if ( vidgalblk_has_pro( true ) ) {
 	delete_option( 'vidgalblk_delete_data_on_uninstall' );
 	delete_option( 'vidgalblk_google_fonts' );

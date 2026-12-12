@@ -12,7 +12,8 @@ class Enqueue {
         global $typenow;
         // For post type screens
         if ('video-gallery-block' === $typenow) {
-            wp_enqueue_script('vidgalblk-admin-post-js', VIDGALBLK_DIR_URL . 'build/admin/post.js', [], VIDGALBLK_PLUGIN_VERSION, true);
+            wp_enqueue_script('vidgalblk-admin-post-js', VIDGALBLK_DIR_URL . 'build/admin/post.js', ['wp-i18n'], VIDGALBLK_PLUGIN_VERSION, true);
+            wp_set_script_translations( 'vidgalblk-admin-post-js', 'video-gallery-block', VIDGALBLK_DIR_PATH . 'languages' );
             wp_enqueue_style('vidgalblk-admin-post-css', VIDGALBLK_DIR_URL . 'build/admin/post.css', [], VIDGALBLK_PLUGIN_VERSION);
         }
         // For the dashboard page and the sale page under it (its slug starts with the dashboard slug)

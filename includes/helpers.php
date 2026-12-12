@@ -203,9 +203,6 @@ function vidgalblk_cache_remote_thumbnail( $remote_url, $cache_key ) {
 
 	$vidgalblk_caching_budget--;
 
-	if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-	}
 	if ( ! function_exists( 'download_url' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 	}

@@ -30,12 +30,11 @@ class CustomColumn {
             $shortcode = sprintf( '[vidgalblk_video_gallery id=%d]', $post_id );
             printf(
                 '<div class="bPlAdminShortcode" id="bPlAdminShortcode-%s">
-                    <input value="%s" onclick="copyBPlAdminShortcode(\'%s\')" readonly>
+                    <input value="%s" readonly>
                     <span class="tooltip">%s</span>
                 </div>',
                 esc_attr( $post_id ),
                 esc_attr( $shortcode ),
-                esc_js( $post_id ),
                 esc_html__( 'Copy To Clipboard', 'video-gallery-block' )
             );
         }

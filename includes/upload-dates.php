@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function vidgalblk_upload_dates_routes() {
 	register_rest_route(
-		'vgb/v1',
+		'vidgalblk/v1',
 		'/upload-dates',
 		array(
 			'methods'             => 'POST',

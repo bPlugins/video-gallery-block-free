@@ -28,7 +28,7 @@ const useUploadDates = (clientId, videos, enabled) => {
     if (!urls.length) return;
     urls.forEach((url) => asked.add(url));
 
-    apiFetch({ path: "/vgb/v1/upload-dates", method: "POST", data: { urls } })
+    apiFetch({ path: "/vidgalblk/v1/upload-dates", method: "POST", data: { urls } })
       .then((res) => {
         const found = {};
         urls.forEach((url, i) => {

@@ -74,7 +74,6 @@ export const welcomeInfo = (adminUrl = "") => ({
         key: "gutenberg",
         label: __("Gutenberg", "video-gallery-block"),
         video: "https://www.youtube.com/watch?v=mtPZe8Uxd8s",
-        isYoutube: true,
         steps: [
           {
             num: 1,
@@ -118,7 +117,6 @@ export const welcomeInfo = (adminUrl = "") => ({
         key: "shortcode",
         label: __("Shortcode", "video-gallery-block"),
         video: "https://www.youtube.com/watch?v=mtPZe8Uxd8s",
-        isYoutube: true,
         steps: [
           {
             num: 1,
@@ -166,7 +164,6 @@ export const welcomeInfo = (adminUrl = "") => ({
         key: "elementor",
         label: __("Elementor", "video-gallery-block"),
         video: "https://www.youtube.com/watch?v=mtPZe8Uxd8s",
-        isYoutube: true,
         steps: [
           {
             num: 1,
@@ -210,7 +207,6 @@ export const welcomeInfo = (adminUrl = "") => ({
         key: "php",
         label: __("PHP", "video-gallery-block"),
         video: "https://www.youtube.com/watch?v=mtPZe8Uxd8s",
-        isYoutube: true,
         steps: [
           {
             num: 1,

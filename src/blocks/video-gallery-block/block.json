@@ -273,11 +273,11 @@
   "editorStyle": "file:./index.css",
   "style": [
     "file:./view.css",
-    "plyr"
+    "vidgalblk-plyr"
   ],
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
-    "plyr"
+    "vidgalblk-plyr"
   ]
 }

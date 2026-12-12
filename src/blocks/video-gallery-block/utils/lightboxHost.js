@@ -68,7 +68,7 @@ const create = () => {
   }
   addCss(
     root,
-    document.querySelector("link#plyr-css"),
+    document.querySelector("link#vidgalblk-plyr-css"),
     sprite().replace(/plyr\.svg$/, "css/plyr.css"),
   );
 

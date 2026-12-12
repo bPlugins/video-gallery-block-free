@@ -35,7 +35,7 @@ Things many video gallery plugins keep for a paid plan, all in the free **Video 
 - **Video SEO markup:** Schema.org `VideoObject` JSON-LD for every video.
 - **Ask before loading (off by default):** turn it on under Privacy & SEO, and no YouTube, Vimeo or Facebook player loads, and no third-party cookie is set, until the visitor agrees.
 - **Google Analytics 4 video events:** play, 25%, 50%, 75% and finished, with the video's title.
-- **Thumbnails served from your own site:** no request to YouTube or Vimeo on every page view.
+- **Thumbnails served from your own site:** the gallery and the lightbox thumbnails load from your site, so a page view sends no request to YouTube or Vimeo until a visitor plays a video.
 
 ### Fast by Design
 
@@ -79,7 +79,7 @@ https://youtu.be/mtPZe8Uxd8s
 - **Wider reach for the free tools:** the ask-before-loading option and the AI panel in every Pro block, Create a page with AI, and AI apps such as Claude building pages and galleries, all with a preview and Undo.
 - **Design and support:** advanced typography, overlays and per-element styling, and priority email support.
 
-The Pro blocks appear in the inserter next to the free block once the Pro plugin is active. Try them first with the **Check Pro Version** button in the block toolbar or the [live demos](https://bblockswp.com/demo/video-gallery).
+The Pro blocks appear in the inserter next to the free block once the Pro plugin is active. See them first in the [live demos](https://bblockswp.com/demo/video-gallery) or on the Demos tab under Video Gallery > Help & Demos.
 
 ### How to Use
 
@@ -93,7 +93,7 @@ https://youtu.be/0cIHKcSjCmQ
 4. Create albums for filtering, adjust columns and layout, and customize styling; enable or disable filter buttons.
 5. Preview the page on different devices, then publish.
 
-**Using Premium Blocks:** The Pro blocks (Video Slider, Parallax Row and the rest) come with the Pro plugin - install and activate it and they appear in the inserter alongside the free block. To see what they do first, use the **Check Pro Version** button in the block toolbar, or browse the [live demos](https://bblockswp.com/demo/video-gallery).
+**Using Premium Blocks:** The Pro blocks (Video Slider, Parallax Row and the rest) come with the Pro plugin - install and activate it and they appear in the inserter alongside the free block. To see what they do first, browse the [live demos](https://bblockswp.com/demo/video-gallery) or the Demos tab under Video Gallery > Help & Demos.
 
 [Live Demo](https://bblockswp.com/demo/video-gallery) | [Get Video Gallery Block PRO](https://bplugins.com/products/video-gallery-block/pricing/)
 
@@ -240,7 +240,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 = YouTube (Google) =
 * **YouTube Data API** (`https://www.googleapis.com/youtube/v3/`): used only for a YouTube channel or playlist feed, and for "Show upload time". Your site's server sends the channel or playlist ID (or the video IDs), your own API key and your site's address, when the feed refreshes on the schedule you chose or when you click Check now. When you paste an API key, your server sends it once to check that it works.
 * **YouTube oEmbed** (`https://www.youtube.com/oembed`): when you paste a single video's link as a feed, your server sends that link to find the video's channel and offer it instead.
-* **Thumbnails** (`https://img.youtube.com`, `https://i.ytimg.com`): your server downloads a video's thumbnail by its video ID and saves it to your Media Library, so visitors load it from your site. Until it is saved, and in the editor, it loads from YouTube.
+* **Thumbnails** (`https://img.youtube.com`, `https://i.ytimg.com`): your server downloads a video's thumbnail by its video ID and saves it to your Media Library, so visitors load it from your site, in the gallery and in the lightbox. Until it is saved, and in the editor, it loads from YouTube. Once a visitor plays a video, the player shows its poster from YouTube. When you add a YouTube video in the editor, WordPress asks YouTube oEmbed for its title and thumbnail.
 * **Player** (`https://www.youtube-nocookie.com`, `https://www.youtube.com`): when a visitor plays a YouTube video, the player loads from YouTube with the video ID, and YouTube receives the visitor's IP address and browser details. With the ask-before-loading option on, nothing loads until the visitor agrees.
 * Terms: [YouTube Terms of Service](https://www.youtube.com/t/terms), [YouTube API Services Terms](https://developers.google.com/youtube/terms/api-services-terms-of-service), [YouTube API Developer Policies](https://developers.google.com/youtube/terms/developer-policies). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
@@ -290,6 +290,9 @@ This plugin uses the following third-party libraries:
 * [Plyr](https://github.com/sampotts/plyr) 3.8.5 - MIT License (compiled into the block's JavaScript, powers the video player UI).
 * [PeekBox](https://github.com/bPlugins/peekbox) 1.1.1 - MIT License (compiled into the block's JavaScript and stylesheet, powers the lightbox). Readable source: https://github.com/bPlugins/peekbox/tree/v1.1.1/src
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
+* [Immer](https://github.com/immerjs/immer) 10.1.1 - MIT License (compiled into the block editor script, keeps video edits undoable).
+* [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script, switches its tabs).
+* [react-video-thumbnail](https://github.com/brothatru/react-video-thumbnail) 0.1.3 - ISC License, with [prop-types](https://github.com/facebook/prop-types) 15.8.1 - MIT License (compiled into the block scripts, makes a poster from a self-hosted video).
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 = bpl-tools =
@@ -317,6 +320,9 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: Clicking a shortcode in the galleries list now copies the whole shortcode.
 * Fix: The video player files now load under this plugin's own name, so another plugin's copy of Plyr cannot replace them.
 * Update: Tested up to WordPress 7.2.
+* Improvement: The lightbox thumbnail strip now uses the gallery's own thumbnails, so it no longer loads pictures from YouTube.
+* Improvement: Plainer upgrade text in the block sidebar and on the Help & Demos page.
+* Security: Only administrators see the first and last characters of the saved YouTube API key.
 * Fix: When "Delete data on uninstall" is on, deleting the free plugin now also finds Video Gallery Pro in a renamed folder and keeps its galleries.
 * Improvement: Gallery pages load one script file less (about 110 KB), since the player is already part of the block script.
 * Fix: Activating the free plugin while Video Gallery Pro is active now shows a notice explaining why it was not activated.

@@ -52,6 +52,11 @@ const rules = [
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/local-product-loader.js"),
   },
+  {
+    test: /bpl-tools[\\/](ProControls[\\/]AdvertiseCard|Admin[\\/]Welcome[\\/]ProAds|Admin[\\/]FeatureCompare)[\\/]index\.js$/,
+    enforce: "pre",
+    use: path.resolve(__dirname, "scripts/wording-loader.js"),
+  },
 ];
 
 // wp.org wants every PHP file to stop direct access, the generated *.asset.php

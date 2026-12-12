@@ -29,7 +29,17 @@ if ( ! function_exists( 'vidgalblk_has_pro' ) ) {
 
 		if ( $installed ) {
 			// Only used on uninstall, where WordPress has already loaded get_plugins().
-			$files = function_exists( 'get_plugins' ) ? array_keys( get_plugins() ) : array();
+			$plugins = function_exists( 'get_plugins' ) ? get_plugins() : array();
+
+			foreach ( $plugins as $file => $data ) {
+				// Pro shares this plugin's text domain, but only Pro ships includes/fs.php.
+				// This finds Pro even in a renamed folder.
+				$dir = dirname( $file );
+				if ( 'video-gallery-block' === ( $data['TextDomain'] ?? '' ) && '.' !== $dir && file_exists( WP_PLUGIN_DIR . '/' . $dir . '/includes/fs.php' ) ) {
+					return true;
+				}
+			}
+			$files = array_keys( $plugins );
 		} else {
 			$files = (array) get_option( 'active_plugins', array() );
 			if ( is_multisite() ) {

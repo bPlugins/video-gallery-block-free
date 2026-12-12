@@ -287,7 +287,7 @@ To build it, clone both repositories into the same parent folder, so `bpl-tools`
 
 This plugin uses the following third-party libraries:
 
-* [Plyr](https://github.com/sampotts/plyr) 3.8.5 - MIT License (compiled into the block's JavaScript, powers the video player UI). The same version is also bundled at `public/js/plyr.js`.
+* [Plyr](https://github.com/sampotts/plyr) 3.8.5 - MIT License (compiled into the block's JavaScript, powers the video player UI).
 * [PeekBox](https://github.com/bPlugins/peekbox) 1.1.1 - MIT License (compiled into the block's JavaScript and stylesheet, powers the lightbox). Readable source: https://github.com/bPlugins/peekbox/tree/v1.1.1/src
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
@@ -317,6 +317,8 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: Clicking a shortcode in the galleries list now copies the whole shortcode.
 * Fix: The video player files now load under this plugin's own name, so another plugin's copy of Plyr cannot replace them.
 * Update: Tested up to WordPress 7.2.
+* Fix: When "Delete data on uninstall" is on, deleting the free plugin now also finds Video Gallery Pro in a renamed folder and keeps its galleries.
+* Improvement: Gallery pages load one script file less (about 110 KB), since the player is already part of the block script.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

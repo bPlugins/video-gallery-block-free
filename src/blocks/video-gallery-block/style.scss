@@ -349,6 +349,23 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     background: #000;
+    container-type: inline-size;
+  }
+
+  // A narrow player keeps play, progress, time, mute, settings and full screen.
+  @container (max-width: 479px) {
+    .plyr:not(:fullscreen):not(.plyr--fullscreen-fallback) {
+      [data-plyr="rewind"],
+      [data-plyr="fast-forward"],
+      input[data-plyr="volume"] {
+        display: none;
+      }
+
+      .plyr__volume {
+        width: auto;
+        min-width: 0;
+      }
+    }
   }
 
   .plyr {

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T09:33:08+00:00\n"
+"POT-Creation-Date: 2026-12-12T08:56:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -469,48 +469,48 @@ msgid "Email me about feed problems"
 msgstr ""
 
 #. translators: %s: a number of years.
-#: includes/helpers.php:722
+#: includes/helpers.php:719
 msgid "%s year ago"
 msgid_plural "%s years ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of months.
-#: includes/helpers.php:724
+#: includes/helpers.php:721
 msgid "%s month ago"
 msgid_plural "%s months ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of weeks.
-#: includes/helpers.php:726
+#: includes/helpers.php:723
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of days.
-#: includes/helpers.php:728
+#: includes/helpers.php:725
 msgid "%s day ago"
 msgid_plural "%s days ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of hours.
-#: includes/helpers.php:730
+#: includes/helpers.php:727
 msgid "%s hour ago"
 msgid_plural "%s hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of minutes.
-#: includes/helpers.php:732
+#: includes/helpers.php:729
 msgid "%s minute ago"
 msgid_plural "%s minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/helpers.php:740
+#: includes/helpers.php:737
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Just now"
 msgstr ""
@@ -793,7 +793,7 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: includes/rootPlugin/inc/CustomColumn.php:39
+#: includes/rootPlugin/inc/CustomColumn.php:38
 #: build/admin/post.js build/blocks/video-gallery-block/index.js
 msgid "Copy To Clipboard"
 msgstr ""
@@ -953,8 +953,12 @@ msgstr ""
 msgid "Too many refreshes. Please wait a little and try again."
 msgstr ""
 
-#: index.php:36
+#: index.php:39
 msgid "Video Gallery Block was not activated because another copy of it is already active. Deactivate the other copy, then activate this one."
+msgstr ""
+
+#: index.php:40
+msgid "Video Gallery Block was not activated because Video Gallery Pro is active and already includes all of its features."
 msgstr ""
 
 #. translators: %d: video number within the gallery.

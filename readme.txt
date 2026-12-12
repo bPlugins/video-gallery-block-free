@@ -319,6 +319,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Update: Tested up to WordPress 7.2.
 * Fix: When "Delete data on uninstall" is on, deleting the free plugin now also finds Video Gallery Pro in a renamed folder and keeps its galleries.
 * Improvement: Gallery pages load one script file less (about 110 KB), since the player is already part of the block script.
+* Fix: Activating the free plugin while Video Gallery Pro is active now shows a notice explaining why it was not activated.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

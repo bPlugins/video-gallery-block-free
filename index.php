@@ -30,13 +30,16 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
         deactivate_plugins(plugin_basename(__FILE__), true);
     });
 
-    if ($vidgalblk_other_copy) {
-        add_action('admin_notices', function () {
-            if (current_user_can('activate_plugins')) {
-                echo '<div class="notice notice-warning"><p>' . esc_html__('Video Gallery Block was not activated because another copy of it is already active. Deactivate the other copy, then activate this one.', 'video-gallery-block') . '</p></div>';
-            }
-        });
-    }
+    // Says why the plugin did not stay active. Shown once, on the request that switches it off.
+    add_action('admin_notices', function () use ($vidgalblk_other_copy) {
+        if (!current_user_can('activate_plugins')) {
+            return;
+        }
+        $message = $vidgalblk_other_copy
+            ? __('Video Gallery Block was not activated because another copy of it is already active. Deactivate the other copy, then activate this one.', 'video-gallery-block')
+            : __('Video Gallery Block was not activated because Video Gallery Pro is active and already includes all of its features.', 'video-gallery-block');
+        echo '<div class="notice notice-warning"><p>' . esc_html($message) . '</p></div>';
+    });
 } else {
     define('VIDGALBLK_PLUGIN_VERSION', '1.8.3');
     define('VIDGALBLK_DIR_URL', plugin_dir_url(__FILE__));

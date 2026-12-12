@@ -107,7 +107,8 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
         }
 
         public function enqueueBlockAssets() {
-            wp_register_script('vidgalblk-plyr', VIDGALBLK_PUBLIC_DIR . 'js/plyr.js', [], '3.8.5', true);
+            // Plyr is bundled in the block scripts, so this handle only carries the icon path.
+            wp_register_script('vidgalblk-plyr', false, [], '3.8.5', true);
             wp_register_style('vidgalblk-plyr', VIDGALBLK_PUBLIC_DIR . 'css/plyr.css', [], '3.8.5');
             // Plyr's icons come from this plugin, never from a remote server.
             wp_add_inline_script( 'vidgalblk-plyr', 'window.vidgalblkPlyrSprite = ' . wp_json_encode( esc_url_raw( VIDGALBLK_PUBLIC_DIR . 'plyr.svg' ) ) . ';', 'before' );

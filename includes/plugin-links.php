@@ -19,7 +19,7 @@ add_filter( 'plugin_row_meta', function ( $meta, $file ) {
 
 	$meta[] = $link( 'https://bplugins.com/docs/video-gallery-block/', __( 'Docs', 'video-gallery-block' ) );
 	$meta[] = $link( 'https://wordpress.org/support/plugin/video-gallery-block/', __( 'Support', 'video-gallery-block' ) );
-	$meta[] = $link( 'https://wordpress.org/support/plugin/video-gallery-block/reviews/#new-post', __( 'Rate ★★★★★', 'video-gallery-block' ) );
+	$meta[] = $link( 'https://wordpress.org/support/plugin/video-gallery-block/reviews/#new-post', __( 'Rate this plugin', 'video-gallery-block' ) );
 
 	return $meta;
 }, 10, 2 );

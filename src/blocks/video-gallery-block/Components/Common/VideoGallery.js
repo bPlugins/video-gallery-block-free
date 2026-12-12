@@ -70,9 +70,11 @@ const playHandlers = (slide) => ({
     pushVideoEvent(slide, "video_watch_complete", { video_percent: 100 }),
 });
 
-/** The small picture for a video in the lightbox's thumbnail strip. */
+/**
+ * YouTube's small picture for the lightbox strip, used when a tile has none.
+ * `mqdefault` (320x180) exists for every video, unlike maxres.
+ */
 const stripThumb = (item) => {
-  if (item?.poster) return item.poster;
   const youtubeId = getYoutubeId(item?.video);
   return youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/mqdefault.jpg` : "";
 };
@@ -623,11 +625,11 @@ const VideoGallery = ({
       group.map(({ item, index: i }) =>
         lightboxItem(
           item,
-          // `mqdefault` (320x180) exists for every YouTube video, unlike
-          // maxres, which would show YouTube's grey placeholder here. A video
-          // file has no such picture, so the strip takes the one on its tile.
-          stripThumb(item) ||
+          // The tile's own picture first, usually the copy saved on this site,
+          // so the strip asks YouTube only when a tile has no picture.
+          item?.poster ||
             galleryRef.current?.querySelector(`[data-item-key="${i}"] img`)?.src ||
+            stripThumb(item) ||
             "",
         ),
       ),

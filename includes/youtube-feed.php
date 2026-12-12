@@ -533,13 +533,14 @@ add_action(
 						return current_user_can( 'edit_posts' );
 					},
 					'callback'            => function () {
-						$key = vidgalblk_feed_api_key();
+						$key        = vidgalblk_feed_api_key();
+						$can_manage = current_user_can( 'manage_options' );
 						return array(
 							'connected'   => '' !== $key,
-							'canManage'   => current_user_can( 'manage_options' ),
+							'canManage'   => $can_manage,
 							'fromConfig'  => defined( 'VIDGALBLK_YOUTUBE_API_KEY' ) && VIDGALBLK_YOUTUBE_API_KEY,
-							// Enough to recognise it, never enough to use it.
-							'masked'      => '' !== $key ? substr( $key, 0, 4 ) . '...' . substr( $key, -4 ) : '',
+							// Enough to recognise it, never enough to use it. Admins only.
+							'masked'      => $can_manage && '' !== $key ? substr( $key, 0, 4 ) . '...' . substr( $key, -4 ) : '',
 						);
 					},
 				),

@@ -155,15 +155,16 @@ const providerName = (video) => {
 /**
  * A thumbnail that steps down through the sources it could have.
  *
- * A poster the user set wins; then anything the server resolved (this is how a
- * Vimeo thumbnail arrives); then YouTube's own thumbnails, best first. Stepping
+ * What the server resolved wins: the owner's poster, or the copy saved on this
+ * site for a YouTube or Vimeo video. Then the poster as saved, then YouTube's
+ * own thumbnails, best first. Stepping
  * down on `error` is what stops a missing `maxresdefault.jpg` -- YouTube does
  * not have one for every video -- from showing as a broken image.
  */
 const Thumbnail = ({ video, poster, thumb, thumbSet, thumbSizes, caption }) => {
   const candidates = useMemo(
     () =>
-      [...new Set([poster, thumb, ...getYoutubeThumbnails(video)].filter(Boolean))],
+      [...new Set([thumb, poster, ...getYoutubeThumbnails(video)].filter(Boolean))],
     [poster, thumb, video],
   );
 
@@ -639,10 +640,11 @@ const VideoGallery = ({
       group.map(({ item, index: i }) =>
         lightboxItem(
           item,
-          // The tile's own picture first, usually the copy saved on this site,
-          // so the strip asks YouTube only when a tile has no picture.
-          item?.poster ||
+          // The picture saved on this site first (the server.s, then the tile.s),
+          // so the strip asks YouTube only when a video has no picture at all.
+          thumbs?.[i] ||
             tilePicture(galleryRef.current, i) ||
+            item?.poster ||
             stripThumb(item) ||
             "",
         ),
@@ -737,7 +739,7 @@ const VideoGallery = ({
                   <InlinePlayer
                     source={inlineSrc}
                     title={label}
-                    poster={poster || thumbs?.[index]}
+                    poster={thumbs?.[index] || poster}
                     isEditor={isEditor}
                   />
                   <button

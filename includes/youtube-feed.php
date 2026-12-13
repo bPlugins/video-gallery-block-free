@@ -405,17 +405,26 @@ function vidgalblk_feed_video_owner( $url ) {
 	if ( preg_match( '#(^|\.)vimeo\.com$#', $host ) ) {
 		$endpoint = 'https://vimeo.com/api/oembed.json';
 		$owner_re = '#^https://vimeo\.com/[\w-]+/?$#';
+		$id       = 'vm_' . vidgalblk_vimeo_id( $url );
 	} elseif ( preg_match( '#(^|\.)(youtube\.com|youtu\.be)$#', $host ) ) {
 		$endpoint = 'https://www.youtube.com/oembed';
 		$owner_re = '#^https://www\.youtube\.com/(@[^/?\#]+|channel/UC[\w-]{22}|user/[^/?\#]+|c/[^/?\#]+)/?$#u';
+		$id       = 'yt_' . vidgalblk_youtube_id( $url );
 	} else {
 		return null;
 	}
+	if ( 3 === strlen( $id ) ) {
+		return null;
+	}
 
-	$cache_key = 'vidgalblk_owner_' . md5( $url );
+	// Keyed by video, so extra text in the link reuses the same row.
+	$cache_key = 'vidgalblk_owner_' . $id;
 	$cached    = get_transient( $cache_key );
 	if ( false !== $cached ) {
 		return is_array( $cached ) ? $cached : null;
+	}
+	if ( vidgalblk_throttled( 'feed_owner', 30 ) ) {
+		return null;
 	}
 
 	$owner    = null;

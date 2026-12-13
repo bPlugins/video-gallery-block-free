@@ -13,8 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Whether Video Gallery Pro is active, or with $installed, on the site at all.
  *
  * Pro usually loads first, so its own function is the surest sign. The folder
- * check also finds Pro uploaded again under a new folder name, such as
- * video-gallery-block-pro-1.
+ * checks also find Pro under another folder name, such as video-gallery-block-pro-1.
  *
  * @param bool $installed Count Pro even when it is not active.
  * @return bool
@@ -45,8 +44,19 @@ function vidgalblk_has_pro( $installed = false ) {
 	}
 
 	foreach ( $files as $file ) {
-		if ( 0 === strpos( (string) $file, 'video-gallery-block-pro' ) ) {
+		$file = (string) $file;
+		if ( 0 === strpos( $file, 'video-gallery-block-pro' ) ) {
 			return true;
+		}
+
+		// Pro in a folder that sorts after this one loads later, so its function is not
+		// there yet. Only folders with includes/fs.php (bPlugins Pro plugins) get read.
+		$dir = dirname( $file );
+		if ( ! $installed && '.' !== $dir && file_exists( WP_PLUGIN_DIR . '/' . $dir . '/includes/fs.php' ) ) {
+			$header = get_file_data( WP_PLUGIN_DIR . '/' . $file, array( 'TextDomain' => 'Text Domain' ) );
+			if ( 'video-gallery-block' === $header['TextDomain'] ) {
+				return true;
+			}
 		}
 	}
 

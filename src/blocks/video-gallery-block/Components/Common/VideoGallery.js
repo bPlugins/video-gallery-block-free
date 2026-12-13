@@ -71,6 +71,20 @@ const playHandlers = (slide) => ({
 });
 
 /**
+ * The picture a tile shows. Pictures saved on this site come as a srcset with
+ * no src, so `src` alone is empty for them.
+ */
+const tilePicture = (root, index) => {
+  const img = root?.querySelector(`[data-item-key="${index}"] img`);
+  return (
+    img?.currentSrc ||
+    img?.getAttribute("src") ||
+    img?.getAttribute("srcset")?.trim().split(/\s+/)[0] ||
+    ""
+  );
+};
+
+/**
  * YouTube's small picture for the lightbox strip, used when a tile has none.
  * `mqdefault` (320x180) exists for every video, unlike maxres.
  */
@@ -628,7 +642,7 @@ const VideoGallery = ({
           // The tile's own picture first, usually the copy saved on this site,
           // so the strip asks YouTube only when a tile has no picture.
           item?.poster ||
-            galleryRef.current?.querySelector(`[data-item-key="${i}"] img`)?.src ||
+            tilePicture(galleryRef.current, i) ||
             stripThumb(item) ||
             "",
         ),

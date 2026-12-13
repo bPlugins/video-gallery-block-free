@@ -144,7 +144,7 @@ class VidGalBlk_AI_Assistant {
 		if ( ! is_array( $pending ) || ! $pending ) {
 			return false;
 		}
-		$me = plugin_basename( dirname( __DIR__ ) . '/index.php' ) . '::';
+		$me = plugin_basename( VIDGALBLK_DIR_PATH . 'index.php' ) . '::';
 		foreach ( array_keys( $pending ) as $key ) {
 			if ( is_string( $key ) && 0 === strpos( $key, $me ) ) {
 				return true;

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_filter( 'plugin_row_meta', function ( $meta, $file ) {
-	if ( plugin_basename( dirname( __DIR__ ) . '/index.php' ) !== $file ) {
+	if ( plugin_basename( VIDGALBLK_DIR_PATH . 'index.php' ) !== $file ) {
 		return $meta;
 	}
 

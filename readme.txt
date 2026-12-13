@@ -326,6 +326,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: "Delete data on uninstall" now also removes the feed alert settings, the chosen AI provider, each user's hidden-alert choice and every cached item. Deactivating the plugin also clears its pending feed refreshes.
 * Fix: With "Delete data on uninstall" on, deleting the free plugin now keeps all galleries and settings when a second copy of it is installed in another folder.
 * Improvement: The translation template now includes the dashboard and settings texts, so all of them can be translated.
+* Fix: Texts that change with a number, like "3 videos added" in the editor or the demo and site counts on the dashboard, can now be translated too.
 * Fix: The Help & Demos page now opens on WordPress 6.5 and other versions that do not load the data script there on their own.
 * Fix: The free plugin now also steps aside for Video Gallery Pro installed under a different folder name, instead of running next to it.
 * Fix: A YouTube or Vimeo feed that fails to load is tried again after 10 minutes instead of on every page view, and the same channel link with extra text at the end no longer asks YouTube again each time.

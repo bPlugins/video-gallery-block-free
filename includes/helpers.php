@@ -308,24 +308,42 @@ function vidgalblk_forget_legacy_youtube_thumbnail( $id ) {
 
 
 function vidgalblk_thumbnail_url( $video ) {
-	if ( ! empty( $video['poster'] ) ) {
-		return $video['poster'];
+	$poster     = isset( $video['poster'] ) && is_string( $video['poster'] ) ? $video['poster'] : '';
+	$url        = isset( $video['video'] ) ? $video['video'] : '';
+	$youtube_id = vidgalblk_youtube_id( $url );
+	$vimeo_id   = $youtube_id ? '' : vidgalblk_vimeo_id( $url );
+
+	// A poster the owner chose is used as it is. YouTube's or Vimeo's own picture
+	// for this video (the editor saves it when a link is added) is copied here first.
+	if ( '' !== $poster && ! vidgalblk_is_provider_thumbnail( $poster, $youtube_id, $vimeo_id ) ) {
+		return $poster;
 	}
 
-	$url = isset( $video['video'] ) ? $video['video'] : '';
-
-	$youtube_id = vidgalblk_youtube_id( $url );
 	if ( $youtube_id ) {
 		return vidgalblk_youtube_thumbnail( $youtube_id );
 	}
 
-	$vimeo_id = vidgalblk_vimeo_id( $url );
 	if ( $vimeo_id ) {
-		$vimeo_thumb = vidgalblk_vimeo_thumbnail( $vimeo_id );
+		$vimeo_thumb = '' !== $poster ? $poster : vidgalblk_vimeo_thumbnail( $vimeo_id );
 		return vidgalblk_cache_remote_thumbnail( $vimeo_thumb, 'vimeo_' . $vimeo_id );
 	}
 
-	return '';
+	return $poster;
+}
+
+
+/**
+ * Whether a poster is just YouTube's or Vimeo's own picture for this video.
+ */
+function vidgalblk_is_provider_thumbnail( $poster, $youtube_id, $vimeo_id ) {
+	$host = strtolower( (string) wp_parse_url( $poster, PHP_URL_HOST ) );
+	$path = (string) wp_parse_url( $poster, PHP_URL_PATH );
+
+	if ( $youtube_id && in_array( $host, array( 'i.ytimg.com', 'img.youtube.com' ), true ) ) {
+		return (bool) preg_match( '#^/vi(?:_webp)?/' . preg_quote( $youtube_id, '#' ) . '/#', $path );
+	}
+
+	return $vimeo_id && 'i.vimeocdn.com' === $host;
 }
 
 if ( ! defined( 'VIDGALBLK_THUMB_SMALL' ) ) {

@@ -35,7 +35,7 @@ Things many video gallery plugins keep for a paid plan, all in the free **Video 
 - **Video SEO markup:** Schema.org `VideoObject` JSON-LD for every video.
 - **Ask before loading (off by default):** turn it on under Privacy & SEO, and no YouTube, Vimeo or Facebook player loads, and no third-party cookie is set, until the visitor agrees.
 - **Google Analytics 4 video events:** play, 25%, 50%, 75% and finished, with the video's title.
-- **Thumbnails served from your own site:** the gallery and the lightbox thumbnails load from your site, so a page view sends no request to YouTube or Vimeo until a visitor plays a video.
+- **Thumbnails served from your own site:** YouTube and Vimeo thumbnails are copied to your Media Library and then load from your site, in the gallery and in the lightbox, so a page view sends no request to YouTube or Vimeo until a visitor plays a video. A new thumbnail is copied the first time its gallery is shown, one per page view; until then it loads from YouTube or Vimeo.
 
 ### Fast by Design
 
@@ -134,7 +134,7 @@ It is free and takes about 2 minutes, once. 1) Sign in to [Google Cloud](https:/
 Yes, in Pro. It marks videos LIVE or Upcoming, puts live streams first, and can show a live player above the gallery that goes away when the stream ends.
 
 = Can videos wait for the visitor's consent before setting cookies? =
-Yes. Turn on **Ask before loading YouTube / Vimeo** under Privacy & SEO. The player, and with it any third-party cookie, loads only after the visitor agrees, and the choice is remembered. YouTube and Vimeo thumbnails are served from your own site. In Pro this works in every block.
+Yes. Turn on **Ask before loading YouTube / Vimeo** under Privacy & SEO. The player, and with it any third-party cookie, loads only after the visitor agrees, and the choice is remembered. YouTube and Vimeo thumbnails are copied to your site and served from there. In Pro this works in every block.
 
 = Does the plugin use AI? Is any of my data sent anywhere? =
 Only if you choose to use it. The **Edit with AI** panel in the block's sidebar works with WordPress 7.0 or newer and the AI provider you connect under Settings > Connectors. The plugin has no AI server of its own and never sees your API key. When you press a button, WordPress sends your provider: the text you typed, the gallery's current settings (columns, colors and so on) and, for titles and albums, the video links, file names and titles. Your visitors' data, your posts and your users are not sent. Nothing is applied until you click **Apply**, and you can **Undo** it. If no provider is connected, the panel says so and nothing is sent.
@@ -315,9 +315,10 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: Clicking a shortcode in the galleries list now copies the whole shortcode.
 * Fix: The video player files now load under this plugin's own name, so another plugin's copy of Plyr cannot replace them.
 * Update: Tested up to WordPress 7.2.
-* Improvement: The lightbox thumbnail strip now uses the gallery's own thumbnails, so it no longer loads pictures from YouTube.
+* Improvement: The lightbox thumbnail strip now uses the gallery's own thumbnails, the copies saved on your site.
 * Improvement: Plainer upgrade text in the block sidebar and on the Help & Demos page.
 * Security: Only administrators see the first and last characters of the saved YouTube API key.
+* Fix: Thumbnails of videos added by link, by Bulk Import or by drag and drop, and of Vimeo feeds, are now saved to your site too, like the rest. A poster you chose yourself is used as before.
 * Fix: When "Delete data on uninstall" is on, deleting the free plugin now also finds Video Gallery Pro in a renamed folder and keeps its galleries.
 * Improvement: Gallery pages load one script file less (about 110 KB), since the player is already part of the block script.
 * Fix: Activating the free plugin while Video Gallery Pro is active now shows a notice explaining why it was not activated.

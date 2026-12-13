@@ -291,13 +291,26 @@ function vidgalblk_feed_fetch( $url, $shorts, $pages = 1 ) {
 }
 
 
-function vidgalblk_feed_cache_key( $url, $shorts, $pages = 1 ) {
-	// One page keeps the old key, so feeds cached before stay valid.
-	return 'vidgalblk_feed_' . md5( trim( (string) $url ) . '|' . (string) $shorts ) . ( $pages > 1 ? '_' . $pages : '' );
+/**
+ * Cache key for one list. It names the channel or playlist, not the link as
+ * typed, so the same list with extra query text is one entry and one API call.
+ * $by_link gives the key used before 1.8.3, which was the link itself.
+ */
+function vidgalblk_feed_cache_key( $url, $shorts, $pages = 1, $by_link = false ) {
+	$parsed = $by_link ? null : vidgalblk_feed_parse_url( $url );
+	$source = is_array( $parsed ) ? ( $parsed['provider'] ?? 'youtube' ) . ':' . $parsed['type'] . ':' . $parsed['id'] : trim( (string) $url );
+
+	return 'vidgalblk_feed_' . md5( $source . '|' . (string) $shorts ) . ( $pages > 1 ? '_' . $pages : '' );
 }
 
 
-function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages = 1 ) {
+/**
+ * The list for a feed link, from the cache when it can.
+ *
+ * $editor is true when the editor asks: a lookup the cache cannot answer then
+ * counts against a per-user cap, since each one spends the site's API quota.
+ */
+function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages = 1, $editor = false ) {
 	$shorts  = in_array( $shorts, array( 'hide', 'only' ), true ) ? $shorts : 'all';
 	$parsed  = vidgalblk_feed_parse_url( $url );
 	// Only a YouTube channel has separate Shorts lists; anything else is one
@@ -310,7 +323,16 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages
 	$refresh = in_array( (int) $refresh, VIDGALBLK_FEED_REFRESH_HOURS, true ) ? (int) $refresh : 6;
 	$key     = vidgalblk_feed_cache_key( $url, $shorts, $pages );
 	$cached  = get_transient( $key );
-	$has     = is_array( $cached ) && isset( $cached['data'], $cached['time'] );
+	if ( false === $cached ) {
+		$cached = get_transient( vidgalblk_feed_cache_key( $url, $shorts, $pages, true ) );
+	}
+	$has = is_array( $cached ) && isset( $cached['data'], $cached['time'] );
+
+	// A failed lookup is remembered for 10 minutes, so a broken or removed list
+	// does not call the API again on every page view. The API key is part of the
+	// name, so saving a new key tries again at once.
+	$fail_key = $key . '_e' . substr( md5( vidgalblk_feed_api_key() ), 0, 8 );
+	$failed   = $force ? false : get_transient( $fail_key );
 
 	if ( $has && ! $force ) {
 		if ( time() - (int) $cached['time'] < $refresh * HOUR_IN_SECONDS ) {
@@ -318,17 +340,30 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages
 		}
 
 		$args = array( (string) $url, $shorts, $refresh, $pages );
-		if ( ! wp_next_scheduled( 'vidgalblk_refresh_feed', $args ) ) {
+		if ( ! $failed && ! wp_next_scheduled( 'vidgalblk_refresh_feed', $args ) ) {
 			wp_schedule_single_event( time(), 'vidgalblk_refresh_feed', $args );
 		}
 
 		return $cached['data'] + array( 'fetchedAt' => (int) $cached['time'] );
 	}
 
+	if ( is_array( $failed ) ) {
+		return new WP_Error( $failed[0], $failed[1] );
+	}
+
+	// A forced refresh has its own cap, in the REST route.
+	if ( $editor && ! $force && ! is_wp_error( $parsed ) && vidgalblk_throttled( 'feed_lookup', 30 ) ) {
+		return new WP_Error( 'vidgalblk_rate', __( 'Too many new links in a short time. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
+	}
+
 	$data = vidgalblk_feed_fetch( $url, $shorts, $pages );
 
 	if ( is_wp_error( $data ) ) {
 		do_action( 'vidgalblk_feed_fetch_failed', $data, (string) $url );
+		// Only answers from YouTube or Vimeo. A bad link or a missing key asks no one.
+		if ( ! is_wp_error( $parsed ) && 'vidgalblk_feed_no_key' !== $data->get_error_code() ) {
+			set_transient( $fail_key, array( $data->get_error_code(), $data->get_error_message() ), 10 * MINUTE_IN_SECONDS );
+		}
 	} else {
 		do_action( 'vidgalblk_feed_fetch_ok', (string) $url );
 	}
@@ -487,11 +522,12 @@ add_action(
 						$request['shorts'],
 						$request['refresh'],
 						$request['force'],
-						$request['pages']
+						$request['pages'],
+						true
 					);
 
 					if ( is_wp_error( $result ) ) {
-						$data = array( 'status' => 400 );
+						$data = array( 'status' => 'vidgalblk_rate' === $result->get_error_code() ? 429 : 400 );
 						// One video pasted: offer its creator's whole channel instead.
 						if ( 'vidgalblk_feed_single_video' === $result->get_error_code() ) {
 							$owner = vidgalblk_feed_video_owner( $request['url'] );

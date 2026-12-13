@@ -328,6 +328,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Improvement: The translation template now includes the dashboard and settings texts, so all of them can be translated.
 * Fix: The Help & Demos page now opens on WordPress 6.5 and other versions that do not load the data script there on their own.
 * Fix: The free plugin now also steps aside for Video Gallery Pro installed under a different folder name, instead of running next to it.
+* Fix: A YouTube or Vimeo feed that fails to load is tried again after 10 minutes instead of on every page view, and the same channel link with extra text at the end no longer asks YouTube again each time.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

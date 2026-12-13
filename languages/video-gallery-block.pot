@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T05:55:30+00:00\n"
+"POT-Creation-Date: 2026-12-13T09:42:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -470,6 +470,7 @@ msgstr ""
 
 #. translators: %s: a number of years.
 #: includes/helpers.php:737
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s year ago"
 msgid_plural "%s years ago"
 msgstr[0] ""
@@ -477,6 +478,7 @@ msgstr[1] ""
 
 #. translators: %s: a number of months.
 #: includes/helpers.php:739
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s month ago"
 msgid_plural "%s months ago"
 msgstr[0] ""
@@ -484,6 +486,7 @@ msgstr[1] ""
 
 #. translators: %s: a number of weeks.
 #: includes/helpers.php:741
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
 msgstr[0] ""
@@ -491,6 +494,7 @@ msgstr[1] ""
 
 #. translators: %s: a number of days.
 #: includes/helpers.php:743
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s day ago"
 msgid_plural "%s days ago"
 msgstr[0] ""
@@ -498,6 +502,7 @@ msgstr[1] ""
 
 #. translators: %s: a number of hours.
 #: includes/helpers.php:745
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s hour ago"
 msgid_plural "%s hours ago"
 msgstr[0] ""
@@ -505,6 +510,7 @@ msgstr[1] ""
 
 #. translators: %s: a number of minutes.
 #: includes/helpers.php:747
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s minute ago"
 msgid_plural "%s minutes ago"
 msgstr[0] ""
@@ -949,12 +955,12 @@ msgstr ""
 msgid "We could not find that channel. Open it on YouTube and copy the link from the address bar."
 msgstr ""
 
-#: includes/youtube-feed.php:481
-msgid "Too many refreshes. Please wait a little and try again."
-msgstr ""
-
 #: includes/youtube-feed.php:356
 msgid "Too many new links in a short time. Please wait a little and try again."
+msgstr ""
+
+#: includes/youtube-feed.php:525
+msgid "Too many refreshes. Please wait a little and try again."
 msgstr ""
 
 #: index.php:42
@@ -2220,6 +2226,7 @@ msgid "Or let AI help with your videos:"
 msgstr ""
 
 #. translators: %d: number of videos without a title
+#: build/blocks/video-gallery-block/index.js
 msgid "Write a title for %d video without one"
 msgid_plural "Write titles for %d videos without one"
 msgstr[0] ""
@@ -2247,6 +2254,7 @@ msgid "The file names did not say enough to write a title. You can type them you
 msgstr ""
 
 #. translators: %d: number of titles to add
+#: build/blocks/video-gallery-block/index.js
 msgid "Add %d title"
 msgid_plural "Add %d titles"
 msgstr[0] ""
@@ -2262,6 +2270,7 @@ msgstr ""
 
 #. translators: %d: number of videos
 #. translators: %d: number of videos.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d video"
 msgid_plural "%d videos"
 msgstr[0] ""
@@ -2284,6 +2293,7 @@ msgid "Remove these videos from the gallery"
 msgstr ""
 
 #. translators: %d: number of videos
+#: build/blocks/video-gallery-block/index.js
 msgid "Remove %d video"
 msgid_plural "Remove %d videos"
 msgstr[0] ""
@@ -2366,12 +2376,14 @@ msgid "Fast"
 msgstr ""
 
 #. translators: %d: number of links.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d link is already in this gallery."
 msgid_plural "%d links are already in this gallery."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of lines.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d line was not a link."
 msgid_plural "%d lines were not links."
 msgstr[0] ""
@@ -2382,6 +2394,7 @@ msgid "Paste one video link per line."
 msgstr ""
 
 #. translators: %d: number of videos added.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d video added."
 msgid_plural "%d videos added."
 msgstr[0] ""
@@ -2397,18 +2410,21 @@ msgid "All vertical: thumbnail shape set to 9:16."
 msgstr ""
 
 #. translators: %d: number of links.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d duplicate link skipped."
 msgid_plural "%d duplicate links skipped."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of lines.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d line skipped: not a link."
 msgid_plural "%d lines skipped: not links."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of videos.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d video skipped: already in this gallery."
 msgid_plural "%d videos skipped: already in this gallery."
 msgstr[0] ""
@@ -2443,12 +2459,14 @@ msgid "Import videos"
 msgstr ""
 
 #. translators: %d: number of videos.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d video copied to My videos."
 msgid_plural "%d videos copied to My videos."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of videos.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d was already there."
 msgid_plural "%d were already there."
 msgstr[0] ""
@@ -2734,6 +2752,7 @@ msgid "Show the rest of the videos"
 msgstr ""
 
 #. translators: %d: number of videos shown
+#: build/blocks/video-gallery-block/index.js
 msgid "Only the first %d video shows, with no Load More button."
 msgid_plural "Only the first %d videos show, with no Load More button."
 msgstr[0] ""
@@ -3215,12 +3234,14 @@ msgid "Only YouTube, Vimeo or video file links can be dropped here."
 msgstr ""
 
 #. translators: %d: number of files.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d file is not a video and was left out."
 msgid_plural "%d files are not videos and were left out."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of files.
+#: build/blocks/video-gallery-block/index.js
 msgid "%d video could not be uploaded."
 msgid_plural "%d videos could not be uploaded."
 msgstr[0] ""
@@ -3468,6 +3489,13 @@ msgstr ""
 msgid "Unlimited Sites"
 msgstr ""
 
+#. translators: %d: Number of sites.
+#: build/admin/dashboard.js
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
 #: build/admin/dashboard.js
 msgid "Monthly"
 msgstr ""
@@ -3499,6 +3527,34 @@ msgstr ""
 #: build/admin/dashboard.js
 msgid "Loading the latest pricing…"
 msgstr ""
+
+#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+#: build/admin/dashboard.js
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of demos, 2: Demo category name.
+#: build/admin/dashboard.js
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos. <search /> is replaced with the search term.
+#: build/admin/dashboard.js
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos.
+#: build/admin/dashboard.js
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
 
 #: build/admin/dashboard.js
 msgid "Live Demos"
@@ -3572,6 +3628,13 @@ msgstr ""
 #: build/admin/dashboard.js
 msgid "Everything marked Free is in this plugin. Pro adds the rest."
 msgstr ""
+
+#. translators: %d: Number of Pro-only features.
+#: build/admin/dashboard.js
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %d: Annual savings percentage.
 #: build/admin/dashboard.js

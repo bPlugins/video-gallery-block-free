@@ -94,6 +94,16 @@ for (const f of built) {
 			usedBy.get(text).add(f);
 		}
 	}
+	// _n( single, plural, count, domain ): the count sits before the domain, so the
+	// search above misses these. Keyed by the single form, like the msgid.
+	const str = '("(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\')';
+	const plural = new RegExp(str + '\\s*,\\s*' + str + '\\s*,\\s*[^,()"\';{}]{1,60}?\\s*,\\s*["\']' + name + '["\']', 'g');
+	let m;
+	while ((m = plural.exec(s))) {
+		const text = unescapeJs(m[1].slice(1, -1));
+		if (!usedBy.has(text)) usedBy.set(text, new Set());
+		usedBy.get(text).add(f);
+	}
 }
 
 const unescapePo = (lines) => {

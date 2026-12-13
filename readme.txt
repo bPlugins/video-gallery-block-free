@@ -301,6 +301,9 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 
 == Changelog ==
 
+= Unreleased =
+* Improvement: The Padding fields in the block sidebar show two per row, so a typed value and its unit are easy to read.
+
 = 1.8.3 - 13 December 2026 =
 * Security: Block style values that could break out of their CSS rule are now ignored.
 * Fix: The dashboard no longer loads anything from other sites. Pricing and the feature comparison come from the plugin itself.

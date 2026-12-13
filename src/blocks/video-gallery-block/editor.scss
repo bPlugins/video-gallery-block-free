@@ -1331,3 +1331,27 @@
     margin: 10px 0 0;
   }
 }
+
+// Padding (bpl-tools SpaceControl): two inputs per row instead of four 55px
+// ones, so a typed value and its unit can be read.
+.vgbInspector .bPlSpaceControl {
+  .fourColumn,
+  .twoColumn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+
+    > .components-unit-control-wrapper {
+      min-width: 0;
+
+      > .components-unit-control {
+        width: 100%;
+      }
+    }
+  }
+
+  // bpl-tools squeezes the unit to 18px with !important; only !important undoes it.
+  .components-unit-control-wrapper .components-unit-control__select {
+    width: auto !important;
+  }
+}

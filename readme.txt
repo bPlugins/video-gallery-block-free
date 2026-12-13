@@ -331,6 +331,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: The free plugin now also steps aside for Video Gallery Pro installed under a different folder name, instead of running next to it.
 * Fix: A YouTube or Vimeo feed that fails to load is tried again after 10 minutes instead of on every page view, and the same channel link with extra text at the end no longer asks YouTube again each time.
 * Fix: Pasting many single video links in a short time no longer asks YouTube or Vimeo for the channel of each one without limit. The same video with extra text in its link is looked up once.
+* Fix: A page with many new feeds, or many Vimeo videos without a poster, no longer asks YouTube or Vimeo for all of them in one page view. A few load each time, and the rest on the next views.
 * Improvement: The Padding fields in the block sidebar show two per row, so a typed value and its unit are easy to read.
 * Fix: On WordPress 7.2 the General and Style tabs in the block sidebar keep their blue text, and hovering a tab tints the whole tab instead of showing a small grey box.
 

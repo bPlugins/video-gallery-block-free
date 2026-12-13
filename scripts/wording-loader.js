@@ -24,3 +24,6 @@ module.exports = function wordingLoader(source) {
     return out.split(from).join(to);
   }, source);
 };
+
+// make-pot.js applies the same swaps to the bpl-tools strings in the .pot.
+module.exports.WORDING = WORDING;

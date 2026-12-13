@@ -96,21 +96,64 @@ for (const f of built) {
 	}
 }
 
-// 4. Rewrite each entry's "#: src/..." references.
 const unescapePo = (lines) => {
 	const joined = lines.map((l) => l.replace(/^"/, '').replace(/"$/, '')).join('');
 	return unescapeJs(joined);
 };
+const msgidOf = (entry) => {
+	const lines = entry.split(/\r?\n/);
+	const at = lines.findIndex((l) => l.startsWith('msgid '));
+	if (at < 0) return null;
+	const idLines = [lines[at].replace(/^msgid /, '')];
+	for (let j = at + 1; j < lines.length && lines[j].startsWith('"'); j++) idLines.push(lines[j]);
+	const ctx = lines.find((l) => l.startsWith('msgctxt ')) || '';
+	return { text: unescapePo(idLines), key: ctx + '\u0004' + unescapePo(idLines) };
+};
 const entries = fs.readFileSync(pot, 'utf8').split(/\r?\n\r?\n/);
+
+// 4. bpl-tools strings. Its __() calls have no domain in the source; babel gives them
+// this one at build time, so wp-cli skips them above. Read ../bpl-tools (read only) with
+// any domain and keep the strings the build really uses with this domain.
+const bpl = path.resolve(root, '..', 'bpl-tools');
+if (fs.existsSync(bpl)) {
+	const tmp = path.join(root, 'languages', name + '-bpl.tmp.pot');
+	const r = spawnSync(
+		wp,
+		['i18n', 'make-pot', JSON.stringify(bpl), JSON.stringify(tmp), '--ignore-domain', '--skip-php', '--skip-block-json', '--skip-theme-json', '--exclude=node_modules,vendor,bin,dist,build'],
+		{ cwd: root, stdio: 'inherit', shell: true }
+	);
+	if (r.status === 0 && fs.existsSync(tmp)) {
+		const have = new Set(entries.map(msgidOf).filter(Boolean).map((m) => m.key));
+		// The build swaps some bpl-tools upsell text (wording-loader.js); the .pot follows it.
+		const swap = new Map(
+			Object.values(require('./wording-loader').WORDING).flat().map(([from, to]) => [from.slice(1, -1), to.slice(1, -1)])
+		);
+		let added = 0;
+		fs.readFileSync(tmp, 'utf8').split(/\r?\n\r?\n/).forEach((original) => {
+			let entry = original;
+			let m = msgidOf(entry);
+			if (m && swap.has(m.text)) {
+				entry = entry.replace(/^msgid .*(\r?\n".*)*/m, 'msgid ' + JSON.stringify(swap.get(m.text)));
+				m = msgidOf(entry);
+			}
+			if (!m || !m.text || have.has(m.key) || !usedBy.has(m.text)) return;
+			have.add(m.key);
+			entries.push(entry);
+			added++;
+		});
+		console.log('make-pot.js: ' + added + ' bpl-tools strings added');
+	}
+	fs.rmSync(tmp, { force: true });
+}
+
+// 5. Rewrite each entry's "#: src/..." references.
 let matched = 0;
 let fallback = 0;
 const out = entries.map((entry) => {
+	const id = msgidOf(entry);
+	if (!id) return entry;
+	const { text } = id;
 	const lines = entry.split(/\r?\n/);
-	const idAt = lines.findIndex((l) => l.startsWith('msgid '));
-	if (idAt < 0) return entry;
-	const idLines = [lines[idAt].replace(/^msgid /, '')];
-	for (let j = idAt + 1; j < lines.length && lines[j].startsWith('"'); j++) idLines.push(lines[j]);
-	const text = unescapePo(idLines);
 	// A JS/TS source reference: anything that is not under build/ (src/, dashboard/, ...).
 	const isJsSrc = (r) => /\.(jsx?|tsx?)(:\d+)?$/.test(r) && !/^build\//.test(r);
 	const isSrcRef = (l) => l.startsWith('#: ') && l.slice(3).split(' ').some(isJsSrc);

@@ -231,7 +231,7 @@ function vidgalblk_cache_remote_thumbnail( $remote_url, $cache_key ) {
 	$upload = wp_upload_bits(
 		sanitize_file_name( $cache_key . '.' . $extension ),
 		null,
-		file_get_contents( $tmp_file ) 
+		file_get_contents( $tmp_file ) // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local temp file from download_url().
 	);
 
 	wp_delete_file( $tmp_file );

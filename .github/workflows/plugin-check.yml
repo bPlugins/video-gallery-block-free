@@ -29,3 +29,23 @@ jobs:
         with:
           build-dir: dist/video-gallery-block
           slug: video-gallery-block
+
+  # Security, database, PHP 7.4+ compatibility, text domain and prefix checks
+  # (rules in phpcs.xml.dist). Code style is not checked.
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Install PHPCS and the WordPress rules
+        run: |
+          composer global config --no-interaction allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress "wp-coding-standards/wpcs:^3" "phpcompatibility/phpcompatibility-wp:*"
+
+      - name: Run PHPCS
+        run: "$(composer global config home --quiet)/vendor/bin/phpcs"

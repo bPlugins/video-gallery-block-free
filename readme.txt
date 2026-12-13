@@ -326,6 +326,8 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: "Delete data on uninstall" now also removes the feed alert settings, the chosen AI provider, each user's hidden-alert choice and every cached item. Deactivating the plugin also clears its pending feed refreshes.
 * Fix: With "Delete data on uninstall" on, deleting the free plugin now keeps all galleries and settings when a second copy of it is installed in another folder.
 * Improvement: The translation template now includes the dashboard and settings texts, so all of them can be translated.
+* Fix: The Help & Demos page now opens on WordPress 6.5 and other versions that do not load the data script there on their own.
+* Fix: The free plugin now also steps aside for Video Gallery Pro installed under a different folder name, instead of running next to it.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

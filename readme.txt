@@ -164,7 +164,7 @@ Yes. Video Gallery Block works directly inside the WordPress Gutenberg editor wi
 Yes. The free version includes responsive video galleries, YouTube, Vimeo and Facebook support, your own video files, YouTube and Vimeo channel feeds that update by themselves, albums, filters, thumbnails, captions, lightbox video popups, video SEO markup and an ask-before-loading consent option. A Pro version is available with advanced layouts and features.
 
 = What extra features are included in Pro? =
-Pro adds 31 more video blocks (sliders, carousels, masonry, playlists, Shorts reels, course accordions and more), Grid / Cards / List / Showcase layouts, title position and length, live streams, view and like counts, preview on hover, actions when a video ends, up to 10 channels merged in one feed, channel feeds in 20 more blocks, the ask-before-loading option in every block, a choice of video player, Wistia videos in most Pro blocks, and advanced typography controls.
+Pro adds 31 more video blocks (sliders, carousels, masonry, playlists, Shorts reels, course accordions and more), Cards, List and Showcase layouts, title position and length, live streams, view and like counts, preview on hover, actions when a video ends, up to 10 channels merged in one feed, channel feeds in 20 more blocks, the ask-before-loading option in every block, a choice of video player, Wistia videos in most Pro blocks, and advanced typography controls.
 
 = Will the gallery slow down my site? =
 No. Scripts load only when the block is used, and videos load their data only when played, reducing bandwidth and CPU usage while keeping scrolling smooth.
@@ -276,7 +276,7 @@ The non-minified source code is public on GitHub:
 * **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free), version [1.8.3](https://github.com/bPlugins/video-gallery-block-free/tree/v1.8.3)
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2)
 
-To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
+To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Then run `npm install --legacy-peer-deps` in the `bpl-tools` folder, and `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
 
 == Third-Party Libraries ==
 
@@ -297,13 +297,9 @@ This plugin uses the following third-party libraries:
 
 == Build Process ==
 
-The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack, Babel, PostCSS). To build: clone the repository, clone https://github.com/bPlugins/bpl-tools next to the plugin folder, then run `npm install` and `npm run build`.
+The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack, Babel, PostCSS). To build: clone the repository, clone https://github.com/bPlugins/bpl-tools next to the plugin folder, run `npm install --legacy-peer-deps` in `bpl-tools`, then run `npm install` and `npm run build` in the plugin folder.
 
 == Changelog ==
-
-= Unreleased =
-* Improvement: The Padding fields in the block sidebar show two per row, so a typed value and its unit are easy to read.
-* Fix: On WordPress 7.2 the General and Style tabs in the block sidebar keep their blue text, and hovering a tab tints the whole tab instead of showing a small grey box.
 
 = 1.8.3 - 13 December 2026 =
 * Security: Block style values that could break out of their CSS rule are now ignored.
@@ -333,6 +329,9 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: The Help & Demos page now opens on WordPress 6.5 and other versions that do not load the data script there on their own.
 * Fix: The free plugin now also steps aside for Video Gallery Pro installed under a different folder name, instead of running next to it.
 * Fix: A YouTube or Vimeo feed that fails to load is tried again after 10 minutes instead of on every page view, and the same channel link with extra text at the end no longer asks YouTube again each time.
+* Fix: Pasting many single video links in a short time no longer asks YouTube or Vimeo for the channel of each one without limit. The same video with extra text in its link is looked up once.
+* Improvement: The Padding fields in the block sidebar show two per row, so a typed value and its unit are easy to read.
+* Fix: On WordPress 7.2 the General and Style tabs in the block sidebar keep their blue text, and hovering a tab tints the whole tab instead of showing a small grey box.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

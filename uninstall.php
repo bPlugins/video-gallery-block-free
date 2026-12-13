@@ -33,6 +33,15 @@ if ( vidgalblk_has_pro( true ) ) {
 	return;
 }
 
+// A second copy of this plugin in another folder (an older version uploaded as a
+// new plugin) uses all of it, its settings too. Pro, which shares the text
+// domain, is handled above. WordPress has loaded get_plugins() on uninstall.
+foreach ( get_plugins() as $vidgalblk_file => $vidgalblk_data ) {
+	if ( WP_UNINSTALL_PLUGIN !== $vidgalblk_file && 'video-gallery-block' === ( $vidgalblk_data['TextDomain'] ?? '' ) ) {
+		return;
+	}
+}
+
 // 1. Delete all 'video-gallery-block' custom post type posts and their meta/revisions efficiently.
 $vidgalblk_post_ids = get_posts( array(
 	'post_type'   => 'video-gallery-block',

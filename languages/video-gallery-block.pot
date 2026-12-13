@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T09:49:36+00:00\n"
+"POT-Creation-Date: 2026-12-13T10:27:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -967,11 +967,12 @@ msgstr ""
 msgid "Too many refreshes. Please wait a little and try again."
 msgstr ""
 
-#: index.php:42
-msgid "Video Gallery Block was not activated because another copy of it is already active. Deactivate the other copy, then activate this one."
+#. translators: 1: folder of the copy that was turned off, 2: folder of the copy that stays active.
+#: index.php:44
+msgid "Two copies of Video Gallery Block were active, so the copy in the \"%1$s\" folder was turned off. The copy in \"%2$s\" stays active. Delete the copy you do not use."
 msgstr ""
 
-#: index.php:43
+#: index.php:48
 msgid "Video Gallery Block was not activated because Video Gallery Pro is active and already includes all of its features."
 msgstr ""
 

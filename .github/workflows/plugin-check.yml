@@ -34,7 +34,8 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=6144
         run: |
-          (cd bpl-tools && npm install --no-audit --no-fund)
+          # bpl-tools has no lock file, and one old package in it asks for React 17.
+          (cd bpl-tools && npm install --no-audit --no-fund --legacy-peer-deps)
           (cd plugin && npm ci --no-audit --no-fund && npm run build)
 
       - name: Copy the release files

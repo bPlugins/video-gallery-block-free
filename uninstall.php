@@ -66,7 +66,14 @@ delete_option( 'vidgalblk_delete_data_on_uninstall' );
 delete_option( 'vidgalblk_google_fonts' );
 delete_option( 'vidgalblk_youtube_api_key' );
 delete_option( 'vidgalblk_review_state' );
+delete_option( 'vidgalblk_feed_alerts' );
+delete_option( 'vidgalblk_feed_alerts_email' );
+delete_option( 'vidgalblk_ai_provider' );
+delete_option( 'vidgalblk_activation_redirect' );
 
-// 4. Delete cached YouTube and Vimeo feeds (transients and their timeouts).
+// 4. Delete the "hide feed alerts" choice of every user.
+delete_metadata( 'user', 0, 'vidgalblk_feed_alerts_hidden', '', true );
+
+// 5. Delete every cache the plugin keeps (feeds, thumbnails, upload dates, AI and rate limits): transients and their timeouts.
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API deletes options by prefix, and uninstall runs once.
-$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_vidgalblk\_feed\_%' OR option_name LIKE '\_transient\_timeout\_vidgalblk\_feed\_%'" );
+$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_vidgalblk\_%' OR option_name LIKE '\_transient\_timeout\_vidgalblk\_%'" );

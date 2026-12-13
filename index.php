@@ -86,11 +86,17 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
 
             // Redirect to the Help & Demos page on first activation.
             register_activation_hook( __FILE__, [$this, 'onActivation'] );
+            register_deactivation_hook( __FILE__, [$this, 'onDeactivation'] );
             add_action( 'admin_init', [$this, 'maybeRedirectAfterActivation'] );
         }
 
         public function onActivation() {
             update_option( 'vidgalblk_activation_redirect', true );
+        }
+
+        // Pending feed refreshes would run with no plugin to handle them. A stale feed schedules a new one.
+        public function onDeactivation() {
+            wp_unschedule_hook( 'vidgalblk_refresh_feed' );
         }
 
         public function maybeRedirectAfterActivation() {

@@ -42,8 +42,8 @@ $vidgalblk_post_ids = get_posts( array(
 ) );
 
 if ( ! empty( $vidgalblk_post_ids ) ) {
-	foreach ( $vidgalblk_post_ids as $post_id ) {
-		wp_delete_post( $post_id, true ); // Force delete (bypass trash).
+	foreach ( $vidgalblk_post_ids as $vidgalblk_post_id ) {
+		wp_delete_post( $vidgalblk_post_id, true ); // Force delete (bypass trash).
 	}
 }
 

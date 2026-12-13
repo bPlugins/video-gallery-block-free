@@ -1,9 +1,9 @@
 {
-	"name": "plugin-slug",
-	"version": "1.5.4",
-	"description": "Example block scaffolded with Create Block tool.",
+	"name": "video-gallery-block",
+	"version": "1.8.3",
+	"description": "Video Gallery block for WordPress: YouTube, Vimeo and self-hosted videos in a grid with a lightbox.",
 	"author": "Wasek Bellah",
-	"license": "ISC",
+	"license": "GPL-3.0-or-later",
 	"main": "build/index.js",
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",

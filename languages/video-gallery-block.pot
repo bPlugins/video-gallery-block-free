@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T11:04:44+00:00\n"
+"POT-Creation-Date: 2026-12-13T05:55:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -99,7 +99,7 @@ msgstr ""
 msgid "Give at least two characters to search for."
 msgstr ""
 
-#: includes/abilities.php:338
+#: includes/abilities.php:341
 msgid "That page was not found."
 msgstr ""
 
@@ -469,48 +469,48 @@ msgid "Email me about feed problems"
 msgstr ""
 
 #. translators: %s: a number of years.
-#: includes/helpers.php:719
+#: includes/helpers.php:737
 msgid "%s year ago"
 msgid_plural "%s years ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of months.
-#: includes/helpers.php:721
+#: includes/helpers.php:739
 msgid "%s month ago"
 msgid_plural "%s months ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of weeks.
-#: includes/helpers.php:723
+#: includes/helpers.php:741
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of days.
-#: includes/helpers.php:725
+#: includes/helpers.php:743
 msgid "%s day ago"
 msgid_plural "%s days ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of hours.
-#: includes/helpers.php:727
+#: includes/helpers.php:745
 msgid "%s hour ago"
 msgid_plural "%s hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of minutes.
-#: includes/helpers.php:729
+#: includes/helpers.php:747
 msgid "%s minute ago"
 msgid_plural "%s minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/helpers.php:737
+#: includes/helpers.php:755
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Just now"
 msgstr ""
@@ -953,11 +953,11 @@ msgstr ""
 msgid "Too many refreshes. Please wait a little and try again."
 msgstr ""
 
-#: index.php:39
+#: index.php:42
 msgid "Video Gallery Block was not activated because another copy of it is already active. Deactivate the other copy, then activate this one."
 msgstr ""
 
-#: index.php:40
+#: index.php:43
 msgid "Video Gallery Block was not activated because Video Gallery Pro is active and already includes all of its features."
 msgstr ""
 
@@ -3441,4 +3441,1214 @@ msgstr ""
 #: src/blocks/video-gallery-block/block.json
 msgctxt "block keyword"
 msgid "video showcase"
+msgstr ""
+
+
+#: build/admin/dashboard.js
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Dismiss"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pro"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Monthly"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Yearly"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Lifetime"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Get Support"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Included"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Feature"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Free"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Loading the latest pricing…"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Live Demos"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin/dashboard.js
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Clear search"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "No demos found"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Open demo"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "one-time"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Loading feature comparison…"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Compare"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Want the Pro blocks too?"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pro adds more video blocks, layouts and live feeds, with priority support and a 14-day money-back guarantee."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Everything marked Free is in this plugin. Pro adds the rest."
+msgstr ""
+
+#. translators: %d: Annual savings percentage.
+#: build/admin/dashboard.js
+msgid "Save %d%%"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "forever"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "You Already Have It"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Get Pro →"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Filter features…"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Clear filter"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "No features match your search."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pro only"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Not included"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "/mo"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "/yr"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pricing"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "14 days money back"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Plugins updates"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "On every plan"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Priority support"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Secure checkout"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Most Popular"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Single Site"
+msgstr ""
+
+#. translators: %s: Price per site.
+#: build/admin/dashboard.js
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Use on every site you build."
+msgstr ""
+
+#. translators: %s: Monthly equivalent price.
+#: build/admin/dashboard.js
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Join Now →"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin/dashboard.js
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
+msgid "Read Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "No plans available right now."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All plugin posts and custom post types"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Plugin settings and options"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Layout configuration and meta data"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Taxonomy terms and associations"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All tracking and analytics data"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Settings"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Manage plugin preferences"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin/dashboard.js
+msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Data deletion is enabled"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Your data is protected"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "All plugin data will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Danger Zone"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin/dashboard.js
+msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "What will be permanently deleted:"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Toggle data deletion on uninstall"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Deletion is ON"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Deletion is OFF"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Data will be removed on uninstall"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Saving…"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Enable data deletion on uninstall?"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
+msgstr ""
+
+#. translators: Keep <code>DELETE</code> untranslated, the user has to type that exact word.
+#: build/admin/dashboard.js
+msgid "Type <code>DELETE</code> to confirm"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Enable deletion"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#. translators: %s: Getting started tab label.
+#: build/admin/dashboard.js
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Request a Feature"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Plugin active"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pro Plan"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Free Plan"
+msgstr ""
+
+#. translators: %s: Current user's first name.
+#: build/admin/dashboard.js
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Watch the quick start video (opens in a new tab)"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "View Demos"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin/dashboard.js
+msgid "What %s Pro adds"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "View Pricing Plan"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin/dashboard.js
+msgid "%s Pro features"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Position"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Repeat"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Default"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Scroll"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top Right"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Bottom Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Custom"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Auto"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Gradient"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Image"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Type:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Color:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Clear"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Attachment:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Repeat:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Size:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Overlay Color:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Solid"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Initial"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Local"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "No Repeat"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Repeat X"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Repeat Y"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Button Group"
+msgstr ""
+
+#. translators: %d: Button number.
+#: build/blocks/video-gallery-block/index.js
+msgid "Button %d"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Palette"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Global Colors"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Customize"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Theme Colors"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Reset"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Colors:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Background:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Background Color:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Border:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top-left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top-right"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Bottom-right"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Bottom-left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Width:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Style:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Sides:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Radius:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Upload"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Remove"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Edit Image:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Horizontal Offset:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Vertical Offset:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Blur:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Blur cannot be negative value!"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Spreed:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Shadow Inset?"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Space:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Vertical, Horizontal"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top, Right, Bottom, Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top Bottom:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Left Right:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Right:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Bottom:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Left:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Help"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Other Plugins"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Item"
+msgstr ""
+
+#. translators: 1: Item label, e.g. Card. 2: Item number.
+#: build/blocks/video-gallery-block/index.js
+msgid "%1$s %2$d:"
+msgstr ""
+
+#. translators: %s: Item label, e.g. Slide.
+#: build/blocks/video-gallery-block/index.js
+msgid "Add New %s"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Duplicate"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Enter URL"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Choose"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Paste or type a image URL"
+msgstr ""
+
+#. translators: %s: Media type name, e.g. image.
+#: build/blocks/video-gallery-block/index.js
+msgid "Upload %s"
+msgstr ""
+
+#. translators: 1: Media type name, e.g. image.
+#: build/blocks/video-gallery-block/index.js
+msgid "Upload a %1$s or paste/write %1$s url to get started."
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Or"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "URL"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Apply"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Shadow:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Add New Shadow"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Italic"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Oblique"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Capitalize"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Uppercase"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Lowercase"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Underline"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Overline"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Line Through"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Typography:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Font Family:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Weight:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Search Font"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Load Google Font"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Font Size:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Font Style:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Text Transform:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Line Height:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Stuck!! Get Support"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "If you are facing any issues, please contact us."
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Recommended"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Go for Pro Plan"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "More video blocks, layouts and live feeds."
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "See what Pro adds"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Hover"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Dashed"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Dotted"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Double"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Groove"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Inset"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Outset"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Ridge"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "All Sides"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Bottom"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top Bottom"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top Right Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Right Bottom"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Right Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Rose Pink"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Sky Blue"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Emerald Green"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Lavender Red"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Violet Purple"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Hidden"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Visible"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Fade Up"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Fade Down"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Fade Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Fade Right"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Flip Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Flip Right"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Flip Up"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Flip Down"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Zoom In"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Zoom Out"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Zoom Out Left"
 msgstr ""

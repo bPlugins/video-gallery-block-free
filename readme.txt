@@ -303,6 +303,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 
 = Unreleased =
 * Improvement: The Padding fields in the block sidebar show two per row, so a typed value and its unit are easy to read.
+* Fix: On WordPress 7.2 the General and Style tabs in the block sidebar keep their blue text, and hovering a tab tints the whole tab instead of showing a small grey box.
 
 = 1.8.3 - 13 December 2026 =
 * Security: Block style values that could break out of their CSS rule are now ignored.

@@ -18,7 +18,10 @@ class Enqueue {
         }
         // For the dashboard page and the sale page under it (its slug starts with the dashboard slug)
         if (false !== strpos($screen, "video-gallery-block_page_vgb-help-demo")) {
-            wp_enqueue_script('vidgalblk-admin-dashboard-js', VIDGALBLK_DIR_URL . 'build/admin/dashboard.js', ['react', 'react-dom', 'wp-util', 'wp-api-fetch', 'wp-i18n'], VIDGALBLK_PLUGIN_VERSION, true);
+            // The build lists what the script imports (wp-data too, which older WordPress
+            // does not load here on its own). wp-util is for bpl-tools' global wp.ajax calls.
+            $asset = include VIDGALBLK_DIR_PATH . 'build/admin/dashboard.asset.php';
+            wp_enqueue_script('vidgalblk-admin-dashboard-js', VIDGALBLK_DIR_URL . 'build/admin/dashboard.js', array_unique(array_merge($asset['dependencies'], ['wp-util'])), VIDGALBLK_PLUGIN_VERSION, true);
             // Roboto and Lato ship with the plugin, so the dashboard asks Google for nothing.
             wp_register_style('vidgalblk-admin-fonts', VIDGALBLK_DIR_URL . 'public/css/admin-fonts.css', [], VIDGALBLK_PLUGIN_VERSION);
             wp_enqueue_style('vidgalblk-admin-dashboard-css', VIDGALBLK_DIR_URL . 'build/admin/dashboard.css', ['vidgalblk-admin-fonts'], VIDGALBLK_PLUGIN_VERSION);

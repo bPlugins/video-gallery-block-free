@@ -119,6 +119,9 @@ function vidgalblk_vimeo_thumbnail( $video_id ) {
 	if ( false !== $cached ) {
 		return is_string( $cached ) ? $cached : '';
 	}
+	if ( ! vidgalblk_render_budget( 'vimeo_oembed', 10 ) ) {
+		return '';
+	}
 
 	// `add_query_arg()` encodes the value itself -- encoding it first as well
 	// produces a double-encoded URL that Vimeo answers with a 404.
@@ -170,6 +173,29 @@ function vidgalblk_throttled( $bucket, $max, $window = HOUR_IN_SECONDS ) {
 	}
 	set_transient( $key, $count + 1, $window );
 	return false;
+}
+
+/**
+ * Calls to other servers one page view may make while it renders, per kind.
+ * Past it, the page shows what is cached and a later view fetches the rest.
+ * Scheduled refreshes are not counted.
+ *
+ * @param string $bucket Kind of call.
+ * @param int    $max    Calls allowed per page view.
+ * @return bool True when the call may go ahead (and counts it).
+ */
+function vidgalblk_render_budget( $bucket, $max ) {
+	static $used = array();
+	if ( wp_doing_cron() ) {
+		return true;
+	}
+	$max = (int) apply_filters( 'vidgalblk_render_budget', $max, $bucket );
+	$now = $used[ $bucket ] ?? 0;
+	if ( $now >= $max ) {
+		return false;
+	}
+	$used[ $bucket ] = $now + 1;
+	return true;
 }
 
 function vidgalblk_cache_remote_thumbnail( $remote_url, $cache_key ) {

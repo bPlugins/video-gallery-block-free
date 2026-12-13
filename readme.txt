@@ -21,11 +21,11 @@ https://youtu.be/BqockphExRI
 
 ### Why Video Gallery Block?
 
-**Video Gallery Block** is a WordPress video gallery plugin that lets you create responsive video galleries, YouTube galleries, Vimeo galleries, and video collections directly inside the Gutenberg block editor. It loads its scripts only on pages that use it and needs no jQuery.
+**Video Gallery Block** is a WordPress video gallery plugin that lets you create responsive video galleries, YouTube galleries, Vimeo galleries, and video collections directly inside the Gutenberg block editor.
 
 Organize videos into albums, let visitors filter by category, and play everything in an elegant lightbox popup. Thumbnails are generated automatically (or upload your own poster images), and captions keep every video labeled.
 
-The Pro version adds 31 more video blocks (most of them also play Wistia), live streams, view counts and advanced layouts like sliders, carousels, masonry grids, and playlist galleries, ideal for video portfolios, product galleries, training libraries, and course videos.
+The Pro version adds 31 more video blocks and layouts, listed below.
 
 ### Included Free
 
@@ -45,8 +45,6 @@ Things many video gallery plugins keep for a paid plan, all in the free **Video 
 
 ### Free Features
 
-Everything below is part of the free **Video Gallery** block.
-
 Watch how a YouTube or Vimeo channel fills the gallery by itself:
 
 https://youtu.be/mtPZe8Uxd8s
@@ -54,7 +52,6 @@ https://youtu.be/mtPZe8Uxd8s
 - **Responsive Video Gallery Block:** Clean grid layouts with separate column counts and gaps for desktop, tablet, and mobile.
 - **Album & Filter System:** Organize videos into albums and let visitors filter by category, with a toggle to show or hide the filter bar.
 - **Multiple Video Sources:** Add videos from YouTube, Vimeo, Facebook and your own video files from the Media Library (Wistia is available in most Pro blocks).
-- **Automatic or Custom Thumbnails:** Auto-generate thumbnails or upload custom poster images.
 - **AI helper (optional):** Describe the gallery you want and preview the changes before you apply them, write titles for videos that have none, and sort your videos into albums. It needs WordPress 7.0 or newer and an AI provider connected under Settings > Connectors. Nothing happens until you press a button, and you can undo it.
 - **AI Setup Screen:** Dashboard > AI Setup shows whether AI is ready, lets you pick your provider with one click, and tests the connection.
 - **Bulk Import:** Paste video links, one per line; titles and posters come from YouTube and Vimeo with no API key.
@@ -93,14 +90,12 @@ https://youtu.be/0cIHKcSjCmQ
 4. Create albums for filtering, adjust columns and layout, and customize styling; enable or disable filter buttons.
 5. Preview the page on different devices, then publish.
 
-**Using Premium Blocks:** The Pro blocks (Video Slider, Parallax Row and the rest) come with the Pro plugin - install and activate it and they appear in the inserter alongside the free block. To see what they do first, browse the [live demos](https://bblockswp.com/demo/video-gallery) or the Demos tab under Video Gallery > Help & Demos.
-
 [Live Demo](https://bblockswp.com/demo/video-gallery) | [Get Video Gallery Block PRO](https://bplugins.com/products/video-gallery-block/pricing/)
 
 = Feedback =
 
 - Enjoying Video Gallery Block? A quick [rating on WordPress.org](https://wordpress.org/support/plugin/video-gallery-block/reviews/#new-post) helps other people find it.
-- Did you like this plugin? Dislike it? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
+- Have a feature request? [Send us your feedback](mailto:support@bplugins.com 'Send feedback')
 
 
 == Installation ==

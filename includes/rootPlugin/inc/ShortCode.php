@@ -9,7 +9,12 @@ class ShortCode {
     function __construct() {
         add_shortcode('vidgalblk_video_gallery', [$this, 'vidgalblk_shortcode']);
         // Old name, kept so galleries already placed with it keep working.
-        add_shortcode('video_gallery', [$this, 'vidgalblk_shortcode']);
+        // The name is generic, so another plugin that uses it keeps it. Added late on init for that.
+        add_action('init', function () {
+            if (!shortcode_exists('video_gallery')) {
+                add_shortcode('video_gallery', [$this, 'vidgalblk_shortcode']);
+            }
+        }, 99);
     }
     function vidgalblk_shortcode($atts, $content = null, $tag = 'vidgalblk_video_gallery'){
         $atts = shortcode_atts( array(

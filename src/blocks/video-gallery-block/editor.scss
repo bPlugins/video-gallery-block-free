@@ -290,24 +290,6 @@
     color: inherit !important;
     display: block;
 
-    .react-thumbnail-generator {
-      overflow: hidden;
-      position: relative;
-      width: 100%;
-      height: 100%;
-
-      canvas,
-      video {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover;
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-      }
-    }
-
     // Tooltip hint. It sits inside the tile, so the tile can clip its corners
     // exactly as on the live page: a tile with a rounded border then has no
     // square caption or image corners poking past the curve. At the bottom,

@@ -216,15 +216,15 @@
     }
   }
 
-  .galleryFigure,
-  .react-thumbnail-generator {
+  .galleryFigure {
     width: 100%;
     height: 100%;
     position: relative;
     margin: 0;
     transition: all 0.4s ease-in-out;
 
-    img {
+    img,
+    video {
       width: 100%;
       height: 100%;
       object-fit: var(--vgbFit, cover);

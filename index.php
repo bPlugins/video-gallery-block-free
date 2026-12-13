@@ -39,7 +39,12 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
             return;
         }
         $message = $vidgalblk_other_copy
-            ? __('Video Gallery Block was not activated because another copy of it is already active. Deactivate the other copy, then activate this one.', 'video-gallery-block')
+            ? sprintf(
+                /* translators: 1: folder of the copy that was turned off, 2: folder of the copy that stays active. */
+                __('Two copies of Video Gallery Block were active, so the copy in the "%1$s" folder was turned off. The copy in "%2$s" stays active. Delete the copy you do not use.', 'video-gallery-block'),
+                dirname(plugin_basename(__FILE__)),
+                basename(VIDGALBLK_DIR_PATH)
+            )
             : __('Video Gallery Block was not activated because Video Gallery Pro is active and already includes all of its features.', 'video-gallery-block');
         echo '<div class="notice notice-warning"><p>' . esc_html($message) . '</p></div>';
     });

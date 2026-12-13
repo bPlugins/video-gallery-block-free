@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class VidGalBlk_Abilities {
 
-	const CATEGORY = 'video-gallery';
+	const CATEGORY = 'video-gallery-block';
 	const MAX_LIST = 50;
 	const MAX_VIDEOS = 200;
 

@@ -287,7 +287,6 @@ This plugin uses the following third-party libraries:
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
 * [Immer](https://github.com/immerjs/immer) 10.1.1 - MIT License (compiled into the block editor script, keeps video edits undoable).
 * [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script, switches its tabs).
-* [react-video-thumbnail](https://github.com/brothatru/react-video-thumbnail) 0.1.3 - ISC License, with [prop-types](https://github.com/facebook/prop-types) 15.8.1 - MIT License (compiled into the block scripts, makes a poster from a self-hosted video).
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 = bpl-tools =
@@ -334,6 +333,10 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: A page with many new feeds, or many Vimeo videos without a poster, no longer asks YouTube or Vimeo for all of them in one page view. A few load each time, and the rest on the next views.
 * Improvement: The Padding fields in the block sidebar show two per row, so a typed value and its unit are easy to read.
 * Fix: On WordPress 7.2 the General and Style tabs in the block sidebar keep their blue text, and hovering a tab tints the whole tab instead of showing a small grey box.
+* Fix: With two copies of the plugin active, the notice now says which copy was turned off and which one stays active.
+* Fix: The old [video_gallery] shortcode no longer replaces another plugin's shortcode with the same name. [vidgalblk_video_gallery] always works.
+* Update: A self-hosted video without a poster now shows its frame at 2 seconds straight from the browser. The old react-video-thumbnail library is removed.
+* Update: The plugin's group in the WordPress Abilities list is now named video-gallery-block, so it cannot clash with another plugin.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

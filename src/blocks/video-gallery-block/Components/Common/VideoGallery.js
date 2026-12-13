@@ -1,7 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback } from "react";
 import { __, sprintf } from "@wordpress/i18n";
-import VideoThumbnail from "react-video-thumbnail";
-
 import Style from "./Style";
 import VideoGalleryFilter from "./VideoGalleryFilter";
 import InlinePlayer, { inlineSource } from "./InlinePlayer";
@@ -184,7 +182,12 @@ const Thumbnail = ({ video, poster, thumb, thumbSet, thumbSizes, caption }) => {
       return null;
     }
 
-    return <VideoThumbnail width={600} videoUrl={video} snapshotAtTime={2} />;
+    // The browser shows the frame at 2 seconds as the tile picture.
+    return (
+      <figure className="galleryFigure">
+        <video src={`${video.split("#")[0]}#t=2`} muted playsInline preload="metadata" tabIndex={-1} aria-hidden="true" />
+      </figure>
+    );
   }
 
   if (index >= candidates.length) {

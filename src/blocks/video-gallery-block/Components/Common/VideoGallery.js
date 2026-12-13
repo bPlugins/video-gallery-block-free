@@ -640,7 +640,7 @@ const VideoGallery = ({
       group.map(({ item, index: i }) =>
         lightboxItem(
           item,
-          // The picture saved on this site first (the server.s, then the tile.s),
+          // The picture saved on this site first (the server's copy, then the tile's),
           // so the strip asks YouTube only when a video has no picture at all.
           thumbs?.[i] ||
             tilePicture(galleryRef.current, i) ||

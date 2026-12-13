@@ -301,7 +301,7 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 
 == Changelog ==
 
-= 1.8.3 - 10 December 2026 =
+= 1.8.3 - 13 December 2026 =
 * Security: Block style values that could break out of their CSS rule are now ignored.
 * Fix: The dashboard no longer loads anything from other sites. Pricing and the feature comparison come from the plugin itself.
 * Fix: AI Setup no longer installs or turns on plugins for you. It links to the Plugins screen, where you install or turn on the AI provider yourself.

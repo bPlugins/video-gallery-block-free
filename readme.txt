@@ -301,6 +301,11 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 
 == Changelog ==
 
+= Unreleased =
+* Fix: Searching for a video with AI no longer stops with an error on servers without the PHP mbstring extension.
+* Fix: "Delete data on uninstall" now also removes the feed alert settings, the chosen AI provider, each user's hidden-alert choice and every cached item. Deactivating the plugin also clears its pending feed refreshes.
+* Improvement: The translation template now includes the dashboard and settings texts, so all of them can be translated.
+
 = 1.8.3 - 10 December 2026 =
 * Security: Block style values that could break out of their CSS rule are now ignored.
 * Fix: The dashboard no longer loads anything from other sites. Pricing and the feature comparison come from the plugin itself.

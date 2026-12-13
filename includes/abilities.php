@@ -302,6 +302,9 @@ class VidGalBlk_Abilities {
 		// (the saved link has escaped slashes, which a LIKE on the text would miss).
 		$ids = self::gallery_post_ids( 200 );
 
+		// WordPress has no fallback for mb_stripos, and some hosts run without mbstring.
+		$find = function_exists( 'mb_stripos' ) ? 'mb_stripos' : 'stripos';
+
 		$out = array();
 		foreach ( $ids as $id ) {
 			$post = current_user_can( 'edit_post', $id ) ? get_post( $id ) : null;
@@ -311,7 +314,7 @@ class VidGalBlk_Abilities {
 			$hits = array();
 			foreach ( self::find_galleries( parse_blocks( $post->post_content ), true ) as $gallery ) {
 				foreach ( $gallery['videos'] as $video ) {
-					if ( false !== mb_stripos( $video['title'] . ' ' . $video['url'], $needle ) ) {
+					if ( false !== $find( $video['title'] . ' ' . $video['url'], $needle ) ) {
 						$hits[] = $video;
 					}
 				}

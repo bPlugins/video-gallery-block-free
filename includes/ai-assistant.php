@@ -397,7 +397,7 @@ class VidGalBlk_AI_Assistant {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( __CLASS__, 'rest_test' ),
-				'permission_callback' => array( __CLASS__, 'can_use' ),
+				'permission_callback' => array( __CLASS__, 'can_spend' ),
 			)
 		);
 		register_rest_route(
@@ -420,7 +420,7 @@ class VidGalBlk_AI_Assistant {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( __CLASS__, 'rest_gallery' ),
-				'permission_callback' => array( __CLASS__, 'can_use' ),
+				'permission_callback' => array( __CLASS__, 'can_spend' ),
 				'args'                => array(
 					'prompt'     => array(
 						'required'          => true,
@@ -445,7 +445,7 @@ class VidGalBlk_AI_Assistant {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( __CLASS__, 'rest_titles' ),
-				'permission_callback' => array( __CLASS__, 'can_use' ),
+				'permission_callback' => array( __CLASS__, 'can_spend' ),
 				'args'                => array(
 					'videos'    => array( 'required' => true, 'type' => 'array' ),
 					'pageTitle' => array( 'type' => 'string', 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ),
@@ -458,7 +458,7 @@ class VidGalBlk_AI_Assistant {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( __CLASS__, 'rest_albums' ),
-				'permission_callback' => array( __CLASS__, 'can_use' ),
+				'permission_callback' => array( __CLASS__, 'can_spend' ),
 				'args'                => array(
 					'videos' => array( 'required' => true, 'type' => 'array' ),
 					'albums' => array( 'type' => 'array', 'default' => array() ),
@@ -469,6 +469,11 @@ class VidGalBlk_AI_Assistant {
 
 	public static function can_use() {
 		return current_user_can( 'edit_posts' );
+	}
+
+	/** Routes that call the AI provider (and its quota) need more than a Contributor. */
+	public static function can_spend() {
+		return vidgalblk_can_use_remote();
 	}
 	public static function rest_status( WP_REST_Request $request ) {
 		// "Check again" asks for a fresh look.

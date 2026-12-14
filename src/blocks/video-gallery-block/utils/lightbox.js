@@ -83,6 +83,7 @@ const labels = () => ({
   contentError: __("Something went wrong, please try again later", "video-gallery-block"),
   frameBlocked: __("Error loading page", "video-gallery-block"),
   openInTab: __("Open in a new tab", "video-gallery-block"),
+  cannotPlay: __("This link cannot be played here.", "video-gallery-block"),
 });
 
 /**
@@ -139,6 +140,24 @@ export const openLightbox = (items, options = {}) => {
     playerIndex = -1;
   };
 
+  // A link the browser cannot play (a web page, a missing file): say so and offer the link.
+  const cannotPlay = (slide, item) => {
+    const box = slide.media?.querySelector(".vgbLightboxMedia");
+    if (!box) return;
+    dropPlayer();
+    const note = document.createElement("div");
+    note.className = "vgbLightboxFallback";
+    const text = document.createElement("p");
+    text.textContent = labels().cannotPlay;
+    const link = document.createElement("a");
+    link.href = item.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = labels().openInTab;
+    note.append(text, link);
+    box.replaceChildren(note);
+  };
+
   // Gives the slide on screen its player. HTML slides are ready at once.
   const visit = (viewer, slide) => {
     const { index } = slide;
@@ -163,6 +182,9 @@ export const openLightbox = (items, options = {}) => {
     player = new Plyr(media, plyrConfig);
     playerIndex = index;
     const own = player;
+    if ("VIDEO" === media.tagName) {
+      media.addEventListener("error", () => own === player && cannotPlay(slide, item), { once: true });
+    }
     own.on("ready", () => {
       if (own === player && autoplay) own.play()?.catch?.(() => {});
     });

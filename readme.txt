@@ -348,6 +348,10 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: The Google Fonts setting is no longer added to every page of the site, only to pages that have a gallery.
 * Fix: The dashboard menu names can be translated, the consent option is no longer labelled GDPR, and the Shortcode, Elementor and PHP tabs on the Welcome page no longer repeat the Gutenberg video.
 * Fix: Two visitors opening a page with new videos at the same moment no longer save the same thumbnail twice.
+* Fix: The YouTube feed and the AI helper are now for Authors and above, so a Contributor can no longer use up the site's YouTube key or AI provider. Developers can change this with the vidgalblk_remote_capability filter.
+* Fix: A poster typed in for a Vimeo video is no longer reused by other galleries that use the same video.
+* Fix: Deleting the plugin on a multisite network now cleans every site that turned on Delete data on uninstall, not only the main one.
+* Fix: A link that is not a video now shows a short message with an Open in a new tab link, instead of a blank lightbox.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

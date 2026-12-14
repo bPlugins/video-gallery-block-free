@@ -530,7 +530,7 @@ add_action(
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'permission_callback' => function () {
-					return current_user_can( 'edit_posts' );
+					return vidgalblk_can_use_remote();
 				},
 				'args'                => array(
 					'url'     => array(

@@ -440,6 +440,22 @@ export const welcomeInfo = (adminUrl = "") => ({
           "<strong>Fix:</strong> Two visitors opening a page with new videos at the same moment no longer save the same thumbnail twice.",
           "video-gallery-block",
         ),
+        __(
+          "<strong>Fix:</strong> The YouTube feed and the AI helper are now for Authors and above, so a Contributor can no longer use up the site's YouTube key or AI provider. Developers can change this with the vidgalblk_remote_capability filter.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A poster typed in for a Vimeo video is no longer reused by other galleries that use the same video.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Deleting the plugin on a multisite network now cleans every site that turned on Delete data on uninstall, not only the main one.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A link that is not a video now shows a short message with an Open in a new tab link, instead of a blank lightbox.",
+          "video-gallery-block",
+        ),
       ],
     },
     {

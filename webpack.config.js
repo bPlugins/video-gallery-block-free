@@ -26,6 +26,38 @@ const dropGoogleFontImports = {
   },
 };
 
+// bpl-tools' editor stylesheet has generic rules that would restyle other plugins and the
+// core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule and a dashicon
+// rule. Here they are limited to this plugin's own panels and blocks (bpl-tools is untouched).
+const OWN_PANELS = ":is(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
+const scopeBplToolsStyles = {
+  postcssPlugin: "scope-bpl-tools-styles",
+  Once(root, { result }) {
+    const file = String(root.source?.input?.file || result.opts?.from || "");
+    if (!/bpl-tools[\\/]Components[\\/]style\.scss/.test(file)) {
+      return;
+    }
+    root.each((node) => {
+      if (node.type !== "rule") {
+        return;
+      }
+      const selectors = node.selectors.map((selector) => {
+        if (/^\.(gap|mt|mb|ml|mr)\d+$/.test(selector)) {
+          return OWN_PANELS + " " + selector;
+        }
+        if (/^(\.block-editor-block-list__block|\.wp-block)\[data-align=.?full.?\]$/.test(selector)) {
+          return '.wp-block[data-type^="vgb/"][data-align=full]';
+        }
+        if (selector === ".components-button.has-icon .dashicon") {
+          return OWN_PANELS + " " + selector;
+        }
+        return selector;
+      });
+      node.selectors = Array.from(new Set(selectors));
+    });
+  },
+};
+
 const withFontImportsDropped = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
@@ -37,7 +69,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles],
       },
     },
   };

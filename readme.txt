@@ -337,6 +337,9 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: The old [video_gallery] shortcode no longer replaces another plugin's shortcode with the same name. [vidgalblk_video_gallery] always works.
 * Update: A self-hosted video without a poster now shows its frame at 2 seconds straight from the browser. The old react-video-thumbnail library is removed.
 * Update: The plugin's group in the WordPress Abilities list is now named video-gallery-block, so it cannot clash with another plugin.
+* Fix: Looking up upload dates, feeds and channel owners no longer saves a cache row for every link that is asked about. Only dates and owners that were found are kept, and a feed written in several ways gets one refresh, not one for each.
+* Fix: The Start Now button on the dashboard Welcome tab opens the new gallery screen, and the AI settings link in the block sidebar is shown to administrators only.
+* Fix: The block editor stylesheet no longer adds spacing classes such as mt10 or gap0 to other plugins or to WordPress itself.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

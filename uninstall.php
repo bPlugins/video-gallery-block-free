@@ -78,6 +78,7 @@ delete_option( 'vidgalblk_review_state' );
 delete_option( 'vidgalblk_feed_alerts' );
 delete_option( 'vidgalblk_feed_alerts_email' );
 delete_option( 'vidgalblk_ai_provider' );
+delete_option( 'vidgalblk_upload_dates' );
 delete_option( 'vidgalblk_activation_redirect' );
 
 // 4. Delete the "hide feed alerts" choice of every user.

@@ -48,7 +48,7 @@ export const dashboardInfo = (info) => {
     },
     startButton: {
       label: "Start Now",
-      url: `wp-admin/post-new.php?post_type=video-gallery-block`,
+      url: `${adminUrl}post-new.php?post_type=video-gallery-block`,
       // url: `wp-admin/post-new.php?post_type=page&title=Video Gallery Block&content=<!-- wp:vgb/video-gallery /-->&nonce=${nonce}`,
     },
   };

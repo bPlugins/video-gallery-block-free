@@ -229,12 +229,13 @@ const AiAssistant = ({ attributes, setAttributes }) => {
       )}
     </div>
   ) : null;
-  // The dashboard's AI Setup page: providers, keys and the rest.
-  const aiSettingsLink = (
-    <a href="edit.php?post_type=video-gallery-block&page=vgb-help-demo#/ai" target="_blank" rel="noopener noreferrer">
-      {__("AI settings", "video-gallery-block")}
-    </a>
-  );
+  // The dashboard's AI Setup page: providers, keys and the rest. Only administrators get the address.
+  const aiSettingsLink =
+    typeof vidgalblkAiSettingsUrl !== "undefined" ? (
+      <a href={vidgalblkAiSettingsUrl} target="_blank" rel="noopener noreferrer">
+        {__("AI settings", "video-gallery-block")}
+      </a>
+    ) : null;
   const testButton = (primary) => (
     <>
       <Button variant={primary ? "primary" : "link"} onClick={runTest} isBusy={testing} disabled={testing}>
@@ -792,8 +793,12 @@ const AiAssistant = ({ attributes, setAttributes }) => {
           {providerChoice}
           <div className="vgbAi__testLinks">
             {testButton(false)}
-            <span aria-hidden="true">·</span>
-            {aiSettingsLink}
+            {aiSettingsLink && (
+              <>
+                <span aria-hidden="true">·</span>
+                {aiSettingsLink}
+              </>
+            )}
           </div>
         </div>
       </div>

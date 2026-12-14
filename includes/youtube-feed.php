@@ -305,6 +305,27 @@ function vidgalblk_feed_cache_key( $url, $shorts, $pages = 1, $by_link = false )
 
 
 /**
+ * A clean link for a parsed list, so every way of typing it gives the same refresh job.
+ */
+function vidgalblk_feed_canonical_link( $parsed ) {
+	$id   = rawurlencode( (string) $parsed['id'] );
+	$base = array(
+		'vimeo_channel' => 'https://vimeo.com/channels/',
+		'vimeo_group'   => 'https://vimeo.com/groups/',
+		'vimeo_album'   => 'https://vimeo.com/showcase/',
+		'vimeo_user'    => 'https://vimeo.com/',
+		'channel_id'    => 'https://www.youtube.com/channel/',
+		'username'      => 'https://www.youtube.com/user/',
+		'playlist'      => 'https://www.youtube.com/playlist?list=',
+	);
+	if ( 'handle' === $parsed['type'] ) {
+		return 'https://www.youtube.com/@' . rawurlencode( ltrim( (string) $parsed['id'], '@' ) );
+	}
+	return isset( $base[ $parsed['type'] ] ) ? $base[ $parsed['type'] ] . $id : '';
+}
+
+
+/**
  * The list for a feed link, from the cache when it can.
  *
  * $editor is true when the editor asks: a lookup the cache cannot answer then
@@ -339,8 +360,10 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages
 			return $cached['data'] + array( 'fetchedAt' => (int) $cached['time'] );
 		}
 
-		$args = array( (string) $url, $shorts, $refresh, $pages );
-		if ( ! $failed && ! wp_next_scheduled( 'vidgalblk_refresh_feed', $args ) ) {
+		// Scheduled with the clean link, not the typed text, so variants share one job.
+		$link = is_wp_error( $parsed ) ? '' : vidgalblk_feed_canonical_link( $parsed );
+		$args = array( $link, $shorts, $refresh, $pages );
+		if ( '' !== $link && ! $failed && ! wp_next_scheduled( 'vidgalblk_refresh_feed', $args ) ) {
 			wp_schedule_single_event( time(), 'vidgalblk_refresh_feed', $args );
 		}
 
@@ -365,8 +388,9 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages
 
 	if ( is_wp_error( $data ) ) {
 		do_action( 'vidgalblk_feed_fetch_failed', $data, (string) $url );
-		// Only answers from YouTube or Vimeo. A bad link or a missing key asks no one.
-		if ( ! is_wp_error( $parsed ) && 'vidgalblk_feed_no_key' !== $data->get_error_code() ) {
+		// Only answers from YouTube or Vimeo, and only from saved content: an editor request
+		// must not be able to add rows. A bad link or a missing key asks no one.
+		if ( ! $editor && ! is_wp_error( $parsed ) && 'vidgalblk_feed_no_key' !== $data->get_error_code() ) {
 			set_transient( $fail_key, array( $data->get_error_code(), $data->get_error_message() ), 10 * MINUTE_IN_SECONDS );
 		}
 	} else {
@@ -455,7 +479,10 @@ function vidgalblk_feed_video_owner( $url ) {
 		}
 	}
 
-	set_transient( $cache_key, $owner ? $owner : 'none', DAY_IN_SECONDS );
+	// Only a found owner is kept; a miss writes nothing, so made-up IDs add no rows.
+	if ( $owner ) {
+		set_transient( $cache_key, $owner, DAY_IN_SECONDS );
+	}
 
 	return $owner;
 }

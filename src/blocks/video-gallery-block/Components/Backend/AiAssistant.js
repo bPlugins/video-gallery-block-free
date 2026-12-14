@@ -105,6 +105,7 @@ const pageTitle = () => {
   }
 };
 
+/* global vidgalblkAiSettingsUrl */
 const AiAssistant = ({ attributes, setAttributes }) => {
   const [status, setStatus] = useState(null);
   const [prompt, setPrompt] = useState("");

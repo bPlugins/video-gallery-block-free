@@ -1052,6 +1052,8 @@ export const welcomeInfo = (adminUrl = "") => ({
   ],
 });
 
+export const proDemosUrl = "https://bblockswp.com/demo/";
+
 // Each card is a plain link that opens the demo in a new tab.
 export const demoInfo = {
   demos: blocks

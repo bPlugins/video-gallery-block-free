@@ -9,11 +9,25 @@ import Welcome from "../../../../bpl-tools/Admin/Welcome";
 import Demos from "../../../../bpl-tools/Admin/Demos";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
+import { __ } from "@wordpress/i18n";
 import AiSetup from "./AiSetup";
 import GoogleFontsSetting from "./GoogleFontsSetting";
 import Layout from "./Layout";
 import Settings from "../../../../bpl-tools/Admin/Settings";
-import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
+import { demoInfo, pricingInfo, welcomeInfo, proDemosUrl } from "../utils/data";
+
+// The Demos tab lists the block in this plugin. Pro blocks get one plain link.
+const DemosPage = (props) => (
+  <>
+    <Demos demoInfo={demoInfo} {...props} />
+    <p className="vgbProDemosNote">
+      {__("The Pro version adds 31 more video blocks.", "video-gallery-block")}{" "}
+      <a href={proDemosUrl} target="_blank" rel="noopener noreferrer">
+        {__("See their demos", "video-gallery-block")}
+      </a>
+    </p>
+  </>
+);
 
 const App = (props) => {
   const { adminUrl } = props;
@@ -32,7 +46,7 @@ const App = (props) => {
           />
           <Route
             path="demos"
-            element={<Demos demoInfo={demoInfo} {...props} />}
+            element={<DemosPage {...props} />}
           />
 
           <Route path="ai" element={<AiSetup restUrl={props.restUrl} adminUrl={props.adminUrl} />} />

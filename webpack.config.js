@@ -27,8 +27,9 @@ const dropGoogleFontImports = {
 };
 
 // bpl-tools' editor stylesheet has generic rules that would restyle other plugins and the
-// core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule and a dashicon
-// rule. Here they are limited to this plugin's own panels and blocks (bpl-tools is untouched).
+// core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
+// rule and a rule on the core editor canvas. Here they are limited to this plugin's own panels
+// and blocks, and the canvas rule is dropped (bpl-tools is untouched).
 const OWN_PANELS = ":is(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",
@@ -42,6 +43,9 @@ const scopeBplToolsStyles = {
         return;
       }
       const selectors = node.selectors.map((selector) => {
+        if (selector === ".edit-post-visual-editor .editor-styles-wrapper") {
+          return null;
+        }
         if (/^\.(gap|mt|mb|ml|mr)\d+$/.test(selector)) {
           return OWN_PANELS + " " + selector;
         }
@@ -52,7 +56,11 @@ const scopeBplToolsStyles = {
           return OWN_PANELS + " " + selector;
         }
         return selector;
-      });
+      }).filter(Boolean);
+      if (!selectors.length) {
+        node.remove();
+        return;
+      }
       node.selectors = Array.from(new Set(selectors));
     });
   },

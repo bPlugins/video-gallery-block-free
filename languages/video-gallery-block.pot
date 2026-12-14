@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T05:02:57+00:00\n"
+"POT-Creation-Date: 2026-12-14T05:57:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -1702,7 +1702,7 @@ msgid "<strong>Fix:</strong> The Start Now button on the dashboard Welcome tab o
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> The block editor stylesheet no longer adds spacing classes such as mt10 or gap0 to other plugins or to WordPress itself."
+msgid "<strong>Fix:</strong> The block editor stylesheet no longer adds spacing classes such as mt10 or gap0 outside this plugin's own sidebar panels, popovers and dialogs."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1974,7 +1974,7 @@ msgid "<strong>New:</strong> Facebook Video Support. Add Facebook videos to the 
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>New:</strong> GDPR Consent-Gated Embeds. A Require Consent Before Playing option shows a consent overlay in place of the player until a visitor agrees, so no third-party cookie is set before that."
+msgid "<strong>New:</strong> Consent-Gated Embeds. A Require Consent Before Playing option shows a consent overlay in place of the player until a visitor agrees, so no third-party cookie is set before that."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2107,26 +2107,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Update:</strong> Videos no longer load data in the background. They now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Parallax Row Video Gallery: Fixed scroll stuttering by switching the parallax effect to GPU-accelerated, requestAnimationFrame-based updates and rendering posters instead of video elements until played."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "<strong>Update:</strong> Video Carousel Gallery: Cards now show a poster image and load the video only on hover; off-screen videos are fully released."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "<strong>Update:</strong> Video Slider: Now uses click-to-play, so videos no longer stream in the background."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "<strong>Update:</strong> Video Testimonial Section: Idle cards render lightweight poster images instead of video elements, and card heights are now consistent."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> Video Playlist Gallery: Up Next durations now load lazily, and fixed an issue where selecting a video from the playlist did not start playing."
 msgstr ""
 
 #: build/admin/dashboard.js

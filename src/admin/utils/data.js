@@ -405,7 +405,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> The block editor stylesheet no longer adds spacing classes such as mt10 or gap0 to other plugins or to WordPress itself.",
+          "<strong>Fix:</strong> The block editor stylesheet no longer adds spacing classes such as mt10 or gap0 outside this plugin's own sidebar panels, popovers and dialogs.",
           "video-gallery-block",
         ),
         __(
@@ -738,7 +738,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>New:</strong> GDPR Consent-Gated Embeds. A Require Consent Before Playing option shows a consent overlay in place of the player until a visitor agrees, so no third-party cookie is set before that.",
+          "<strong>New:</strong> Consent-Gated Embeds. A Require Consent Before Playing option shows a consent overlay in place of the player until a visitor agrees, so no third-party cookie is set before that.",
           "video-gallery-block",
         ),
         __(
@@ -889,26 +889,6 @@ export const welcomeInfo = (adminUrl = "") => ({
         ),
         __(
           "<strong>Update:</strong> Videos no longer load data in the background. They now load only when played (on hover or click), reducing bandwidth and CPU usage and keeping scrolling smooth.",
-          "video-gallery-block",
-        ),
-        __(
-          "<strong>Fix:</strong> Parallax Row Video Gallery: Fixed scroll stuttering by switching the parallax effect to GPU-accelerated, requestAnimationFrame-based updates and rendering posters instead of video elements until played.",
-          "video-gallery-block",
-        ),
-        __(
-          "<strong>Update:</strong> Video Carousel Gallery: Cards now show a poster image and load the video only on hover; off-screen videos are fully released.",
-          "video-gallery-block",
-        ),
-        __(
-          "<strong>Update:</strong> Video Slider: Now uses click-to-play, so videos no longer stream in the background.",
-          "video-gallery-block",
-        ),
-        __(
-          "<strong>Update:</strong> Video Testimonial Section: Idle cards render lightweight poster images instead of video elements, and card heights are now consistent.",
-          "video-gallery-block",
-        ),
-        __(
-          "<strong>Fix:</strong> Video Playlist Gallery: Up Next durations now load lazily, and fixed an issue where selecting a video from the playlist did not start playing.",
           "video-gallery-block",
         ),
         __(

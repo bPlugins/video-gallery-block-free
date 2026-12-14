@@ -512,6 +512,7 @@ function vidgalblk_feed_videos_for_block( $attributes ) {
 	if ( is_wp_error( $result ) ) {
 		// An empty gallery must not be kept by a page cache.
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- the name page cache plugins look for.
 			define( 'DONOTCACHEPAGE', true );
 		}
 		return array();

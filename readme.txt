@@ -53,7 +53,7 @@ https://youtu.be/mtPZe8Uxd8s
 - **Album & Filter System:** Organize videos into albums and let visitors filter by category, with a toggle to show or hide the filter bar.
 - **Multiple Video Sources:** Add videos from YouTube, Vimeo, Facebook and your own video files from the Media Library (Wistia is available in most Pro blocks).
 - **AI helper (optional):** Describe the gallery you want and preview the changes before you apply them, write titles for videos that have none, and sort your videos into albums. It needs WordPress 7.0 or newer and an AI provider connected under Settings > Connectors. Nothing happens until you press a button, and you can undo it.
-- **AI Setup Screen:** Dashboard > AI Setup shows whether AI is ready, lets you pick your provider with one click, and tests the connection.
+- **AI Setup Screen:** Dashboard > AI Setup shows whether AI is ready, lets you pick your provider with one click, and tests the connection. If a provider plugin is not installed or turned on yet, it links to the Plugins screen, where you do that yourself.
 - **Bulk Import:** Paste video links, one per line; titles and posters come from YouTube and Vimeo with no API key.
 - **Thumbnail Shape:** Lay tiles out as 16:9, 4:3, 1:1 or 9:16 for vertical Shorts and Reels, instead of a fixed pixel height.
 - **Ready-Made Section Patterns:** Five finished patterns in the inserter (album filters, course library, product demo, customer stories, portfolio showreel).
@@ -345,6 +345,9 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: A page with several new feeds no longer shows empty galleries kept by a page cache, and a long feed is read in the background. YouTube pictures that are not ready yet use a size every video has. The drawn pictures of the patterns show on the page.
 * Fix: Galleries added to a page after it loaded (popups, tabs) now work. The shortcode copy button works on sites without https.
 * Fix: A missing YouTube key no longer writes to the database on every page view. Deleting the plugin also removes the small thumbnail copies and waiting feed refreshes.
+* Fix: The Google Fonts setting is no longer added to every page of the site, only to pages that have a gallery.
+* Fix: The dashboard menu names can be translated, the consent option is no longer labelled GDPR, and the Shortcode, Elementor and PHP tabs on the Welcome page no longer repeat the Gutenberg video.
+* Fix: Two visitors opening a page with new videos at the same moment no longer save the same thumbnail twice.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

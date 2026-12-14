@@ -13,8 +13,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-// Internal flag, not user data, so it goes even without the opt-in.
+// Internal flags, not user data, so they go even without the opt-in.
 delete_option( 'vidgalblk_sdk_entry_cleaned' );
+delete_option( 'vidgalblk_pro_seen' );
 
 $vidgalblk_is_delete_data = get_option( 'vidgalblk_delete_data_on_uninstall', false );
 
@@ -79,7 +80,7 @@ foreach ( $vidgalblk_cached_attachment_ids as $vidgalblk_attachment_id ) {
 // Feed refreshes still waiting to run (a silent deactivation skips the usual clean up).
 wp_unschedule_hook( 'vidgalblk_refresh_feed' );
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API deletes options by prefix, and uninstall runs once.
-$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'vidgalblk_cthumb_%'" );
+$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'vidgalblk_cthumb_%' OR option_name LIKE 'vidgalblk_clock_%'" );
 
 // 3. Delete plugin options.
 delete_option( 'vidgalblk_delete_data_on_uninstall' );

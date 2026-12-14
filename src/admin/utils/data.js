@@ -21,7 +21,7 @@ export const dashboardInfo = (info) => {
     name: `Video Gallery Block`,
     displayName: `Video Gallery Block - Display your videos as a gallery in a professional way`,
     description:
-      "Show your YouTube channel, playlist, Vimeo videos or your own videos as a fast, responsive gallery with albums, filters and a lightbox. New uploads appear by themselves. Video SEO markup, GDPR consent and Google Analytics tracking are included free.",
+      "Show your YouTube channel, playlist, Vimeo videos or your own videos as a fast, responsive gallery with albums, filters and a lightbox. New uploads appear by themselves. Video SEO markup, an ask-before-loading consent option and Google Analytics tracking are included free.",
     slug,
     version,
     licenseActiveNonce,
@@ -62,7 +62,7 @@ export const welcomeInfo = (adminUrl = "") => ({
     __("Filters", "video-gallery-block"),
     __("Lightbox", "video-gallery-block"),
     __("Video SEO", "video-gallery-block"),
-    __("GDPR", "video-gallery-block"),
+    __("Consent", "video-gallery-block"),
     __("Analytics", "video-gallery-block"),
   ],
   keywordsLabel: __("Features", "video-gallery-block"),
@@ -116,7 +116,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       {
         key: "shortcode",
         label: __("Shortcode", "video-gallery-block"),
-        video: "https://www.youtube.com/watch?v=mtPZe8Uxd8s",
         steps: [
           {
             num: 1,
@@ -163,7 +162,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       {
         key: "elementor",
         label: __("Elementor", "video-gallery-block"),
-        video: "https://www.youtube.com/watch?v=mtPZe8Uxd8s",
         steps: [
           {
             num: 1,
@@ -206,7 +204,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       {
         key: "php",
         label: __("PHP", "video-gallery-block"),
-        video: "https://www.youtube.com/watch?v=mtPZe8Uxd8s",
         steps: [
           {
             num: 1,
@@ -252,7 +249,7 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
-      version: "1.8.3 - 10 December 2026",
+      version: "1.8.3 - 13 December 2026",
       type: "update",
       list: [
         __(
@@ -292,7 +289,155 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
+          "<strong>Fix:</strong> On phones, the lightbox player hides rewind, forward and the volume slider, so the progress bar has room. Mute and full screen stay.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Clicking a shortcode in the galleries list now copies the whole shortcode.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The video player files now load under this plugin's own name, so another plugin's copy of Plyr cannot replace them.",
+          "video-gallery-block",
+        ),
+        __(
           "<strong>Update:</strong> Tested up to WordPress 7.2.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> The lightbox thumbnail strip now uses the gallery's own thumbnails, the copies saved on your site.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> Plainer upgrade text in the block sidebar and on the Help & Demos page.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Only administrators see the first and last characters of the saved YouTube API key.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Thumbnails of videos added by link, by Bulk Import or by drag and drop, and of Vimeo feeds, are now saved to your site too, like the rest. A poster you chose yourself is used as before.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> When \"Delete data on uninstall\" is on, deleting the free plugin now also finds Video Gallery Pro in a renamed folder and keeps its galleries.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> Gallery pages load one script file less (about 110 KB), since the player is already part of the block script.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Activating the free plugin while Video Gallery Pro is active now shows a notice explaining why it was not activated.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Searching for a video with AI no longer stops with an error on servers without the PHP mbstring extension.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> \"Delete data on uninstall\" now also removes the feed alert settings, the chosen AI provider, each user's hidden-alert choice and every cached item. Deactivating the plugin also clears its pending feed refreshes.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> With \"Delete data on uninstall\" on, deleting the free plugin now keeps all galleries and settings when a second copy of it is installed in another folder.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> The translation template now includes the dashboard and settings texts, so all of them can be translated.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Texts that change with a number, like \"3 videos added\" in the editor or the demo and site counts on the dashboard, can now be translated too.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The Help & Demos page now opens on WordPress 6.5 and other versions that do not load the data script there on their own.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The free plugin now also steps aside for Video Gallery Pro installed under a different folder name, instead of running next to it.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A YouTube or Vimeo feed that fails to load is tried again after 10 minutes instead of on every page view, and the same channel link with extra text at the end no longer asks YouTube again each time.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Pasting many single video links in a short time no longer asks YouTube or Vimeo for the channel of each one without limit. The same video with extra text in its link is looked up once.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A page with many new feeds, or many Vimeo videos without a poster, no longer asks YouTube or Vimeo for all of them in one page view. A few load each time, and the rest on the next views.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> The Padding fields in the block sidebar show two per row, so a typed value and its unit are easy to read.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> On WordPress 7.2 the General and Style tabs in the block sidebar keep their blue text, and hovering a tab tints the whole tab instead of showing a small grey box.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> With two copies of the plugin active, the notice now says which copy was turned off and which one stays active.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The old [video_gallery] shortcode no longer replaces another plugin's shortcode with the same name. [vidgalblk_video_gallery] always works.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> A self-hosted video without a poster now shows its frame at 2 seconds straight from the browser. The old react-video-thumbnail library is removed.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> The plugin's group in the WordPress Abilities list is now named video-gallery-block, so it cannot clash with another plugin.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Looking up upload dates, feeds and channel owners no longer saves a cache row for every link that is asked about. Only dates and owners that were found are kept, and a feed written in several ways gets one refresh, not one for each.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The Start Now button on the dashboard Welcome tab opens the new gallery screen, and the AI settings link in the block sidebar is shown to administrators only.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The block editor stylesheet no longer adds spacing classes such as mt10 or gap0 to other plugins or to WordPress itself.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> With Ask before loading on, the lightbox no longer opens a YouTube or Vimeo slide through Next, the thumbnail strip or the slideshow before the visitor agrees. The notice is off in the editor and can be used with the keyboard.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The block no longer breaks in editor screens that have no post, such as the widgets editor. A late answer from YouTube or Vimeo and Bulk Import no longer overwrite changes made while they run.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A page with several new feeds no longer shows empty galleries kept by a page cache, and a long feed is read in the background. YouTube pictures that are not ready yet use a size every video has. The drawn pictures of the patterns show on the page.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Galleries added to a page after it loaded (popups, tabs) now work. The shortcode copy button works on sites without https.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A missing YouTube key no longer writes to the database on every page view. Deleting the plugin also removes the small thumbnail copies and waiting feed refreshes.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The Google Fonts setting is no longer added to every page of the site, only to pages that have a gallery.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The dashboard menu names can be translated, the consent option is no longer labelled GDPR, and the Shortcode, Elementor and PHP tabs on the Welcome page no longer repeat the Gutenberg video.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Two visitors opening a page with new videos at the same moment no longer save the same thumbnail twice.",
           "video-gallery-block",
         ),
       ],

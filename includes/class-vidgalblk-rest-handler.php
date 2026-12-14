@@ -9,7 +9,7 @@ class VIDGALBLK_REST_Handler {
 	public function __construct() {
 		add_action( 'wp_ajax_vidgalblkSaveUninstallOption', array( $this, 'handle_uninstall_option' ) );
 		add_action( 'wp_ajax_vidgalblkSaveGoogleFonts', array( $this, 'handle_google_fonts' ) );
-		add_action( 'wp_head', array( $this, 'google_fonts_flag' ), 1 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'google_fonts_front_flag' ) );
 		add_action( 'admin_head', array( $this, 'google_fonts_flag' ), 1 );
 	}
 
@@ -33,21 +33,28 @@ class VIDGALBLK_REST_Handler {
 	}
 
 	/**
-	 * Tells the block scripts (editor and frontend) that Google Fonts may be loaded.
-	 * While they are off, administrators get the Settings page link for the typography note.
+	 * Tells the gallery script on the page that Google Fonts may be loaded. It rides on that
+	 * script, so only pages with a gallery get it.
+	 */
+	public function google_fonts_front_flag() {
+		if ( get_option( 'vidgalblk_google_fonts', false ) ) {
+			wp_add_inline_script( 'vgb-video-gallery-view-script', 'window.vidgalblkGoogleFonts=true;', 'before' );
+		}
+	}
+
+	/**
+	 * Tells the block editor the same. While Google Fonts are off, administrators get the
+	 * Settings page link for the typography note.
 	 */
 	public function google_fonts_flag() {
-		// In admin only the block editor needs the flag.
-		if ( is_admin() ) {
-			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-			if ( ! $screen || ! $screen->is_block_editor() ) {
-				return;
-			}
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! $screen->is_block_editor() ) {
+			return;
 		}
 
 		if ( get_option( 'vidgalblk_google_fonts', false ) ) {
 			wp_print_inline_script_tag( 'window.vidgalblkGoogleFonts=true;' );
-		} elseif ( is_admin() && current_user_can( 'manage_options' ) ) {
+		} elseif ( current_user_can( 'manage_options' ) ) {
 			wp_print_inline_script_tag( 'window.vidgalblkGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#/settings' ) ) . ';' );
 		}
 	}

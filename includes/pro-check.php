@@ -41,12 +41,21 @@ function vidgalblk_has_pro( $installed = false ) {
 		if ( is_multisite() ) {
 			$files = array_merge( $files, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
 		}
+
+		// The folder checks read files, so the answer is kept until the list of active plugins changes.
+		$hash = md5( implode( '|', $files ) );
+		$seen = get_option( 'vidgalblk_pro_seen' );
+		if ( is_array( $seen ) && ( $seen[0] ?? '' ) === $hash ) {
+			return ! empty( $seen[1] );
+		}
 	}
 
+	$found = false;
 	foreach ( $files as $file ) {
 		$file = (string) $file;
 		if ( 0 === strpos( $file, 'video-gallery-block-pro' ) ) {
-			return true;
+			$found = true;
+			break;
 		}
 
 		// Pro in a folder that sorts after this one loads later, so its function is not
@@ -55,10 +64,15 @@ function vidgalblk_has_pro( $installed = false ) {
 		if ( ! $installed && '.' !== $dir && file_exists( WP_PLUGIN_DIR . '/' . $dir . '/includes/fs.php' ) ) {
 			$header = get_file_data( WP_PLUGIN_DIR . '/' . $file, array( 'TextDomain' => 'Text Domain' ) );
 			if ( 'video-gallery-block' === $header['TextDomain'] ) {
-				return true;
+				$found = true;
+				break;
 			}
 		}
 	}
 
-	return false;
+	if ( ! $installed && isset( $hash ) ) {
+		update_option( 'vidgalblk_pro_seen', array( $hash, $found ) );
+	}
+
+	return $found;
 }

@@ -884,7 +884,7 @@ const Settings = ({
                     title={__("Privacy & SEO", "video-gallery-block")}
                     initialOpen={false}>
                     <ToggleControl
-                      label={__("Ask before loading YouTube / Vimeo (GDPR)", "video-gallery-block")}
+                      label={__("Ask before loading YouTube / Vimeo", "video-gallery-block")}
                       checked={!!options?.consentGate}
                       onChange={(val) => setOption("consentGate", val)}
                       help={__(

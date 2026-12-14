@@ -340,6 +340,11 @@ The files in `build/` are compiled from `src/` with @wordpress/scripts (Webpack,
 * Fix: Looking up upload dates, feeds and channel owners no longer saves a cache row for every link that is asked about. Only dates and owners that were found are kept, and a feed written in several ways gets one refresh, not one for each.
 * Fix: The Start Now button on the dashboard Welcome tab opens the new gallery screen, and the AI settings link in the block sidebar is shown to administrators only.
 * Fix: The block editor stylesheet no longer adds spacing classes such as mt10 or gap0 to other plugins or to WordPress itself.
+* Fix: With Ask before loading on, the lightbox no longer opens a YouTube or Vimeo slide through Next, the thumbnail strip or the slideshow before the visitor agrees. The notice is off in the editor and can be used with the keyboard.
+* Fix: The block no longer breaks in editor screens that have no post, such as the widgets editor. A late answer from YouTube or Vimeo and Bulk Import no longer overwrite changes made while they run.
+* Fix: A page with several new feeds no longer shows empty galleries kept by a page cache, and a long feed is read in the background. YouTube pictures that are not ready yet use a size every video has. The drawn pictures of the patterns show on the page.
+* Fix: Galleries added to a page after it loaded (popups, tabs) now work. The shortcode copy button works on sites without https.
+* Fix: A missing YouTube key no longer writes to the database on every page view. Deleting the plugin also removes the small thumbnail copies and waiting feed refreshes.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

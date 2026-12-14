@@ -76,6 +76,20 @@ $vidgalblk_show_filter = ( ! isset( $vidgalblk_filter['show'] ) || false !== $vi
  */
 $vidgalblk_thumbs = array();
 
+// One read for the saved-picture options of the whole list instead of one per video.
+if ( function_exists( 'wp_prime_option_caches' ) ) {
+	$vidgalblk_names = array();
+	foreach ( $vidgalblk_videos as $vidgalblk_video ) {
+		$vidgalblk_yt = is_array( $vidgalblk_video ) ? vidgalblk_youtube_id( (string) ( $vidgalblk_video['video'] ?? '' ) ) : '';
+		foreach ( $vidgalblk_yt ? array( 'maxresdefault', 'sddefault', 'hqdefault' ) : array() as $vidgalblk_size ) {
+			$vidgalblk_names[] = 'vidgalblk_cthumb_yt_' . $vidgalblk_size . '_' . $vidgalblk_yt;
+		}
+	}
+	if ( $vidgalblk_names ) {
+		wp_prime_option_caches( $vidgalblk_names );
+	}
+}
+
 foreach ( $vidgalblk_videos as $vidgalblk_video ) {
 	$vidgalblk_thumbs[] = vidgalblk_thumbnail_url( is_array( $vidgalblk_video ) ? $vidgalblk_video : array() );
 }
@@ -175,7 +189,7 @@ if ( 'zoom' === ( $vidgalblk_animation['hover'] ?? '' ) ) {
 				<?php if ( $vidgalblk_thumb ) : ?>
 					<figure class="galleryFigure">
 						<?php $vidgalblk_set = $vidgalblk_thumb_sets[ $vidgalblk_index ] ?? null; ?>
-						<img src="<?php echo esc_url( $vidgalblk_thumb ); ?>" alt="<?php echo esc_attr( $vidgalblk_alt ); ?>" loading="lazy" decoding="async"<?php if ( $vidgalblk_set ) : ?> width="<?php echo (int) $vidgalblk_set['width']; ?>" height="<?php echo (int) $vidgalblk_set['height']; ?>"<?php if ( '' !== $vidgalblk_set['srcset'] ) : ?> srcset="<?php echo esc_attr( $vidgalblk_set['srcset'] ); ?>" sizes="<?php echo esc_attr( $vidgalblk_thumb_sizes ); ?>" data-vgb-thumb<?php endif; ?><?php endif; ?> />
+						<img src="<?php echo vidgalblk_image_url( $vidgalblk_thumb ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the helper. ?>" alt="<?php echo esc_attr( $vidgalblk_alt ); ?>" loading="lazy" decoding="async"<?php if ( $vidgalblk_set ) : ?> width="<?php echo (int) $vidgalblk_set['width']; ?>" height="<?php echo (int) $vidgalblk_set['height']; ?>"<?php if ( '' !== $vidgalblk_set['srcset'] ) : ?> srcset="<?php echo esc_attr( $vidgalblk_set['srcset'] ); ?>" sizes="<?php echo esc_attr( $vidgalblk_thumb_sizes ); ?>" data-vgb-thumb<?php endif; ?><?php endif; ?> />
 					</figure>
 				<?php endif; ?>
 

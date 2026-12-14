@@ -64,7 +64,7 @@ export const itemDetails = (item, options, isEditor) => {
           // Capture: the lightbox listens on the gallery, below the React root.
           onClickCapture={open}
           onKeyDown={(event) => {
-            if ("Enter" === event.key) open(event);
+            if ("Enter" === event.key || " " === event.key) open(event);
           }}>
           {channel}
         </span>

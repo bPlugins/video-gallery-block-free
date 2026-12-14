@@ -182,6 +182,11 @@ const Thumbnail = ({ video, poster, thumb, thumbSet, thumbSizes, caption }) => {
       return null;
     }
 
+    // A new row with no link yet has nothing to show.
+    if (!video) {
+      return null;
+    }
+
     // The browser shows the frame at 2 seconds as the tile picture.
     return (
       <figure className="galleryFigure">
@@ -307,6 +312,7 @@ const VideoGallery = ({
   // should not show up in the site's own Analytics as a visitor watching it.
   const gaTrackingEnabled = !!options?.gaTracking && !isEditor;
   const lightboxAutoplay = false !== options?.lightboxAutoplay;
+  const consentNow = useRef(false);
   const [consentGranted, setConsentGranted] = useState(() => {
     try {
       return "1" === window.localStorage.getItem("vidgalblkVideoConsent");
@@ -631,9 +637,15 @@ const VideoGallery = ({
       setActiveIndex(index);
     }
 
-    const group = isEditor
+    // With the notice on, the lightbox holds only what loads nothing from a
+    // provider yet; Next, the strip or the slideshow cannot reach a YouTube
+    // or Vimeo slide before the visitor agrees.
+    const mayLoad = ({ item }) =>
+      isEditor || !consentGateEnabled || consentGranted || consentNow.current || !needsConsent(item?.video);
+    const group = (isEditor
       ? videos.map((item, i) => ({ item, index: i }))
-      : revealedVideos;
+      : revealedVideos
+    ).filter(mayLoad);
     const startIndex = Math.max(
       0,
       group.findIndex(({ index: i }) => i === index),
@@ -683,6 +695,8 @@ const VideoGallery = ({
   };
 
   const acceptConsent = () => {
+    // The state below lands after this click; the lightbox opened from here must already see it.
+    consentNow.current = true;
     try {
       window.localStorage.setItem("vidgalblkVideoConsent", "1");
     } catch (error) {
@@ -729,7 +743,7 @@ const VideoGallery = ({
           {revealedVideos.map(({ item, index }, position) => {
             const { video, poster, caption = "", albs } = item;
             const label = captionText(caption);
-            const gated = consentGateEnabled && !consentGranted && needsConsent(video);
+            const gated = !isEditor && consentGateEnabled && !consentGranted && needsConsent(video);
             const inlineSrc = playInline ? inlineSource(video) : null;
             const details = itemDetails(item, options, isEditor);
 
@@ -901,9 +915,18 @@ const VideoGallery = ({
       </div>
 
       {pendingVideo && (
-        <div className="vidgalblkConsentGate" role="dialog" aria-modal="true">
+        <div
+          className="vidgalblkConsentGate"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={`${id}-consent-text`}
+          onKeyDown={(e) => {
+            if ("Escape" === e.key) {
+              setPendingIndex(null);
+            }
+          }}>
           <div className="vidgalblkConsentGateBox">
-            <p>
+            <p id={`${id}-consent-text`}>
               {sprintf(
                 /* translators: %s: video provider name, e.g. YouTube. */
                 __(
@@ -917,6 +940,7 @@ const VideoGallery = ({
               <button
                 type="button"
                 className="vidgalblkConsentGateAccept"
+                autoFocus
                 onClick={acceptConsent}>
                 {__("Play Video", "video-gallery-block")}
               </button>

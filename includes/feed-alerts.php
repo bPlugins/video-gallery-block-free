@@ -82,6 +82,10 @@ function vidgalblk_feed_alert_record( $error, $url ) {
 	$issues = vidgalblk_feed_alerts();
 	$key    = 'site' === $codes[ $code ][0] ? $code : $code . '|' . $url;
 	$now    = time();
+	// The same trouble on the same link, seen again within minutes, is not written again.
+	if ( isset( $issues[ $key ]['links'][ $url ], $issues[ $key ]['last'] ) && $now - (int) $issues[ $key ]['last'] < 5 * MINUTE_IN_SECONDS ) {
+		return;
+	}
 	$issue  = $issues[ $key ] ?? array(
 		'code'  => $code,
 		'first' => $now,

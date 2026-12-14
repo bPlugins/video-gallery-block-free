@@ -218,7 +218,8 @@ function vidgalblk_cache_remote_thumbnail( $remote_url, $cache_key ) {
 	static $vidgalblk_caching_budget = 1;
 
 	if ( $vidgalblk_caching_budget < 1 ) {
-		return $remote_url;
+		// The larger YouTube sizes are missing for many videos; hqdefault always exists.
+		return preg_replace( '#/(maxres|sd)default\.jpg$#', '/hqdefault.jpg', $remote_url );
 	}
 
 	// A source that failed a minute ago is not worth trying again this second.
@@ -575,11 +576,30 @@ function vidgalblk_caption_tags() {
 }
 
 
+/**
+ * The drawn pictures the inserter patterns use: a data address, which
+ * esc_url() would strip. Only the plain, url-encoded form the patterns make.
+ */
+function vidgalblk_is_pattern_poster( $url ) {
+	return 1 === preg_match( '#^data:image/svg\+xml;charset=utf-8,[A-Za-z0-9%._~\'=/:\- ]{1,2000}$#', (string) $url );
+}
+
+
+/** An image address, already escaped for an attribute: a link, or one of the pattern pictures. */
+function vidgalblk_image_url( $url ) {
+	return vidgalblk_is_pattern_poster( $url ) ? esc_attr( $url ) : esc_url( $url );
+}
+
+
 function vidgalblk_clean_link( $url ) {
 	$url = trim( (string) $url );
 
 	if ( '' === $url ) {
 		return '';
+	}
+
+	if ( vidgalblk_is_pattern_poster( $url ) ) {
+		return $url;
 	}
 
 	if ( preg_match( '/\.(avif|bmp|gif|ico|jpe?g|png|svg|webp)(?:[?#]|$)/i', $url ) ) {

@@ -80,3 +80,25 @@ if ("loading" === document.readyState) {
 } else {
   mountGalleries();
 }
+
+/*
+ * Galleries that arrive after the page loaded (a popup, a tab, content loaded
+ * by script) are mounted too. A mounted gallery has no data-attributes left,
+ * so it is never mounted twice.
+ */
+if ("undefined" !== typeof MutationObserver) {
+  let queued = false;
+
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+
+    window.requestAnimationFrame(() => {
+      queued = false;
+
+      if (document.querySelector(".wp-block-vgb-video-gallery[data-attributes]")) {
+        mountGalleries();
+      }
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+}

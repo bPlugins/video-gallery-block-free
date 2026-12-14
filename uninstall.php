@@ -65,8 +65,19 @@ $vidgalblk_cached_attachment_ids = $wpdb->get_col(
 	"SELECT option_value FROM {$wpdb->options} WHERE option_name LIKE 'vidgalblk_cthumb_%'"
 );
 foreach ( $vidgalblk_cached_attachment_ids as $vidgalblk_attachment_id ) {
+	// The smaller copy made for narrow tiles is not an attachment of its own.
+	$vidgalblk_file = get_attached_file( (int) $vidgalblk_attachment_id );
+	if ( $vidgalblk_file ) {
+		$vidgalblk_small = preg_replace( '#\.(jpe?g|png|webp)$#i', '-640w.$1', $vidgalblk_file );
+		if ( $vidgalblk_small !== $vidgalblk_file && is_file( $vidgalblk_small ) ) {
+			wp_delete_file( $vidgalblk_small );
+		}
+	}
 	wp_delete_attachment( (int) $vidgalblk_attachment_id, true );
 }
+
+// Feed refreshes still waiting to run (a silent deactivation skips the usual clean up).
+wp_unschedule_hook( 'vidgalblk_refresh_feed' );
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API deletes options by prefix, and uninstall runs once.
 $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'vidgalblk_cthumb_%'" );
 

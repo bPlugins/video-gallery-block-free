@@ -12,16 +12,22 @@ const FrontShortCode = ({ postType, shortCode, currentPostType }) => {
 		const input = inputRef.current;
 		if (input) {
 			input.select();
-			navigator.clipboard.writeText(shortCode).then(() => {
+			const done = () => {
 				if (tooltip.current) {
-					tooltip.current.innerHTML = __('Copied Successfully!', 'video-gallery-block');
+					tooltip.current.textContent = __('Copied Successfully!', 'video-gallery-block');
 					setTimeout(() => {
 						if (tooltip.current) {
-							tooltip.current.innerHTML = __('Copy To Clipboard', 'video-gallery-block');
+							tooltip.current.textContent = __('Copy To Clipboard', 'video-gallery-block');
 						}
 					}, 1500);
 				}
-			});
+			};
+			// The clipboard API needs https; a site on plain http copies the selected text instead.
+			if (navigator.clipboard?.writeText) {
+				navigator.clipboard.writeText(shortCode).then(done, () => {});
+			} else if (document.execCommand("copy")) {
+				done();
+			}
 		}
 	}
 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T10:27:49+00:00\n"
+"POT-Creation-Date: 2026-12-14T02:30:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -858,7 +858,7 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: includes/upload-dates.php:64
+#: includes/upload-dates.php:73
 msgid "Too many requests. Please wait a little and try again."
 msgstr ""
 
@@ -955,15 +955,15 @@ msgstr ""
 msgid "We could not find that channel. Open it on YouTube and copy the link from the address bar."
 msgstr ""
 
-#: includes/youtube-feed.php:356
+#: includes/youtube-feed.php:379
 msgid "Too many new links in a short time. Please wait a little and try again."
 msgstr ""
 
-#: includes/youtube-feed.php:361
+#: includes/youtube-feed.php:384
 msgid "This feed loads on the next page view."
 msgstr ""
 
-#: includes/youtube-feed.php:530
+#: includes/youtube-feed.php:557
 msgid "Too many refreshes. Please wait a little and try again."
 msgstr ""
 

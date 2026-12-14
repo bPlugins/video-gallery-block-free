@@ -130,9 +130,14 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
         }
 
 		public function enqueueBlockEditorAssets(){
+			// Both addresses lead to the Help & Demos page, which only administrators can open.
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
 			wp_add_inline_script( 'vgb-video-gallery-editor-script', sprintf(
-				'const vidgalblkpricingurl = %s;',
-				wp_json_encode( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#pricing' ) )
+				'const vidgalblkpricingurl = %1$s; const vidgalblkAiSettingsUrl = %2$s;',
+				wp_json_encode( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#pricing' ) ),
+				wp_json_encode( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#/ai' ) )
 			), 'before' );
 		}
 

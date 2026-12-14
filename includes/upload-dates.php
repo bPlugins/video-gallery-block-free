@@ -59,6 +59,15 @@ function vidgalblk_upload_dates_source( $url ) {
 	return $id ? array( 'file', (int) $id ) : null;
 }
 
+/**
+ * Dates found so far, "provider:id" => array( date, expiry ), in one option that does not autoload.
+ * Only dates the provider returned are kept, so a request cannot make rows.
+ */
+function vidgalblk_upload_dates_store() {
+	$store = get_option( 'vidgalblk_upload_dates', array() );
+	return is_array( $store ) ? $store : array();
+}
+
 function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
 	if ( vidgalblk_throttled( 'upload_dates', 120 ) ) {
 		return new WP_Error( 'vidgalblk_rate', __( 'Too many requests. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
@@ -66,6 +75,7 @@ function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
 	$urls  = array_slice( array_values( (array) $request->get_param( 'urls' ) ), 0, 50 );
 	$out   = array();
 	$fresh = array(); // index => source still to look up.
+	$store = vidgalblk_upload_dates_store();
 
 	foreach ( $urls as $i => $url ) {
 		$out[ $i ] = '';
@@ -78,7 +88,10 @@ function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
 			$out[ $i ] = $time ? gmdate( 'c', (int) $time ) : '';
 			continue;
 		}
-		$cached = get_transient( 'vidgalblk_up_' . $source[0] . '_' . $source[1] );
+		$key    = $source[0] . ':' . $source[1];
+		$stored = $store[ $key ] ?? null;
+		// The older per-video transient is still read until it expires.
+		$cached = ( is_array( $stored ) && $stored[1] > time() ) ? $stored[0] : get_transient( 'vidgalblk_up_' . $source[0] . '_' . $source[1] );
 		if ( false !== $cached ) {
 			$out[ $i ] = (string) $cached;
 		} else {
@@ -127,10 +140,28 @@ function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
 		}
 
 		foreach ( $fresh as $i => $source ) {
-			$date      = $found[ $source[0] . ':' . $source[1] ] ?? '';
-			$out[ $i ] = $date;
-			// A date never changes: kept a week. A miss only briefly, so a key added later is noticed.
-			set_transient( 'vidgalblk_up_' . $source[0] . '_' . $source[1], $date, '' !== $date ? WEEK_IN_SECONDS : 15 * MINUTE_IN_SECONDS );
+			$out[ $i ] = $found[ $source[0] . ':' . $source[1] ] ?? '';
+		}
+
+		// A date never changes: kept a week. Misses are not kept, so a key added later is noticed.
+		if ( $found ) {
+			$now = time();
+			foreach ( $found as $key => $date ) {
+				$store[ $key ] = array( $date, $now + WEEK_IN_SECONDS );
+			}
+			$store = array_filter(
+				$store,
+				static function ( $entry ) use ( $now ) {
+					return is_array( $entry ) && isset( $entry[1] ) && $entry[1] > $now;
+				}
+			);
+			uasort(
+				$store,
+				static function ( $a, $b ) {
+					return $b[1] <=> $a[1];
+				}
+			);
+			update_option( 'vidgalblk_upload_dates', array_slice( $store, 0, 2000, true ), false );
 		}
 	}
 

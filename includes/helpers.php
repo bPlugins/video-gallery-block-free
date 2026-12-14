@@ -15,6 +15,14 @@ add_action(
 );
 
 
+/**
+ * Who may use the routes that spend a remote quota (YouTube key, AI provider).
+ * Author and up by default; Contributors can still edit galleries.
+ */
+function vidgalblk_can_use_remote() {
+	return current_user_can( apply_filters( 'vidgalblk_remote_capability', 'publish_posts' ) );
+}
+
 function vidgalblk_youtube_id( $url ) {
 	if ( ! is_string( $url ) || '' === $url ) {
 		return '';
@@ -398,8 +406,13 @@ function vidgalblk_thumbnail_url( $video ) {
 	}
 
 	if ( $vimeo_id ) {
-		$vimeo_thumb = '' !== $poster ? $poster : vidgalblk_vimeo_thumbnail( $vimeo_id );
-		return vidgalblk_cache_remote_thumbnail( $vimeo_thumb, 'vimeo_' . $vimeo_id );
+		// A poster typed into the gallery is cached under its own key. Sharing the
+		// video's key would let one gallery's picture show up in every other gallery
+		// that uses the same video.
+		if ( '' !== $poster ) {
+			return vidgalblk_cache_remote_thumbnail( $poster, 'vimeo_' . $vimeo_id . '_' . substr( md5( $poster ), 0, 8 ) );
+		}
+		return vidgalblk_cache_remote_thumbnail( vidgalblk_vimeo_thumbnail( $vimeo_id ), 'vimeo_' . $vimeo_id );
 	}
 
 	return $poster;
@@ -427,7 +440,7 @@ if ( ! defined( 'VIDGALBLK_THUMB_SMALL' ) ) {
 
 
 function vidgalblk_cached_thumbnail_pattern() {
-	return '#^(?:[\w/.-]+/)?(?:yt_(?:maxresdefault|sddefault)_[\w-]{11}|vimeo_\d+)\.(?:jpe?g|png|webp)$#i';
+	return '#^(?:[\w/.-]+/)?(?:yt_(?:maxresdefault|sddefault)_[\w-]{11}|vimeo_\d+(?:_[0-9a-f]{8})?)\.(?:jpe?g|png|webp)$#i';
 }
 
 
@@ -568,7 +581,7 @@ add_filter( 'wp_content_img_tag', 'vidgalblk_keep_thumbnail_sizes', 20 );
 function vidgalblk_delete_small_thumbnail( $post_id ) {
 	$file = get_attached_file( $post_id );
 
-	if ( $file && preg_match( '#(?:yt_(?:maxresdefault|sddefault)_[\w-]{11}|vimeo_\d+)\.(?:jpe?g|png|webp)$#i', $file ) ) {
+	if ( $file && preg_match( '#(?:yt_(?:maxresdefault|sddefault)_[\w-]{11}|vimeo_\d+(?:_[0-9a-f]{8})?)\.(?:jpe?g|png|webp)$#i', $file ) ) {
 		wp_delete_file( vidgalblk_small_thumbnail_path( $file ) );
 	}
 }

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T03:22:30+00:00\n"
+"POT-Creation-Date: 2026-12-14T05:02:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -272,114 +272,114 @@ msgstr ""
 msgid "YouTube / Vimeo channel or playlist"
 msgstr ""
 
-#: includes/ai-assistant.php:554
+#: includes/ai-assistant.php:559
 msgid "Text generation with Mistral AI models."
 msgstr ""
 
-#: includes/ai-assistant.php:555
+#: includes/ai-assistant.php:560
 msgid "Models from many providers through one Vercel API key."
 msgstr ""
 
-#: includes/ai-assistant.php:556
+#: includes/ai-assistant.php:561
 msgid "Text generation with DeepSeek models."
 msgstr ""
 
-#: includes/ai-assistant.php:557
+#: includes/ai-assistant.php:562
 msgid "Models from many providers through one OpenRouter key."
 msgstr ""
 
-#: includes/ai-assistant.php:612
-#: includes/ai-assistant.php:664
-#: includes/ai-assistant.php:728
+#: includes/ai-assistant.php:617
+#: includes/ai-assistant.php:669
+#: includes/ai-assistant.php:733
 msgid "Too many AI requests in a short time. Please wait a few minutes and try again."
 msgstr ""
 
-#: includes/ai-assistant.php:625
+#: includes/ai-assistant.php:630
 #: build/blocks/video-gallery-block/index.js
 msgid "Connected. AI is working."
 msgstr ""
 
-#: includes/ai-assistant.php:655
+#: includes/ai-assistant.php:660
 msgid "Write what you would like the gallery to look like."
 msgstr ""
 
-#: includes/ai-assistant.php:670
+#: includes/ai-assistant.php:675
 msgid "This block has no settings the AI can change."
 msgstr ""
 
-#: includes/ai-assistant.php:682
+#: includes/ai-assistant.php:687
 msgid "The AI answered in a way we could not use. Please try again, or word the request a little differently."
 msgstr ""
 
-#: includes/ai-assistant.php:781
+#: includes/ai-assistant.php:786
 msgid "Every video already has a title."
 msgstr ""
 
-#: includes/ai-assistant.php:829
-#: includes/ai-assistant.php:945
+#: includes/ai-assistant.php:834
+#: includes/ai-assistant.php:950
 msgid "The AI answered in a way we could not use. Please try again."
 msgstr ""
 
-#: includes/ai-assistant.php:869
+#: includes/ai-assistant.php:874
 msgid "Add titles to at least 4 videos first, so there is something to sort."
 msgstr ""
 
-#: includes/ai-assistant.php:1037
+#: includes/ai-assistant.php:1042
 msgid "AI needs WordPress 7.0 or newer."
 msgstr ""
 
-#: includes/ai-assistant.php:1039
+#: includes/ai-assistant.php:1044
 msgid "AI is switched off on this site."
 msgstr ""
 
-#: includes/ai-assistant.php:1041
-#: includes/ai-assistant.php:1193
+#: includes/ai-assistant.php:1046
+#: includes/ai-assistant.php:1198
 msgid "Your AI connector is waiting for approval. Approve it under Tools, Connector Approvals, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1043
+#: includes/ai-assistant.php:1048
 msgid "We could not reach your AI provider right now. Check the key under Settings, Connectors, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1045
+#: includes/ai-assistant.php:1050
 msgid "AI is not set up yet. Connect an AI provider under Settings, Connectors."
 msgstr ""
 
-#: includes/ai-assistant.php:1104
-#: includes/ai-assistant.php:1232
+#: includes/ai-assistant.php:1109
+#: includes/ai-assistant.php:1237
 msgid "The AI could not answer right now. Please try again in a moment."
 msgstr ""
 
-#: includes/ai-assistant.php:1201
+#: includes/ai-assistant.php:1206
 msgid "The AI provider took too long to answer. Please try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1209
+#: includes/ai-assistant.php:1214
 msgid "The AI provider is busy right now. Please try again in a moment."
 msgstr ""
 
 #. translators: %s: AI provider name, for example Google
-#: includes/ai-assistant.php:1220
+#: includes/ai-assistant.php:1225
 msgid "%s says its usage limit has been reached. Free keys allow very few requests: wait a few minutes, or turn on billing for the key, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1221
+#: includes/ai-assistant.php:1226
 msgid "The AI provider says its usage limit has been reached. Wait a few minutes, or check the plan or billing with your provider, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1228
+#: includes/ai-assistant.php:1233
 msgid "The AI provider did not accept the saved key. Check it under Settings, Connectors."
 msgstr ""
 
-#: includes/ai-assistant.php:1464
+#: includes/ai-assistant.php:1469
 msgid "On"
 msgstr ""
 
-#: includes/ai-assistant.php:1464
+#: includes/ai-assistant.php:1469
 msgid "Off"
 msgstr ""
 
-#: includes/ai-assistant.php:1470
+#: includes/ai-assistant.php:1475
 #: build/blocks/video-gallery-block/index.js
 msgid "None"
 msgstr ""
@@ -469,7 +469,7 @@ msgid "Email me about feed problems"
 msgstr ""
 
 #. translators: %s: a number of years.
-#: includes/helpers.php:830
+#: includes/helpers.php:843
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s year ago"
 msgid_plural "%s years ago"
@@ -477,7 +477,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of months.
-#: includes/helpers.php:832
+#: includes/helpers.php:845
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s month ago"
 msgid_plural "%s months ago"
@@ -485,7 +485,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of weeks.
-#: includes/helpers.php:834
+#: includes/helpers.php:847
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
@@ -493,7 +493,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of days.
-#: includes/helpers.php:836
+#: includes/helpers.php:849
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s day ago"
 msgid_plural "%s days ago"
@@ -501,7 +501,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of hours.
-#: includes/helpers.php:838
+#: includes/helpers.php:851
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s hour ago"
 msgid_plural "%s hours ago"
@@ -509,14 +509,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of minutes.
-#: includes/helpers.php:840
+#: includes/helpers.php:853
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s minute ago"
 msgid_plural "%s minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/helpers.php:848
+#: includes/helpers.php:861
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Just now"
 msgstr ""
@@ -1735,6 +1735,22 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Fix:</strong> Two visitors opening a page with new videos at the same moment no longer save the same thumbnail twice."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The YouTube feed and the AI helper are now for Authors and above, so a Contributor can no longer use up the site's YouTube key or AI provider. Developers can change this with the vidgalblk_remote_capability filter."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> A poster typed in for a Vimeo video is no longer reused by other galleries that use the same video."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Deleting the plugin on a multisite network now cleans every site that turned on Delete data on uninstall, not only the main one."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> A link that is not a video now shows a short message with an Open in a new tab link, instead of a blank lightbox."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -3485,6 +3501,10 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Open in a new tab"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "This link cannot be played here."
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js

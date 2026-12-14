@@ -149,12 +149,22 @@ export const openLightbox = (items, options = {}) => {
     note.className = "vgbLightboxFallback";
     const text = document.createElement("p");
     text.textContent = labels().cannotPlay;
-    const link = document.createElement("a");
-    link.href = item.href;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = labels().openInTab;
-    note.append(text, link);
+    note.append(text);
+    // Only a web address becomes a link, so a javascript: or data: value is never offered.
+    let url = null;
+    try {
+      url = new URL(item.href, window.location.href);
+    } catch (e) {
+      url = null;
+    }
+    if (url && /^https?:$/.test(url.protocol)) {
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = labels().openInTab;
+      note.append(link);
+    }
     box.replaceChildren(note);
   };
 

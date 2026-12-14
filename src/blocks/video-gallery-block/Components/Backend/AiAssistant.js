@@ -18,10 +18,6 @@ import {
  * Nothing changes until Apply.
  */
 
-// A sparkle by the panel title: the one panel that is AI, easy to find among the
-// settings. Violet into the panel blue -- the colors people know from other AI
-// tools -- so it reads as "AI" at a glance. Inline style, so the sidebar grey
-// never paints over it.
 const aiIcon = (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
     <defs>
@@ -71,9 +67,6 @@ const pick = (attributes) => {
 
 const unique = (list) => Array.from(new Set(list));
 
-// One shared look at the AI's state for every gallery block on the page. Only
-// "ready" is remembered: anything else is asked again, so setting AI up in
-// another tab is noticed without reloading the editor.
 let statusRequest = null;
 export const loadStatus = (force = false) => {
   if (force || !statusRequest) {

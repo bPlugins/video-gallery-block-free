@@ -228,7 +228,54 @@ function vidgalblk_cache_remote_thumbnail( $remote_url, $cache_key ) {
 		return $remote_url;
 	}
 
+	// Another page view already downloading this picture: show the remote one this time.
+	$lock = 'vidgalblk_clock_' . $cache_key;
+	if ( ! vidgalblk_take_lock( $lock ) ) {
+		return $remote_url;
+	}
+
 	$vidgalblk_caching_budget--;
+
+	try {
+		return vidgalblk_save_remote_thumbnail( $remote_url, $cache_key );
+	} finally {
+		vidgalblk_release_lock( $lock );
+	}
+}
+
+/**
+ * A short lock on a name, taken in one insert so two requests cannot both get it.
+ * A lock older than a minute belongs to a request that died, and is taken over.
+ */
+function vidgalblk_take_lock( $name ) {
+	global $wpdb;
+	$now = time();
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one insert is the lock.
+	if ( $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %d, 'no')", $name, $now ) ) ) {
+		return true;
+	}
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- reads the lock row.
+	$held = (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) );
+	if ( $now - $held < MINUTE_IN_SECONDS ) {
+		return false;
+	}
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- takes over the old lock row.
+	return (bool) $wpdb->update( $wpdb->options, array( 'option_value' => $now ), array( 'option_name' => $name ) );
+}
+
+function vidgalblk_release_lock( $name ) {
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- removes the lock row.
+	$wpdb->delete( $wpdb->options, array( 'option_name' => $name ) );
+}
+
+/** Downloads a remote picture into the Media Library, small copy included. Returns its URL, or the remote one if it cannot. */
+function vidgalblk_save_remote_thumbnail( $remote_url, $cache_key ) {
+	$option_name = 'vidgalblk_cthumb_' . $cache_key;
+	$miss_key    = 'vidgalblk_cmiss_' . $cache_key;
 
 	if ( ! function_exists( 'download_url' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/file.php';

@@ -145,7 +145,10 @@ function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
 
 		// A date never changes: kept a week. Misses are not kept, so a key added later is noticed.
 		if ( $found ) {
-			$now = time();
+			// Another request may have saved dates meanwhile; read the option again so they are kept.
+			wp_cache_delete( 'vidgalblk_upload_dates', 'options' );
+			$store = vidgalblk_upload_dates_store();
+			$now   = time();
 			foreach ( $found as $key => $date ) {
 				$store[ $key ] = array( $date, $now + WEEK_IN_SECONDS );
 			}

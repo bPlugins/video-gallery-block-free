@@ -1052,17 +1052,13 @@ export const welcomeInfo = (adminUrl = "") => ({
   ],
 });
 
-export const proDemosUrl = "https://bblockswp.com/demo/video-gallery-block-all-demos/";
-
 // Each card is a plain link that opens the demo in a new tab.
 export const demoInfo = {
-  demos: blocks
-    .filter((block) => !block.isPremium)
-    .map((block) => ({
-      icon: block.icon,
-      title: block.title,
-      url: block.demo,
-    })),
+  demos: blocks.map((block) => ({
+    icon: block.icon,
+    title: block.isPremium ? `${block.title} (Pro)` : block.title,
+    url: block.demo,
+  })),
 };
 
 export const pricingInfo = {

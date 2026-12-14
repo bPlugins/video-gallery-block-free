@@ -15,8 +15,11 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 /**
  * Cleans one site: the plugin's data goes only where that site opted in.
+ *
+ * A closure, not a named function, because deleting two copies of the plugin in
+ * one go loads this file twice.
  */
-function vidgalblk_uninstall_site() {
+$vidgalblk_uninstall_site = function () {
 	// Internal flags, not user data, so they go even without the opt-in.
 	delete_option( 'vidgalblk_sdk_entry_cleaned' );
 	delete_option( 'vidgalblk_pro_seen' );
@@ -103,15 +106,15 @@ function vidgalblk_uninstall_site() {
 	// 5. Delete every cache the plugin keeps (feeds, thumbnails, upload dates, AI and rate limits): transients and their timeouts.
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API deletes options by prefix, and uninstall runs once.
 	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_vidgalblk\_%' OR option_name LIKE '\_transient\_timeout\_vidgalblk\_%'" );
-}
+};
 
 // On a network, every site is cleaned, not only the one WordPress runs this on.
 if ( is_multisite() ) {
 	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $vidgalblk_site_id ) {
 		switch_to_blog( $vidgalblk_site_id );
-		vidgalblk_uninstall_site();
+		$vidgalblk_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	vidgalblk_uninstall_site();
+	$vidgalblk_uninstall_site();
 }

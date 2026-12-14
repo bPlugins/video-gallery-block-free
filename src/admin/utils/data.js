@@ -864,10 +864,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "new",
       list: [
         __(
-          "<strong>New:</strong> Added 23 new premium blocks including Video Shorts Reel, Video Showcase Wall, Video Curriculum Accordion, Video Hotspot Scene, Video Tabs Gallery, Video Scrollytelling Showcase, Video Timeline Gallery, Video Bento Grid, Video Comparison Gallery, Video Justified Gallery, Video Expanding Panels, Video Wall with Floating Player (PiP), Video Swipe Deck, Video Marquee Wall, Video Flip Cards Gallery, Video Map Gallery, Video Stories, Video Podcast Episodes, Video Property Tour Gallery, Video Workout Planner, Video Wedding Story Gallery, Video Menu Showcase, and Video Feature Tour.",
-          "video-gallery-block",
-        ),
-        __(
           "<strong>New:</strong> Introduced a redesigned admin dashboard with an improved user experience.",
           "video-gallery-block",
         ),

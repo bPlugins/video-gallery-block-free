@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { __, sprintf, _n } from "@wordpress/i18n";
 import { Button, TextareaControl, Notice, Spinner } from "@wordpress/components";
 import { MediaUpload, MediaUploadCheck } from "@wordpress/block-editor";
@@ -71,6 +71,10 @@ const isShort = (url) => /youtube\.com\/shorts\//i.test(url);
 
 const BulkImport = ({ attributes, setAttributes, setActiveIndex }) => {
   const { videos = [], aspectRatio } = attributes;
+
+  // The import takes a while; what the person added or removed meanwhile must stay.
+  const latestVideos = useRef(videos);
+  latestVideos.current = videos;
 
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -157,20 +161,21 @@ const BulkImport = ({ attributes, setAttributes, setActiveIndex }) => {
     const postered = added.filter((item) => item.poster).length;
     const shorts = urls.filter(isShort).length;
 
-    const next = { videos: [...videos, ...added] };
+    const before = latestVideos.current;
+    const next = { videos: [...before, ...added] };
 
     /*
      * All of them vertical, into a gallery that had nothing in it and no shape
      * chosen yet: the 9:16 shape is what the person meant. Anything less
      * clear-cut is left for them to set, rather than guessed at.
      */
-    const adoptShortsRatio = !videos.length && !aspectRatio && shorts === urls.length;
+    const adoptShortsRatio = !before.length && !aspectRatio && shorts === urls.length;
     if (adoptShortsRatio) {
       next.aspectRatio = "9/16";
     }
 
     setAttributes(next);
-    setActiveIndex && setActiveIndex(videos.length);
+    setActiveIndex && setActiveIndex(before.length);
     setText("");
     setBusy(false);
 

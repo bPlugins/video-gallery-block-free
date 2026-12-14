@@ -105,7 +105,8 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
         }
 
         public function maybeRedirectAfterActivation() {
-            if ( ! get_option( 'vidgalblk_activation_redirect', false ) ) {
+            // Only an administrator can open the page, so only one uses up the redirect.
+            if ( ! current_user_can( 'manage_options' ) || ! get_option( 'vidgalblk_activation_redirect', false ) ) {
                 return;
             }
 

@@ -379,8 +379,14 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages
 		return new WP_Error( 'vidgalblk_rate', __( 'Too many new links in a short time. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
 	}
 
-	// A page with many new feeds loads two of them per view; the rest come on later views.
-	if ( ! $editor && ! $force && ! vidgalblk_render_budget( 'feed', 2 ) ) {
+	// A page with many new feeds loads two of them per view, and a long list
+	// is never read inside a visitor's request; the cron job gets the rest.
+	if ( ! $editor && ! $force && ( $pages > 4 || ! vidgalblk_render_budget( 'feed', 2 ) ) ) {
+		$link = is_wp_error( $parsed ) ? '' : vidgalblk_feed_canonical_link( $parsed );
+		$args = array( $link, $shorts, $refresh, $pages );
+		if ( '' !== $link && ! $failed && ! wp_next_scheduled( 'vidgalblk_refresh_feed', $args ) ) {
+			wp_schedule_single_event( time(), 'vidgalblk_refresh_feed', $args );
+		}
 		return new WP_Error( 'vidgalblk_feed_later', __( 'This feed loads on the next page view.', 'video-gallery-block' ) );
 	}
 
@@ -504,6 +510,10 @@ function vidgalblk_feed_videos_for_block( $attributes ) {
 	);
 
 	if ( is_wp_error( $result ) ) {
+		// An empty gallery must not be kept by a page cache.
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
 		return array();
 	}
 

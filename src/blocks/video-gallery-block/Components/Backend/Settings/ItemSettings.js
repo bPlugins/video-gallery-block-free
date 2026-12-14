@@ -1,4 +1,5 @@
 import { __ } from "@wordpress/i18n";
+import { useRef } from "react";
 import { TextControl, CheckboxControl } from "@wordpress/components";
 import { produce } from "immer";
 
@@ -30,6 +31,10 @@ const ItemSettings = ({
   const { video = "", poster = "", caption = "", albs = [] } = items?.[index] || {};
   const albums = attributes.albums || [];
 
+  // The list as it is when the provider answers, not as it was when the link was typed.
+  const latest = useRef(attributes);
+  latest.current = attributes;
+
   const updateVideo = async (property, val) => {
     const newVideos = produce(attributes[arrKey], (draft) => {
       draft[index][property] = val;
@@ -56,11 +61,17 @@ const ItemSettings = ({
       return;
     }
 
-    const withMeta = produce(newVideos, (draft) => {
-      if (meta.title && !caption) {
+    // Only fill an empty field of the same row, and only if the link is still the one asked about.
+    const current = latest.current[arrKey];
+    if (current?.[index]?.video !== val) {
+      return;
+    }
+
+    const withMeta = produce(current, (draft) => {
+      if (meta.title && !draft[index].caption) {
         draft[index].caption = meta.title;
       }
-      if (meta.thumbnail && !poster) {
+      if (meta.thumbnail && !draft[index].poster) {
         draft[index].poster = meta.thumbnail;
       }
     });

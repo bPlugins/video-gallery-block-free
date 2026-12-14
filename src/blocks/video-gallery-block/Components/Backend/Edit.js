@@ -263,11 +263,10 @@ const Edit = (props) => {
   );
 };
 export default withSelect((select) => {
-  const { getCurrentPostId, getCurrentPostType } = select("core/editor");
+  // Not every editor screen has a post (the widgets editor has none).
+  const editor = select("core/editor");
   return {
-    currentPostId:
-      getCurrentPostId() || select("core").getEditedPostAttribute("id"),
-    currentPostType:
-      getCurrentPostType() || select("core").getEditedPostAttribute("type"),
+    currentPostId: editor?.getCurrentPostId?.() || null,
+    currentPostType: editor?.getCurrentPostType?.() || null,
   };
 })(Edit);

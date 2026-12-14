@@ -600,7 +600,7 @@ add_action(
 					if ( $request['allModes'] && ! empty( $result['shortsApplied'] ) ) {
 						$modes = array();
 						foreach ( array( 'all', 'hide', 'only' ) as $mode ) {
-							$list           = $mode === $request['shorts'] ? $result : vidgalblk_feed_get( $request['url'], $mode, $request['refresh'], false, $request['pages'] );
+							$list           = $mode === $request['shorts'] ? $result : vidgalblk_feed_get( $request['url'], $mode, $request['refresh'], false, $request['pages'], true );
 							$modes[ $mode ] = is_wp_error( $list ) ? null : $list['videos'];
 						}
 						$result['modes'] = $modes;

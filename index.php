@@ -46,7 +46,7 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
                 basename(VIDGALBLK_DIR_PATH)
             )
             : __('Video Gallery Block was not activated because Video Gallery Pro is active and already includes all of its features.', 'video-gallery-block');
-        echo '<div class="notice notice-warning"><p>' . esc_html($message) . '</p></div>';
+        echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html($message) . '</p></div>';
     });
 } else {
     define('VIDGALBLK_PLUGIN_VERSION', '1.8.3');

@@ -103,8 +103,6 @@ Older Video Gallery Block releases. The newer ones are in readme.txt.
 
 = 1.1.1 - 12 Aug 2025 =
 * Fixed minor issues.
-* Added 8 new block styles.
-* Added new shortcode styles.
 * Added new dashboard.
 
 = 1.1.0 - 30 Jan 2025 =

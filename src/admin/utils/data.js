@@ -912,14 +912,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "update",
       list: [
         __("<strong>Fix:</strong> Fixed minor issues.", "video-gallery-block"),
-        __(
-          "<strong>New:</strong> Added 8 new block styles.",
-          "video-gallery-block",
-        ),
-        __(
-          "<strong>New:</strong> Added new shortcode styles.",
-          "video-gallery-block",
-        ),
         __("<strong>New:</strong> Added new dashboard.", "video-gallery-block"),
       ],
     },
@@ -1062,11 +1054,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 
 // Each card is a plain link that opens the demo in a new tab.
 export const demoInfo = {
-  demos: blocks.map((block) => ({
-    icon: block.icon,
-    title: block.title,
-    url: block.demo,
-  })),
+  demos: blocks
+    .filter((block) => !block.isPremium)
+    .map((block) => ({
+      icon: block.icon,
+      title: block.title,
+      url: block.demo,
+    })),
 };
 
 export const pricingInfo = {

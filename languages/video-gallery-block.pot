@@ -968,12 +968,16 @@ msgid "Too many refreshes. Please wait a little and try again."
 msgstr ""
 
 #. translators: 1: folder of the copy that was turned off, 2: folder of the copy that stays active.
-#: index.php:44
+#: index.php:58
 msgid "Two copies of Video Gallery Block were active, so the copy in the \"%1$s\" folder was turned off. The copy in \"%2$s\" stays active. Delete the copy you do not use."
 msgstr ""
 
-#: index.php:48
+#: index.php:63
 msgid "Video Gallery Block was not activated because Video Gallery Pro is active and already includes all of its features."
+msgstr ""
+
+#: index.php:65
+msgid "Video Gallery Block was turned off because Video Gallery Pro is active and already includes all of its features."
 msgstr ""
 
 #. translators: %d: video number within the gallery.

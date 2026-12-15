@@ -28,24 +28,42 @@ if (!function_exists('vidgalblk_has_pro')) {
 $vidgalblk_other_copy = defined('VIDGALBLK_DIR_PATH');
 
 if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
-    add_action('admin_init', function () {
-        unset($_GET['activate']);
+    // Switched on a moment ago: remember it, so the page after WordPress's redirect can say so.
+    add_action('activated_plugin', function ($plugin) {
+        if (plugin_basename(__FILE__) === $plugin) {
+            set_transient('vidgalblk_just_activated', 1, MINUTE_IN_SECONDS);
+        }
+    });
+
+    $vidgalblk_just_activated = false;
+    add_action('admin_init', function () use (&$vidgalblk_just_activated) {
+        // Only then would WordPress say "Plugin activated." for a plugin that switches itself off.
+        // When Pro was the one just activated, that message is true and stays.
+        if (get_transient('vidgalblk_just_activated')) {
+            delete_transient('vidgalblk_just_activated');
+            $vidgalblk_just_activated = true;
+            unset($_GET['activate']);
+        }
         deactivate_plugins(plugin_basename(__FILE__), true);
     });
 
-    // Says why the plugin did not stay active. Shown once, on the request that switches it off.
-    add_action('admin_notices', function () use ($vidgalblk_other_copy) {
+    // Says why the plugin is not active. Shown once, on the request that switches it off.
+    add_action('admin_notices', function () use ($vidgalblk_other_copy, &$vidgalblk_just_activated) {
         if (!current_user_can('activate_plugins')) {
             return;
         }
-        $message = $vidgalblk_other_copy
-            ? sprintf(
+        if ($vidgalblk_other_copy) {
+            $message = sprintf(
                 /* translators: 1: folder of the copy that was turned off, 2: folder of the copy that stays active. */
                 __('Two copies of Video Gallery Block were active, so the copy in the "%1$s" folder was turned off. The copy in "%2$s" stays active. Delete the copy you do not use.', 'video-gallery-block'),
                 dirname(plugin_basename(__FILE__)),
                 basename(VIDGALBLK_DIR_PATH)
-            )
-            : __('Video Gallery Block was not activated because Video Gallery Pro is active and already includes all of its features.', 'video-gallery-block');
+            );
+        } elseif ($vidgalblk_just_activated) {
+            $message = __('Video Gallery Block was not activated because Video Gallery Pro is active and already includes all of its features.', 'video-gallery-block');
+        } else {
+            $message = __('Video Gallery Block was turned off because Video Gallery Pro is active and already includes all of its features.', 'video-gallery-block');
+        }
         echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html($message) . '</p></div>';
     });
 } else {

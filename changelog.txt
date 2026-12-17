@@ -1,6 +1,85 @@
 == Changelog ==
 
-Older Video Gallery Block releases. The newer ones are in readme.txt.
+Full change list of every Video Gallery Block release. The readme.txt shows only the latest.
+
+= 1.8.3 - 13 December 2026 =
+* Security: Block style values that could break out of their CSS rule are now ignored.
+* Fix: The dashboard no longer loads anything from other sites. Pricing and the feature comparison come from the plugin itself.
+* Fix: AI Setup no longer installs or turns on plugins for you. It links to the Plugins screen, where you install or turn on the AI provider yourself.
+* Fix: Demo cards on the dashboard are plain links. Each one opens the demo in a new tab.
+* Update: The Pro list and the feature comparison show only what Pro adds. Video sources, the lightbox, responsive columns, channel feeds, typography, the consent option and video SEO markup are now listed under Free.
+* Update: New shortcode name `[vidgalblk_video_gallery]`. The old `[video_gallery]` keeps working, so nothing on your pages changes.
+* Update: Removed the Our Plugins tab from the dashboard. Old links to it open the Welcome tab.
+* Update: Removed the Check Pro Version button from the block toolbar. Pro details are still on the Pricing tab of the dashboard.
+* Update: The lightbox library, PeekBox, is updated to 1.1.1. The lightbox keeps the same buttons, thumbnails, share box and slideshow.
+* Fix: On phones, the lightbox player hides rewind, forward and the volume slider, so the progress bar has room. Mute and full screen stay.
+* Fix: Clicking a shortcode in the galleries list now copies the whole shortcode.
+* Fix: The video player files now load under this plugin's own name, so another plugin's copy of Plyr cannot replace them.
+* Update: Tested up to WordPress 7.2.
+* Improvement: The lightbox thumbnail strip now uses the gallery's own thumbnails, the copies saved on your site.
+* Improvement: Plainer upgrade text in the block sidebar and on the Help & Demos page.
+* Security: Only administrators see the first and last characters of the saved YouTube API key.
+* Fix: Thumbnails of videos added by link, by Bulk Import or by drag and drop, and of Vimeo feeds, are now saved to your site too, like the rest. A poster you chose yourself is used as before.
+* Fix: When "Delete data on uninstall" is on, deleting the free plugin now also finds Video Gallery Pro in a renamed folder and keeps its galleries.
+* Improvement: Gallery pages load one script file less (about 110 KB), since the player is already part of the block script.
+* Fix: Activating the free plugin while Video Gallery Pro is active now shows a notice explaining why it was not activated.
+* Fix: Searching for a video with AI no longer stops with an error on servers without the PHP mbstring extension.
+* Fix: "Delete data on uninstall" now also removes the feed alert settings, the chosen AI provider, each user's hidden-alert choice and every cached item. Deactivating the plugin also clears its pending feed refreshes.
+* Fix: With "Delete data on uninstall" on, deleting the free plugin now keeps all galleries and settings when a second copy of it is installed in another folder.
+* Improvement: The translation template now includes the dashboard and settings texts, so all of them can be translated.
+* Fix: Texts that change with a number, like "3 videos added" in the editor or the demo and site counts on the dashboard, can now be translated too.
+* Fix: The Help & Demos page now opens on WordPress 6.5 and other versions that do not load the data script there on their own.
+* Fix: The free plugin now also steps aside for Video Gallery Pro installed under a different folder name, instead of running next to it.
+* Fix: A YouTube or Vimeo feed that fails to load is tried again after 10 minutes instead of on every page view, and the same channel link with extra text at the end no longer asks YouTube again each time.
+* Fix: Pasting many single video links in a short time no longer asks YouTube or Vimeo for the channel of each one without limit. The same video with extra text in its link is looked up once.
+* Fix: A page with many new feeds, or many Vimeo videos without a poster, no longer asks YouTube or Vimeo for all of them in one page view. A few load each time, and the rest on the next views.
+* Improvement: The Padding fields in the block sidebar show two per row, so a typed value and its unit are easy to read.
+* Fix: On WordPress 7.2 the General and Style tabs in the block sidebar keep their blue text, and hovering a tab tints the whole tab instead of showing a small grey box.
+* Fix: With two copies of the plugin active, the notice now says which copy was turned off and which one stays active.
+* Fix: The old [video_gallery] shortcode no longer replaces another plugin's shortcode with the same name. [vidgalblk_video_gallery] always works.
+* Update: A self-hosted video without a poster now shows its frame at 2 seconds straight from the browser. The old react-video-thumbnail library is removed.
+* Update: The plugin's group in the WordPress Abilities list is now named video-gallery-block, so it cannot clash with another plugin.
+* Fix: Looking up upload dates, feeds and channel owners no longer saves a cache row for every link that is asked about. Only dates and owners that were found are kept, and a feed written in several ways gets one refresh, not one for each.
+* Fix: The Start Now button on the dashboard Welcome tab opens the new gallery screen, and the AI settings link in the block sidebar is shown to administrators only.
+* Fix: The block editor stylesheet no longer adds spacing classes such as mt10 or gap0 outside this plugin's own sidebar panels, popovers and dialogs.
+* Fix: With Ask before loading on, the lightbox no longer opens a YouTube or Vimeo slide through Next, the thumbnail strip or the slideshow before the visitor agrees. The notice is off in the editor and can be used with the keyboard.
+* Fix: The block no longer breaks in editor screens that have no post, such as the widgets editor. A late answer from YouTube or Vimeo and Bulk Import no longer overwrite changes made while they run.
+* Fix: A page with several new feeds no longer shows empty galleries kept by a page cache, and a long feed is read in the background. YouTube pictures that are not ready yet use a size every video has. The drawn pictures of the patterns show on the page.
+* Fix: Galleries added to a page after it loaded (popups, tabs) now work. The shortcode copy button works on sites without https.
+* Fix: A missing YouTube key no longer writes to the database on every page view. Deleting the plugin also removes the small thumbnail copies and waiting feed refreshes.
+* Fix: The Google Fonts setting is no longer added to every page of the site, only to pages that have a gallery.
+* Fix: The dashboard menu names can be translated, the consent option is no longer labelled GDPR, and the Shortcode, Elementor and PHP tabs on the Welcome page no longer repeat the Gutenberg video.
+* Fix: Two visitors opening a page with new videos at the same moment no longer save the same thumbnail twice.
+* Fix: The YouTube feed and the AI helper are now for Authors and above, so a Contributor can no longer use up the site's YouTube key or AI provider. Developers can change this with the vidgalblk_remote_capability filter.
+* Fix: A poster typed in for a Vimeo video is no longer reused by other galleries that use the same video.
+* Fix: Deleting the plugin on a multisite network now cleans every site that turned on Delete data on uninstall, not only the main one.
+* Fix: A link that is not a video now shows a short message with an Open in a new tab link, instead of a blank lightbox.
+
+= 1.8.2 - 7 December 2026 =
+* Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.
+* Fix: Video feeds are no longer cut at 50 videos. A feed now loads up to 1000 videos, or as many as the YouTube or Vimeo API allows.
+* Fix: The sample video in the ready-made patterns is now bundled with the plugin instead of loading from another site.
+* Fix: Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.
+* Fix: The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.
+* Improvement: All texts in the block settings can now be translated, including the shared controls.
+* Improvement: The review request no longer shows on the Dashboard.
+* Improvement: Demos in the dashboard now open in a new browser tab.
+* Update: Removed the bundled Freemius SDK, so there is no opt-in screen.
+* Update: The video player uses Plyr 3.8.5.
+* Improvement: The readme lists every outside service with its Terms and Privacy links.
+* Fix: No errors on older WordPress versions that do not have the AI abilities feature.
+* Fix: The plugin now steps aside for Video Gallery Pro in any folder, and deleting it while Pro is installed keeps your galleries and API key for Pro.
+* Fix: Activating this version while an older copy of the plugin is active in another folder no longer stops with a fatal error. It shows a notice asking you to deactivate the other copy first.
+
+= 1.8.1 - 2 December 2026 =
+* Improvement: Clearer AI Setup screen under Dashboard > AI Setup. A "Use this" button picks the AI provider you want, a status line at the top shows whether AI is ready with a "Test connection" button, and the screen now says whether the MCP Adapter is installed and active.
+* Improvement: Edit with AI panel in the editor shows ready-made example prompts you can click, tells you that Ctrl+Enter previews the change, and the links in it are easier to tap on a phone.
+* Improvement: Better keyboard use and phone layout. You can reach every button of the AI Setup screen and the Edit with AI panel with the Tab key, the focus is clearly visible, and nothing overflows on small screens.
+* Improvement: The dashboard now has a "Read Documentation" button that opens the plugin guide.
+* Tweak: Updated translation template (.pot) for the new texts.
+* Security: Video thumbnails saved to your Media Library are now checked to be real pictures first. The YouTube refresh and upload date lookups in the editor are limited per hour, so they cannot be used to flood your site or your YouTube quota.
+* Fix: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.
+* Improvement: AI Setup is now a step by step guide. You can install an AI provider, turn it on and paste your key on the same page, without leaving.
 
 = 1.8.0 - 17 November 2026 =
 * New: Edit with AI. Describe the gallery you want and preview the changes before you apply them, write titles for videos that have none, and sort videos into albums. It needs WordPress 7.0 or newer and an AI provider connected under Settings > Connectors; nothing happens until you press a button, and you can undo it.

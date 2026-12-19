@@ -23,6 +23,9 @@ function vidgalblk_has_pro( $installed = false ) {
 		return true;
 	}
 
+	// Plugins folder, taken from this plugin's own location.
+	$plugins_root = dirname( untrailingslashit( plugin_dir_path( __DIR__ ) ) );
+
 	if ( $installed ) {
 		// Only used on uninstall, where WordPress has already loaded get_plugins().
 		$plugins = function_exists( 'get_plugins' ) ? get_plugins() : array();
@@ -31,7 +34,7 @@ function vidgalblk_has_pro( $installed = false ) {
 			// Pro shares this plugin's text domain, but only Pro ships includes/fs.php.
 			// This finds Pro even in a renamed folder.
 			$dir = dirname( $file );
-			if ( 'video-gallery-block' === ( $data['TextDomain'] ?? '' ) && '.' !== $dir && file_exists( WP_PLUGIN_DIR . '/' . $dir . '/includes/fs.php' ) ) {
+			if ( 'video-gallery-block' === ( $data['TextDomain'] ?? '' ) && '.' !== $dir && file_exists( $plugins_root . '/' . $dir . '/includes/fs.php' ) ) {
 				return true;
 			}
 		}
@@ -61,8 +64,8 @@ function vidgalblk_has_pro( $installed = false ) {
 		// Pro in a folder that sorts after this one loads later, so its function is not
 		// there yet. Only folders with includes/fs.php (bPlugins Pro plugins) get read.
 		$dir = dirname( $file );
-		if ( ! $installed && '.' !== $dir && file_exists( WP_PLUGIN_DIR . '/' . $dir . '/includes/fs.php' ) ) {
-			$header = get_file_data( WP_PLUGIN_DIR . '/' . $file, array( 'TextDomain' => 'Text Domain' ) );
+		if ( ! $installed && '.' !== $dir && file_exists( $plugins_root . '/' . $dir . '/includes/fs.php' ) ) {
+			$header = get_file_data( $plugins_root . '/' . $file, array( 'TextDomain' => 'Text Domain' ) );
 			if ( 'video-gallery-block' === $header['TextDomain'] ) {
 				$found = true;
 				break;

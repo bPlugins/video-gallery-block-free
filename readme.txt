@@ -174,6 +174,9 @@ This plugin uses the following third-party libraries:
 
 == Changelog ==
 
+= 1.8.4 =
+* Security: Text typed into block markup can no longer add its own CSS to the page.
+
 = 1.8.3 - 13 December 2026 =
 * Security: Block style values that could break out of their CSS rule are ignored. Feed and lookup requests are limited per page view. The YouTube feed and the AI helper are for Authors and above.
 * New: Shortcode name `[vidgalblk_video_gallery]`. The old `[video_gallery]` keeps working.

@@ -10,6 +10,7 @@ import {
 import { prefix } from "../../utils/data";
 import { sanitizeStyleTag } from '../../../utils/sanitizeStyleTag';
 import { cssSafe } from "../../../utils/cssSafe";
+import { cssSafeId } from "../../../utils/cssSafeId";
 import { syncGoogleFonts } from "../../utils/googleFonts";
 
 
@@ -165,7 +166,8 @@ const loadMoreCSS = (style, btn) => {
   return { fonts: syncGoogleFonts() ? typo?.googleFontLink || "" : "", css: out.join("\n") };
 };
 
-const Style = ({ attributes: savedAttributes, id, isEditor, galleryRef }) => {
+const Style = ({ attributes: savedAttributes, id: rawId, isEditor, galleryRef }) => {
+  const id = cssSafeId(rawId);
   syncGoogleFonts();
   const attributes = useMemo(() => cssSafe(savedAttributes), [savedAttributes]);
   const {

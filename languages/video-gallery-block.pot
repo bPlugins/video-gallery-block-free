@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T07:04:45+00:00\n"
+"POT-Creation-Date: 2026-12-22T03:42:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -469,7 +469,7 @@ msgid "Email me about feed problems"
 msgstr ""
 
 #. translators: %s: a number of years.
-#: includes/helpers.php:843
+#: includes/helpers.php:846
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s year ago"
 msgid_plural "%s years ago"
@@ -477,7 +477,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of months.
-#: includes/helpers.php:845
+#: includes/helpers.php:848
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s month ago"
 msgid_plural "%s months ago"
@@ -485,7 +485,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of weeks.
-#: includes/helpers.php:847
+#: includes/helpers.php:850
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
@@ -493,7 +493,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of days.
-#: includes/helpers.php:849
+#: includes/helpers.php:852
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s day ago"
 msgid_plural "%s days ago"
@@ -501,7 +501,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of hours.
-#: includes/helpers.php:851
+#: includes/helpers.php:854
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s hour ago"
 msgid_plural "%s hours ago"
@@ -509,14 +509,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of minutes.
-#: includes/helpers.php:853
+#: includes/helpers.php:856
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s minute ago"
 msgid_plural "%s minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/helpers.php:861
+#: includes/helpers.php:864
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Just now"
 msgstr ""
@@ -4402,15 +4402,7 @@ msgid "Radius:"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
-msgid "Upload"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
 msgid "Remove"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "Edit Image:"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
@@ -4505,36 +4497,6 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
 msgid "Enter URL"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "Choose"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "Paste or type a image URL"
-msgstr ""
-
-#. translators: %s: Media type name, e.g. image.
-#: build/blocks/video-gallery-block/index.js
-msgid "Upload %s"
-msgstr ""
-
-#. translators: 1: Media type name, e.g. image.
-#: build/blocks/video-gallery-block/index.js
-msgid "Upload a %1$s or paste/write %1$s url to get started."
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "Or"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "URL"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "Apply"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js

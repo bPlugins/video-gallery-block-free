@@ -13,6 +13,8 @@ const WORDING = {
     ["'Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee.'", "'Pro adds more video blocks, layouts and live feeds, with priority support and a 14-day money-back guarantee.'"],
   ],
   "ProAds": [["'Go %s Pro & Unlock Everything!'", "'What %s Pro adds'"]],
+  // No crown beside the upgrade link; a crown reads as a locked feature.
+  "Overview": [["{crownIcon}", ""]],
 };
 
 module.exports = function wordingLoader(source) {

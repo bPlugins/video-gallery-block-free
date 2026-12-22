@@ -3,6 +3,8 @@
 Full change list of every Video Gallery Block release. The readme.txt shows only the latest.
 
 = 1.8.3 - 13 December 2026 =
+* Security: The block preview no longer saves thumbnails for users who cannot upload files.
+* Update: The upgrade link on the Welcome tab no longer shows a crown icon.
 * Security: Block style values that could break out of their CSS rule are now ignored.
 * Fix: The dashboard no longer loads anything from other sites. Pricing and the feature comparison come from the plugin itself.
 * Fix: AI Setup no longer installs or turns on plugins for you. It links to the Plugins screen, where you install or turn on the AI provider yourself.

@@ -225,7 +225,10 @@ function vidgalblk_cache_remote_thumbnail( $remote_url, $cache_key ) {
 
 	static $vidgalblk_caching_budget = 1;
 
-	if ( $vidgalblk_caching_budget < 1 ) {
+	// The editor's block preview runs through REST, where a user who cannot upload must not add media.
+	$no_upload = defined( 'REST_REQUEST' ) && REST_REQUEST && ! current_user_can( 'upload_files' );
+
+	if ( $no_upload || $vidgalblk_caching_budget < 1 ) {
 		// The larger YouTube sizes are missing for many videos; hqdefault always exists.
 		return preg_replace( '#/(maxres|sd)default\.jpg$#', '/hqdefault.jpg', $remote_url );
 	}

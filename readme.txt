@@ -139,8 +139,8 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * Terms: [Google Terms of Service](https://policies.google.com/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = AI provider =
-* **Key page links.** The AI setup screen links to the key pages of Google (`aistudio.google.com`), OpenAI (`platform.openai.com`) and Anthropic (`console.anthropic.com`). They open in a new tab only if an administrator clicks them. Nothing is sent from your site. See their terms and privacy: [Google](https://policies.google.com/terms) / [Privacy](https://policies.google.com/privacy), [OpenAI](https://openai.com/policies/terms-of-use/) / [Privacy](https://openai.com/policies/privacy-policy/), [Anthropic](https://www.anthropic.com/legal/consumer-terms) / [Privacy](https://www.anthropic.com/legal/privacy).
-* **AI provider you connect (optional).** The Edit with AI panel sends your request to the provider you connected in WordPress, through WordPress's own AI client, and only when you press a button. What is sent: the text you typed, the gallery's settings and, for titles and albums, the video links, file names and titles.
+* **Key page links.** The AI setup screen links to the key pages of Google (`aistudio.google.com`), OpenAI (`platform.openai.com`) and Anthropic (`console.anthropic.com`). They open in a new tab only if an administrator clicks them. Nothing is sent from your site. Terms and privacy: [Google](https://policies.google.com/terms) / [Privacy](https://policies.google.com/privacy), [OpenAI](https://openai.com/policies/terms-of-use/) / [Privacy](https://openai.com/policies/privacy-policy/), [Anthropic](https://www.anthropic.com/legal/consumer-terms) / [Privacy](https://www.anthropic.com/legal/privacy).
+* **AI provider you connect (optional).** The Edit with AI panel sends your request to the provider you connected in WordPress, only when you press a button. What is sent: the text you typed, the gallery's settings and, for titles and albums, the video links, file names and titles. When the panel opens, WordPress may also check that the provider is reachable, sending only your key.
 
 = Plugin dashboard (Help & Demos) =
 The Help & Demos and Upgrade pages are shown only to administrators. They make no requests on their own. The sites below are opened only when you click a link to them. No data about your site is sent.
@@ -153,7 +153,7 @@ The non-minified source code is public on GitHub:
 * **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free), version [1.8.3](https://github.com/bPlugins/video-gallery-block-free/tree/v1.8.3)
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2)
 
-To build it, clone both repositories into the same parent folder, run `npm install --legacy-peer-deps` in `bpl-tools`, then `npm install` and `npm run build` in the plugin folder (@wordpress/scripts, Webpack, Babel, PostCSS).
+To build it, clone both repositories into the same parent folder, run `npm install --legacy-peer-deps` in `bpl-tools`, then `npm install` and `npm run build` in the plugin folder.
 
 == Third-Party Libraries ==
 
@@ -162,6 +162,7 @@ This plugin uses the following third-party libraries:
 * [Plyr](https://github.com/sampotts/plyr) 3.8.5 - MIT License (compiled into the block's JavaScript, powers the video player UI).
 * [PeekBox](https://github.com/bPlugins/peekbox) 1.1.1 - MIT License (compiled into the block's JavaScript and stylesheet, powers the lightbox). Readable source: https://github.com/bPlugins/peekbox/tree/v1.1.1/src
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
+* [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (editor, drag to reorder).
 * [Immer](https://github.com/immerjs/immer) 10.1.1 - MIT License (compiled into the block editor script, keeps video edits undoable).
 * [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script, switches its tabs).
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
@@ -169,7 +170,7 @@ This plugin uses the following third-party libraries:
 = bpl-tools =
 * Source: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later
-* Purpose: shared admin dashboard components and editor controls. The requests it makes are listed under External Services.
+* Purpose: shared admin dashboard components and editor controls.
 
 == Changelog ==
 

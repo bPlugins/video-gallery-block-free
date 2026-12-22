@@ -93,7 +93,7 @@ const rules = [
     use: path.resolve(__dirname, "scripts/local-product-loader.js"),
   },
   {
-    test: /bpl-tools[\\/](ProControls[\\/]AdvertiseCard|Admin[\\/]Welcome[\\/]ProAds|Admin[\\/]FeatureCompare)[\\/]index\.js$/,
+    test: /bpl-tools[\\/](ProControls[\\/]AdvertiseCard|Admin[\\/]Welcome[\\/](ProAds|Overview)|Admin[\\/]FeatureCompare)[\\/]index\.js$/,
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/wording-loader.js"),
   },

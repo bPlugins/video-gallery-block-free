@@ -165,7 +165,7 @@ export const FeedLinkForm = ({ url, onSubmit, disabled, autoFocus }) => {
       />
       <Button
         variant="primary"
-        className="vgbImportBtn mt10"
+        className="vgbImportBtn bPlMT10"
         disabled={disabled || !value.trim() || unchanged}
         onClick={submit}>
         {url
@@ -217,7 +217,7 @@ export const FeedStatus = ({ feedState, count: limit, onUseLink }) => {
       <Notice status="error" isDismissible={false} className="vgbFeedNotice">
         {error}
         {suggestion?.url && onUseLink && (
-          <div className="mt10">
+          <div className="bPlMT10">
             <Button variant="primary" onClick={() => onUseLink(suggestion.url)}>
               {suggestion.name
                 ? sprintf(
@@ -397,7 +397,7 @@ const ConnectForm = ({ keyState, onConnected }) => {
 
       <Button
         variant="primary"
-        className="vgbImportBtn mt10"
+        className="vgbImportBtn bPlMT10"
         disabled={busy || !key.trim()}
         onClick={save}>
         {busy ? (
@@ -598,7 +598,7 @@ const FeedSource = ({ attributes, setAttributes, keyState, feedState }) => {
                 }}
               />
               {changingKey && (
-                <Button variant="link" className="mt10" onClick={() => setChangingKey(false)}>
+                <Button variant="link" className="bPlMT10" onClick={() => setChangingKey(false)}>
                   {__("Cancel", "video-gallery-block")}
                 </Button>
               )}
@@ -638,7 +638,7 @@ const FeedSource = ({ attributes, setAttributes, keyState, feedState }) => {
 
         {showShorts && (
           // The same choice as Options → YouTube Shorts in "My videos" mode.
-          <div className="mt20 vgbToggleGroupWrap">
+          <div className="bPlMT20 vgbToggleGroupWrap">
             <ToggleGroupControl
               label={__("YouTube Shorts", "video-gallery-block")}
               value={shortsFilter}
@@ -668,7 +668,7 @@ const FeedSource = ({ attributes, setAttributes, keyState, feedState }) => {
           </div>
         )}
 
-        <div className="mt20 vgbToggleGroupWrap vgbFeedRefresh">
+        <div className="bPlMT20 vgbToggleGroupWrap vgbFeedRefresh">
           <ToggleGroupControl
             label={__("Check for new videos", "video-gallery-block")}
             value={String(feed.refresh)}
@@ -691,7 +691,7 @@ const FeedSource = ({ attributes, setAttributes, keyState, feedState }) => {
         {feed.url && canLoad && (
           <Button
             variant="secondary"
-            className="mt15"
+            className="bPlMT15"
             icon="update"
             isBusy={"loading" === feedState.status}
             disabled={"loading" === feedState.status}
@@ -733,7 +733,7 @@ const FeedSource = ({ attributes, setAttributes, keyState, feedState }) => {
             attributes={attributes}
             setAttributes={setAttributes}
             firstPage={perPage}
-            className="mt20"
+            className="bPlMT20"
           />
         )}
 
@@ -747,12 +747,12 @@ const FeedSource = ({ attributes, setAttributes, keyState, feedState }) => {
             })
           }
           firstPage={perPage || 12}
-          numberProps={{ className: "mt20" }}
+          numberProps={{ className: "bPlMT20" }}
         />}
 
         {"none" !== attributes.pagination && (
           <TextControl
-            className="mt20"
+            className="bPlMT20"
             label={__("Load More button text", "video-gallery-block")}
             value={attributes.loadMoreLabel || ""}
             onChange={(val) => setAttributes({ loadMoreLabel: val })}

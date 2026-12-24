@@ -57,7 +57,7 @@ import { syncGoogleFonts } from "../../../utils/googleFonts";
 import { isVimeoFeedUrl } from "../../../utils/youtubeFeed";
 import { getYoutubeId } from "../../../utils/functions";
 import { updateData } from "../../../../../../../bpl-tools/utils/functions";
-import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
+import AdvertiseCard from "../../../../../../../bpl-tools/Components/AdvertiseCard";
 import { pricingUrl } from "../../../utils/data";
 
 /* Short words, so the three fit one row under "YouTube Shorts". */
@@ -1148,7 +1148,7 @@ const Settings = ({
 
                       {/* The line under the buttons. Untouched, it stays the usual 1px grey line. */}
                       <ToggleControl
-                        className="mt15"
+                        className="bPlMT15"
                         label={__("Divider line", "video-gallery-block")}
                         checked={false !== filterBar.divider?.show}
                         onChange={(show) => setDivider({ show })}

@@ -14,6 +14,7 @@ import GoogleFontsSetting from "./GoogleFontsSetting";
 import Layout from "./Layout";
 import Settings from "../../../../bpl-tools/Admin/Settings";
 import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
+import product from "../utils/product.json";
 
 const App = (props) => {
   const { adminUrl } = props;
@@ -40,13 +41,13 @@ const App = (props) => {
           <Route
             path="pricing"
             element={
-              <Pricing pricingInfo={pricingInfo} options={{}} {...props} />
+              <Pricing product={product} pricingInfo={pricingInfo} options={{}} {...props} />
             }
           />
 
           <Route
             path="feature-comparison"
-            element={<FeatureCompare plans={["free", "pro"]} {...props} />}
+            element={<FeatureCompare product={product} plans={["free", "pro"]} {...props} />}
           />
 
           <Route

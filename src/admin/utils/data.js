@@ -1020,36 +1020,6 @@ export const welcomeInfo = (adminUrl = "") => ({
   changelogsLimit: 6,
   changelogsReadMoreLabel: __("View More Changelogs", "video-gallery-block"),
 
-  // Pro upsell bullets (free users only)
-  proFeatures: [
-    __(
-      "31 more video blocks: sliders, carousels, masonry, playlists, Shorts reels, course accordions and more.",
-      "video-gallery-block",
-    ),
-    __(
-      "Live streams with LIVE and Upcoming badges, and a live player above the gallery.",
-      "video-gallery-block",
-    ),
-    __(
-      "Merge up to 10 channels or playlists in one feed, and filter by title keywords.",
-      "video-gallery-block",
-    ),
-    __("Channel feeds in 20 more blocks.", "video-gallery-block"),
-    __(
-      "Cards, List and Showcase layouts, with the title on the video, on hover or below it.",
-      "video-gallery-block",
-    ),
-    __(
-      "Preview on hover, and actions when a video ends: next video, replay or your own button.",
-      "video-gallery-block",
-    ),
-    __("View counts and like counts.", "video-gallery-block"),
-    __("The ask-before-loading consent option in every Pro block too.", "video-gallery-block"),
-    __("Wistia videos in most Pro blocks.", "video-gallery-block"),
-    __("WooCommerce product video carousel.", "video-gallery-block"),
-    __("Advanced typography and overlays.", "video-gallery-block"),
-    __("Priority support.", "video-gallery-block"),
-  ],
 });
 
 // Each card is a plain link that opens the demo in a new tab.

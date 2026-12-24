@@ -17,7 +17,7 @@
 // Inspector sidebar control spacing & alignment fixes
 .bPlPanelBody {
   .vgbToggleGroupWrap {
-    &.mt20 {
+    &.bPlMT20 {
       margin-top: 20px !important;
     }
 
@@ -1153,4 +1153,14 @@
   &:hover:not(.activeTab)::before {
     background-color: rgba(20, 110, 245, 0.08);
   }
+}
+
+// A full-width block fills the editor canvas.
+.wp-block[data-type^="vgb/"][data-align="full"] {
+  max-width: 100% !important;
+}
+
+// WordPress puts a margin on dashicons inside icon buttons.
+:is(.vgbInspector, .bPlDropdownPopover) .components-button.has-icon .dashicon {
+  margin: 0;
 }

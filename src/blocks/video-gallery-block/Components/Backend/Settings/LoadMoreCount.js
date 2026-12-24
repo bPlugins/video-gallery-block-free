@@ -36,7 +36,7 @@ const LoadMoreCount = ({ attributes, setAttributes, firstPage, numberProps = {} 
       )}
 
       <ToggleControl
-        className={numberProps.className?.includes("mt20") ? "mt20" : undefined}
+        className={numberProps.className?.includes("bPlMT20") ? "bPlMT20" : undefined}
         label={__("Show all the rest on one click", "video-gallery-block")}
         checked={count < 0}
         onChange={(all) => setAttributes({ loadMoreCount: all ? -1 : 0 })}

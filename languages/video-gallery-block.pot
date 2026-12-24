@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T03:42:37+00:00\n"
+"POT-Creation-Date: 2026-12-24T09:45:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -2177,54 +2177,6 @@ msgstr ""
 msgid "View More Changelogs"
 msgstr ""
 
-#: build/admin/dashboard.js
-msgid "31 more video blocks: sliders, carousels, masonry, playlists, Shorts reels, course accordions and more."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Live streams with LIVE and Upcoming badges, and a live player above the gallery."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Merge up to 10 channels or playlists in one feed, and filter by title keywords."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Channel feeds in 20 more blocks."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Cards, List and Showcase layouts, with the title on the video, on hover or below it."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Preview on hover, and actions when a video ends: next video, replay or your own button."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "View counts and like counts."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "The ask-before-loading consent option in every Pro block too."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Wistia videos in most Pro blocks."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "WooCommerce product video carousel."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Advanced typography and overlays."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Priority support."
-msgstr ""
-
 #: build/blocks/video-gallery-block/index.js
 msgid "Dark and modern"
 msgstr ""
@@ -3602,65 +3554,6 @@ msgid "video showcase"
 msgstr ""
 
 
-#: build/admin/dashboard.js
-msgid "Powered by Freemius"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Dismiss"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Pro"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Unlimited Sites"
-msgstr ""
-
-#. translators: %d: Number of sites.
-#: build/admin/dashboard.js
-msgid "%d Site"
-msgid_plural "%d Sites"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin/dashboard.js
-msgid "Monthly"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Yearly"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Lifetime"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "Get Support"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Included"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Feature"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Free"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Loading the latest pricing…"
-msgstr ""
-
 #. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
 #: build/admin/dashboard.js
 msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
@@ -3723,7 +3616,15 @@ msgid "Open demo"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Monthly"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Yearly"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -3731,11 +3632,11 @@ msgid "/yr · billed yearly"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "one-time"
+msgid "Lifetime"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Loading feature comparison…"
+msgid "one-time"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -3747,7 +3648,7 @@ msgid "Free vs Pro at a glance"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Want the Pro blocks too?"
+msgid "Want the Pro features?"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -3759,7 +3660,7 @@ msgid "Get Pro now →"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Everything marked Free is in this plugin. Pro adds the rest."
+msgid "See what Pro adds to the free plugin."
 msgstr ""
 
 #. translators: %d: Number of Pro-only features.
@@ -3807,11 +3708,27 @@ msgid "Clear filter"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Feature"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Free"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Pro"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "No features match your search."
 msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Pro only"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Included"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -3851,6 +3768,18 @@ msgid "Same powerful features on every plan — just choose how many sites you n
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "14 days money back"
 msgstr ""
 
@@ -3880,6 +3809,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Secure checkout"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Powered by Freemius"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -3915,11 +3848,34 @@ msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-ba
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Most Popular"
+msgid "Unlimited Sites"
 msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Single Site"
+msgstr ""
+
+#. translators: %d: Number of sites.
+#: build/admin/dashboard.js
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin/dashboard.js
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Most Popular"
 msgstr ""
 
 #. translators: %s: Price per site.
@@ -3945,68 +3901,11 @@ msgid "Billed monthly, cancel anytime."
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "Frequently asked questions"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Need any Assistance?"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Our Expert Support Team is always ready to help you out promptly."
-msgstr ""
-
-#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
-msgid "Contact Support"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Join Our Community"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Join Now →"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/admin/dashboard.js
-msgid "Welcome to %s"
-msgstr ""
-
-#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
-msgid "Read Documentation"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Same on every plan"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Everything you get, on every license"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "For agencies & enterprise"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "For solo creators"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "For freelancers"
-msgstr ""
-
-#: build/admin/dashboard.js
 msgid "No plans available right now."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Frequently asked questions"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -4104,6 +4003,10 @@ msgid "Saving…"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Dismiss"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Enable data deletion on uninstall?"
 msgstr ""
 
@@ -4162,6 +4065,30 @@ msgid "Watch Tutorial"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Request a Feature"
 msgstr ""
 
@@ -4189,12 +4116,9 @@ msgstr ""
 msgid "Plugin active"
 msgstr ""
 
+#. translators: %s: Plugin name.
 #: build/admin/dashboard.js
-msgid "Pro Plan"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Free Plan"
+msgid "Welcome to %s"
 msgstr ""
 
 #. translators: %s: Current user's first name.
@@ -4210,22 +4134,20 @@ msgstr ""
 msgid "Watch quick start · 2 min"
 msgstr ""
 
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
+msgid "Read Documentation"
+msgstr ""
+
 #: build/admin/dashboard.js
 msgid "View Demos"
 msgstr ""
 
-#. translators: %s: Plugin name.
 #: build/admin/dashboard.js
-msgid "What %s Pro adds"
+msgid "Free Plan"
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "View Pricing Plan"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/admin/dashboard.js
-msgid "%s Pro features"
+msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
@@ -4270,6 +4192,22 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
 msgid "Image"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Recommended"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Go for Pro Plan"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "More video blocks, layouts and live feeds."
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "See what Pro adds"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
@@ -4331,6 +4269,10 @@ msgstr ""
 #. translators: %d: Button number.
 #: build/blocks/video-gallery-block/index.js
 msgid "Button %d"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Options"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
@@ -4431,6 +4373,10 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
 msgid "Space:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Sides"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
@@ -4597,30 +4543,6 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
 msgid "Letter Spacing:"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "Stuck!! Get Support"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "If you are facing any issues, please contact us."
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "Recommended"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "Go for Pro Plan"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "More video blocks, layouts and live feeds."
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
-msgid "See what Pro adds"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js

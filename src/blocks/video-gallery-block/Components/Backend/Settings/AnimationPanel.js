@@ -35,7 +35,7 @@ const AnimationPanel = ({ attributes, setAttributes }) => {
       </div>
 
       {"none" !== hover && (
-        <div className="vgbToggleGroupWrap mt20">
+        <div className="vgbToggleGroupWrap bPlMT20">
           <ToggleGroupControl
             label={__("Speed", "video-gallery-block")}
             value={speed}

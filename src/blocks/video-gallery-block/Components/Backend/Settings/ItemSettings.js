@@ -117,7 +117,7 @@ const ItemSettings = ({
 
       {!!albums.length && (
         <div className="vgbItemField vgbItemAlbums">
-          <Label className="mb5">{__("Albums", "video-gallery-block")}</Label>
+          <Label className="bPlMB5">{__("Albums", "video-gallery-block")}</Label>
           {albums.map((alb, albIndex) => {
             const isInc = albs.includes(alb);
 

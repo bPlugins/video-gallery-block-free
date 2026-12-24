@@ -1040,5 +1040,6 @@ export const pricingInfo = {
   },
   featured: {
     selected: 3, // choose from licenses item
+    text: __("Recommended", "video-gallery-block"),
   },
 };

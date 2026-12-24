@@ -48,7 +48,7 @@ const rules = [
     Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
   ),
   {
-    test: /bpl-tools[\\/](Components[\\/]AdvertiseCard|Admin[\\/]Welcome[\\/]Overview|Admin[\\/]FeatureCompare)[\\/]index\.js$/,
+    test: /bpl-tools[\\/](Components[\\/]AdvertiseCard|Admin[\\/]Welcome[\\/]Overview|Admin[\\/](FeatureCompare|Pricing))[\\/]index\.js$/,
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/wording-loader.js"),
   },

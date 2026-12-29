@@ -145,6 +145,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 = Plugin dashboard (Help & Demos) =
 The Help & Demos and Upgrade pages are shown only to administrators. They make no requests on their own. The sites below are opened only when you click a link to them. No data about your site is sent.
 * **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo opens in a new browser tab, and your browser sends its IP address and browser details to that site. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Facebook group** (`https://facebook.com`): only when you click the community link in the dashboard. The group opens in a new browser tab. [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. What you enter there goes to Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Source Code ==

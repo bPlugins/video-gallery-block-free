@@ -6,13 +6,21 @@ Full change list of every Video Gallery Block release. The readme.txt shows only
 * Security: Text typed into block markup can no longer add its own CSS to the page.
 * Security: Previews by Contributors no longer use the site's YouTube API quota.
 * Security: Shortcodes typed into a video title or album name show as text and no longer run.
+* Security: Colors saved in a block can no longer load an address in the editor.
+* Security: Vimeo caption text and track names show as plain text.
 * Fix: A video title with an encoded quote no longer stops the lightbox and the filter.
 * Fix: A block with damaged settings no longer breaks the page on PHP 8.
 * Fix: The gallery shortcode works when the gallery comes after another block or inside a group.
 * Fix: Renaming an album keeps its videos in it.
 * Fix: On a multisite network, Pro on one site no longer turns the free plugin off on the others.
 * Fix: "Delete data on uninstall" also removes galleries in the trash, and keeps saved thumbnails that your posts use.
+* Fix: A long gallery shows its videos without a wait after a filter.
+* Fix: The gallery keeps working when the Pro plugin's folder was removed by hand.
+* Fix: The dashboard opens by itself only after the first activation, and not after WP-CLI.
+* Fix: Keyboard users see which video they are on.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
+* Tweak: The Settings page lists exactly what is deleted on uninstall.
+* Tweak: The customer stories pattern uses neutral sample names.
 
 = 1.8.3 - 13 December 2026 =
 * Security: The block preview no longer saves thumbnails for users who cannot upload files.

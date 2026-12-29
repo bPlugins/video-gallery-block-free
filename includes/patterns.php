@@ -117,7 +117,7 @@ function vidgalblk_register_patterns() {
 		'keywords'    => array( 'gallery', 'filter', 'albums', 'video' ),
 		'content'     => vidgalblk_pattern_group(
 			vidgalblk_pattern_heading( __( 'Watch how it works', 'video-gallery-block' ) )
-			. vidgalblk_pattern_paragraph( __( 'Short walkthroughs, real customer stories and a look at the product itself. Filter to whatever you came for.', 'video-gallery-block' ) )
+			. vidgalblk_pattern_paragraph( __( 'Short walkthroughs, customer stories and a look at the product itself. Filter to whatever you came for.', 'video-gallery-block' ) )
 			. vidgalblk_pattern_spacer( 24 )
 			. vidgalblk_pattern_block(
 				array(
@@ -125,8 +125,8 @@ function vidgalblk_register_patterns() {
 					'videos'  => array(
 						vidgalblk_pattern_video( __( 'Getting started in five minutes', 'video-gallery-block' ), '#0f2b33', '#2BC69C', array( $albums[0] ) ),
 						vidgalblk_pattern_video( __( 'Building your first gallery', 'video-gallery-block' ), '#132038', '#5B8DEF', array( $albums[0] ) ),
-						vidgalblk_pattern_video( __( 'How Northwind cut load time in half', 'video-gallery-block' ), '#2e1a12', '#E8874F', array( $albums[1] ) ),
-						vidgalblk_pattern_video( __( 'Latitude Studio on switching over', 'video-gallery-block' ), '#301a24', '#D97BA6', array( $albums[1] ) ),
+						vidgalblk_pattern_video( __( 'How a customer uses our product', 'video-gallery-block' ), '#2e1a12', '#E8874F', array( $albums[1] ) ),
+						vidgalblk_pattern_video( __( 'A customer on switching over', 'video-gallery-block' ), '#301a24', '#D97BA6', array( $albums[1] ) ),
 						vidgalblk_pattern_video( __( 'The editor, end to end', 'video-gallery-block' ), '#1b2419', '#8FBF6A', array( $albums[2] ) ),
 						vidgalblk_pattern_video( __( 'Filters, albums and the lightbox', 'video-gallery-block' ), '#241f33', '#9B87E0', array( $albums[2] ) ),
 					),
@@ -214,9 +214,9 @@ function vidgalblk_register_patterns() {
 			. vidgalblk_pattern_block(
 				array(
 					'videos'     => array(
-						vidgalblk_pattern_video( __( 'Sarah Jenkins, Northwind', 'video-gallery-block' ), '#0f2b33', '#2BC69C' ),
-						vidgalblk_pattern_video( __( 'Michael Chang, Latitude Studio', 'video-gallery-block' ), '#2e1a12', '#E8874F' ),
-						vidgalblk_pattern_video( __( 'Emily Watson, Meridian', 'video-gallery-block' ), '#241f33', '#9B87E0' ),
+						vidgalblk_pattern_video( __( 'Customer name, company', 'video-gallery-block' ), '#0f2b33', '#2BC69C' ),
+						vidgalblk_pattern_video( __( 'Second customer, company', 'video-gallery-block' ), '#2e1a12', '#E8874F' ),
+						vidgalblk_pattern_video( __( 'Third customer, company', 'video-gallery-block' ), '#241f33', '#9B87E0' ),
 					),
 					'columns'    => array( 'desktop' => 3, 'tablet' => 2, 'mobile' => 1 ),
 					'itemHeight' => '220px',

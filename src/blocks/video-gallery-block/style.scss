@@ -93,10 +93,15 @@
     outline: none;
 
     &:focus,
-    &:focus-visible,
     &:active {
       outline: none;
       box-shadow: none;
+    }
+
+    // Keyboard users see which video they are on.
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
     }
   }
 

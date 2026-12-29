@@ -269,20 +269,20 @@ function vidgalblk_feed_fetch( $url, $shorts, $pages = 1 ) {
 			'video'      => ( 'only' === $shorts && $applied )
 				? 'https://www.youtube.com/shorts/' . $video_id
 				: 'https://www.youtube.com/watch?v=' . $video_id,
-			'caption'    => (string) ( $item['snippet']['title'] ?? '' ),
+			'caption'    => sanitize_text_field( (string) ( $item['snippet']['title'] ?? '' ) ),
 			'albs'       => array(),
 			// Milliseconds, like the editor's own `Date.now()` stamps, so the
 			// Newest/Oldest sort treats feed videos the same as added ones.
 			'dateAdded'  => $timestamp ? $timestamp * 1000 : 0,
 			'uploadDate' => $timestamp ? gmdate( 'c', $timestamp ) : '',
 			// The video's own channel (a playlist can mix channels).
-			'channel'    => (string) ( $item['snippet']['videoOwnerChannelTitle'] ?? '' ),
+			'channel'    => sanitize_text_field( (string) ( $item['snippet']['videoOwnerChannelTitle'] ?? '' ) ),
 			'channelUrl' => preg_match( '#^[\w-]+$#', $owner_id ) ? 'https://www.youtube.com/channel/' . $owner_id : '',
 		);
 	}
 
 	return array(
-		'title'         => (string) $title,
+		'title'         => sanitize_text_field( (string) $title ),
 		'kind'          => $kind,
 		'provider'      => 'youtube',
 		'shortsApplied' => $applied,
@@ -501,7 +501,7 @@ function vidgalblk_feed_video_owner( $url ) {
 function vidgalblk_feed_videos_for_block( $attributes ) {
 	$feed = isset( $attributes['feed'] ) && is_array( $attributes['feed'] ) ? $attributes['feed'] : array();
 
-	if ( empty( $feed['enabled'] ) || empty( $feed['url'] ) ) {
+	if ( empty( $feed['enabled'] ) || empty( $feed['url'] ) || ! is_string( $feed['url'] ) ) {
 		return null;
 	}
 

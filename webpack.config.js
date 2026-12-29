@@ -52,6 +52,11 @@ const rules = [
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/wording-loader.js"),
   },
+  {
+    test: /node_modules[\\/]plyr[\\/]dist[\\/]plyr\.mjs$/,
+    enforce: "pre",
+    use: path.resolve(__dirname, "scripts/plyr-text-loader.js"),
+  },
 ];
 
 // wp.org wants every PHP file to stop direct access, the generated *.asset.php
@@ -87,6 +92,8 @@ module.exports = {
     ...defaultConfig.resolve,
     alias: {
       ...defaultConfig.resolve?.alias,
+      // One copy for the plugin and bpl-tools.
+      immer: path.resolve(__dirname, "node_modules/immer"),
       "react/jsx-runtime$": path.resolve(__dirname, "src/jsx-runtime.js"),
       "react/jsx-dev-runtime$": path.resolve(__dirname, "src/jsx-runtime.js"),
     },

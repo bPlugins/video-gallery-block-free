@@ -112,7 +112,7 @@ function vidgalblk_facebook_embed_url( $url ) {
 
 	return add_query_arg(
 		array(
-			'href'      => $url,
+			'href'      => rawurlencode( $url ),
 			'show_text' => 'false',
 		),
 		'https://www.facebook.com/plugins/video.php'
@@ -693,9 +693,9 @@ function vidgalblk_is_pattern_poster( $url ) {
 }
 
 
-/** An image address, already escaped for an attribute: a link, or one of the pattern pictures. */
+/** An image address: a link, or one of the pattern pictures. */
 function vidgalblk_image_url( $url ) {
-	return vidgalblk_is_pattern_poster( $url ) ? esc_attr( $url ) : esc_url( $url );
+	return vidgalblk_is_pattern_poster( $url ) ? $url : esc_url_raw( $url );
 }
 
 
@@ -735,6 +735,12 @@ function vidgalblk_clean_videos( $videos ) {
 		foreach ( array( 'video', 'poster' ) as $key ) {
 			if ( isset( $video[ $key ] ) ) {
 				$video[ $key ] = is_string( $video[ $key ] ) ? vidgalblk_clean_link( $video[ $key ] ) : '';
+			}
+		}
+
+		foreach ( array( 'channel', 'channelUrl', 'uploadDate' ) as $key ) {
+			if ( isset( $video[ $key ] ) && ! is_scalar( $video[ $key ] ) ) {
+				$video[ $key ] = '';
 			}
 		}
 
@@ -910,6 +916,14 @@ function vidgalblk_time_ago( $timestamp ) {
 	return __( 'Just now', 'video-gallery-block' );
 }
 
+
+/** The markup vidgalblk_item_details() makes. */
+function vidgalblk_details_tags() {
+	return array(
+		'span' => array( 'class' => true, 'role' => true, 'tabindex' => true, 'data-href' => true ),
+		'time' => array( 'class' => true, 'datetime' => true ),
+	);
+}
 
 function vidgalblk_item_details( $video, $show_channel, $show_time ) {
 	$parts = array();

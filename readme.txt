@@ -24,7 +24,7 @@ Build responsive video galleries from YouTube, Vimeo, Facebook and your own vide
 ### Included Free
 
 - **Automatic channel feeds** from a YouTube channel or playlist, or a Vimeo profile, channel, group or showcase.
-- **Video SEO markup:** Schema.org `VideoObject` JSON-LD for every video.
+- **Video SEO markup:** Schema.org `VideoObject` JSON-LD for every video that has a title and a thumbnail.
 - **Ask before loading (off by default):** no player loads and no third-party cookie is set until the visitor agrees.
 - **Google Analytics 4 video events:** play, 25%, 50%, 75% and finished.
 - **Thumbnails served from your own site:** copied to your Media Library over the first page views. Once they are saved, a page view sends no request to YouTube or Vimeo until a visitor plays a video.
@@ -152,19 +152,19 @@ The Help & Demos and Upgrade pages are shown only to administrators. They make n
 
 The non-minified source code is public on GitHub:
 * **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free), version [1.8.3](https://github.com/bPlugins/video-gallery-block-free/tree/v1.8.3)
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
 
-To build it, clone both repositories into the same parent folder, check out the `v3.2.0` tag in `bpl-tools` and run `npm ci` there, then `npm install` and `npm run build` in the plugin folder.
+To build it, clone both repositories into the same parent folder, check out the `v3.2.1` tag in `bpl-tools` and run `npm ci` there, then `npm install` and `npm run build` in the plugin folder.
 
 == Third-Party Libraries ==
 
-This plugin uses the following third-party libraries:
+This plugin uses the following third-party libraries. The licence texts are in `public/third-party-licenses.txt`.
 
-* [Plyr](https://github.com/sampotts/plyr) 3.8.5 - MIT License (compiled into the block's JavaScript, powers the video player UI).
+* [Plyr](https://github.com/sampotts/plyr) 3.8.5 - MIT License (compiled into the block's JavaScript, powers the video player UI). `scripts/plyr-text-loader.js` in the source makes it show Vimeo caption text and track names as plain text.
 * [PeekBox](https://github.com/bPlugins/peekbox) 1.1.1 - MIT License (compiled into the block's JavaScript and stylesheet, powers the lightbox). Readable source: https://github.com/bPlugins/peekbox/tree/v1.1.1/src
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
 * [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (editor, drag to reorder).
-* [Immer](https://github.com/immerjs/immer) 10.1.1 - MIT License (compiled into the block editor script, keeps video edits undoable).
+* [Immer](https://github.com/immerjs/immer) 11.2.26 - MIT License (compiled into the block editor script, keeps video edits undoable).
 * [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script, switches its tabs).
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
@@ -179,13 +179,21 @@ This plugin uses the following third-party libraries:
 * Security: Text typed into block markup can no longer add its own CSS to the page.
 * Security: Previews by Contributors no longer use the site's YouTube API quota.
 * Security: Shortcodes typed into a video title or album name show as text and no longer run.
+* Security: Colors saved in a block can no longer load an address in the editor.
+* Security: Vimeo caption text and track names show as plain text.
 * Fix: A video title with an encoded quote no longer stops the lightbox and the filter.
 * Fix: A block with damaged settings no longer breaks the page on PHP 8.
 * Fix: The gallery shortcode works when the gallery comes after another block or inside a group.
 * Fix: Renaming an album keeps its videos in it.
 * Fix: On a multisite network, Pro on one site no longer turns the free plugin off on the others.
 * Fix: "Delete data on uninstall" also removes galleries in the trash, and keeps saved thumbnails that your posts use.
+* Fix: A long gallery shows its videos without a wait after a filter.
+* Fix: The gallery keeps working when the Pro plugin's folder was removed by hand.
+* Fix: The dashboard opens by itself only after the first activation, and not after WP-CLI.
+* Fix: Keyboard users see which video they are on.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
+* Tweak: The Settings page lists exactly what is deleted on uninstall.
+* Tweak: The customer stories pattern uses neutral sample names.
 
 = 1.8.3 - 13 December 2026 =
 * Security: Block style values that could break out of their CSS rule are ignored. Feed and lookup requests are limited per page view. The YouTube feed and the AI helper are for Authors and above.

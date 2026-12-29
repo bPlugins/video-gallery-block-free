@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import {
   HashRouter as Router,
   Routes,
@@ -15,6 +16,13 @@ import Layout from "./Layout";
 import Settings from "../../../../bpl-tools/Admin/Settings";
 import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
 import product from "../utils/product.json";
+
+// What uninstall.php really deletes
+const cleanupItems = [
+  __("All video galleries you made under Video Gallery", "video-gallery-block"),
+  __("Plugin settings, the YouTube API key and saved feeds", "video-gallery-block"),
+  __("Thumbnails the plugin saved in the Media Library, except those your posts use", "video-gallery-block"),
+];
 
 const App = (props) => {
   const { adminUrl } = props;
@@ -53,7 +61,7 @@ const App = (props) => {
           <Route
             path="settings"
             element={
-              <Settings {...props} ajaxAction="vidgalblkSaveUninstallOption">
+              <Settings {...props} ajaxAction="vidgalblkSaveUninstallOption" cleanupItems={cleanupItems}>
                 <GoogleFontsSetting {...props} ajaxAction="vidgalblkSaveGoogleFonts" />
               </Settings>
             }

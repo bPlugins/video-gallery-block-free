@@ -61,6 +61,9 @@ $vidgalblk_albums     = isset( $attributes['albums'] ) && is_array( $attributes[
 $attributes['albums'] = $vidgalblk_albums;
 
 $vidgalblk_filter = isset( $attributes['filter'] ) && is_array( $attributes['filter'] ) ? $attributes['filter'] : array();
+if ( isset( $vidgalblk_filter['commonLabel'] ) && ! is_scalar( $vidgalblk_filter['commonLabel'] ) ) {
+	unset( $vidgalblk_filter['commonLabel'], $attributes['filter']['commonLabel'] );
+}
 $vidgalblk_show_caption   = ! empty( $attributes['options']['showCaptionOnThumbnail'] );
 $vidgalblk_show_channel   = ! empty( $attributes['options']['showChannel'] );
 $vidgalblk_show_time      = ! empty( $attributes['options']['showUploadTime'] );
@@ -133,9 +136,6 @@ $vidgalblk_wrapper = get_block_wrapper_attributes( $vidgalblk_wrapper_attrs );
 /**
  * Fires before a gallery's markup is printed.
  *
- * Mirrors `vgb_before_block` in the Pro plugin, so anything hooked to one can
- * be hooked to the other.
- *
  * @param array  $attributes Block attributes.
  * @param string $id         Unique wrapper element id.
  */
@@ -191,7 +191,7 @@ if ( 'zoom' === ( $vidgalblk_animation['hover'] ?? '' ) ) {
 				<?php if ( $vidgalblk_thumb ) : ?>
 					<figure class="galleryFigure">
 						<?php $vidgalblk_set = $vidgalblk_thumb_sets[ $vidgalblk_index ] ?? null; ?>
-						<img src="<?php echo vidgalblk_image_url( $vidgalblk_thumb ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the helper. ?>" alt="<?php echo esc_attr( $vidgalblk_alt ); ?>" loading="lazy" decoding="async"<?php if ( $vidgalblk_set ) : ?> width="<?php echo (int) $vidgalblk_set['width']; ?>" height="<?php echo (int) $vidgalblk_set['height']; ?>"<?php if ( '' !== $vidgalblk_set['srcset'] ) : ?> srcset="<?php echo esc_attr( $vidgalblk_set['srcset'] ); ?>" sizes="<?php echo esc_attr( $vidgalblk_thumb_sizes ); ?>" data-vgb-thumb<?php endif; ?><?php endif; ?> />
+						<img src="<?php echo esc_attr( vidgalblk_image_url( $vidgalblk_thumb ) ); ?>" alt="<?php echo esc_attr( $vidgalblk_alt ); ?>" loading="lazy" decoding="async"<?php if ( $vidgalblk_set ) : ?> width="<?php echo (int) $vidgalblk_set['width']; ?>" height="<?php echo (int) $vidgalblk_set['height']; ?>"<?php if ( '' !== $vidgalblk_set['srcset'] ) : ?> srcset="<?php echo esc_attr( $vidgalblk_set['srcset'] ); ?>" sizes="<?php echo esc_attr( $vidgalblk_thumb_sizes ); ?>" data-vgb-thumb<?php endif; ?><?php endif; ?> />
 					</figure>
 				<?php endif; ?>
 
@@ -201,7 +201,7 @@ if ( 'zoom' === ( $vidgalblk_animation['hover'] ?? '' ) ) {
 				$vidgalblk_channel = vidgalblk_item_details( $vidgalblk_video, $vidgalblk_show_channel, $vidgalblk_show_time );
 				if ( '' !== $vidgalblk_channel ) :
 					?>
-					<div class="galleryItemCaption"><?php if ( $vidgalblk_show_caption && '' !== $vidgalblk_caption ) : ?><span class="galleryItemCaption__text"><?php echo wp_kses( $vidgalblk_caption, vidgalblk_caption_tags() ); ?></span><?php endif; ?><span class="vgbItemDetails"><?php echo $vidgalblk_channel; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in vidgalblk_item_details(). ?></span></div>
+					<div class="galleryItemCaption"><?php if ( $vidgalblk_show_caption && '' !== $vidgalblk_caption ) : ?><span class="galleryItemCaption__text"><?php echo wp_kses( $vidgalblk_caption, vidgalblk_caption_tags() ); ?></span><?php endif; ?><span class="vgbItemDetails"><?php echo wp_kses( $vidgalblk_channel, vidgalblk_details_tags() ); ?></span></div>
 				<?php elseif ( $vidgalblk_show_caption && '' !== $vidgalblk_caption ) : ?>
 					<div class="galleryItemCaption"><?php echo wp_kses( $vidgalblk_caption, vidgalblk_caption_tags() ); ?></div>
 				<?php endif; ?>

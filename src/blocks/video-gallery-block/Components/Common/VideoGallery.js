@@ -519,8 +519,9 @@ const VideoGallery = ({
           el.style.transform = "";
         }
       } else {
-        // New item → fade-in + scale-up, staggered.
-        const delay = visualIndex * 30;
+        // New item → fade-in + scale-up, staggered. The wait stops growing, or a
+        // long gallery would stay blank for seconds.
+        const delay = Math.min(visualIndex, 12) * 30;
         el.style.opacity = "0";
         el.style.transform = "scale(0.001)";
         el.style.transition = "none";
@@ -793,7 +794,7 @@ const VideoGallery = ({
                 className={`galleryItem ${albumClasses(albums, albs)} ${
                   isEditor && (index === activeIndex || selectedIndexes?.includes(index)) ? "bPlNowEditing" : ""
                 }`}
-                href={video || poster}
+                href={safeLightboxSrc(video) || safeLightboxSrc(poster) || undefined}
                 aria-label={
                   label ||
                   sprintf(

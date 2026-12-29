@@ -123,7 +123,11 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
             add_action( 'admin_init', [$this, 'maybeRedirectAfterActivation'] );
         }
 
-        public function onActivation() {
+        public function onActivation( $network_wide = false ) {
+            // Only a site's first activation in the browser opens the page, not one from WP-CLI, the REST API or a network.
+            if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || get_option( 'vidgalblk_redirected_once' ) ) {
+                return;
+            }
             update_option( 'vidgalblk_activation_redirect', true );
         }
 
@@ -134,14 +138,15 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
 
         public function maybeRedirectAfterActivation() {
             // Only an administrator can open the page, so only one uses up the redirect.
-            if ( ! current_user_can( 'manage_options' ) || ! get_option( 'vidgalblk_activation_redirect', false ) ) {
+            if ( wp_doing_ajax() || is_network_admin() || ! current_user_can( 'manage_options' ) || ! get_option( 'vidgalblk_activation_redirect', false ) ) {
                 return;
             }
 
             delete_option( 'vidgalblk_activation_redirect' );
+            update_option( 'vidgalblk_redirected_once', true, false );
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WordPress sets this after a bulk activation; it only skips the redirect.
             $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
-            if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
+            if ( ! empty( $activate_multi ) ) {
                 return;
             }
 

@@ -109,6 +109,7 @@ $vidgalblk_uninstall_site = function () {
 	delete_option( 'vidgalblk_ai_provider' );
 	delete_option( 'vidgalblk_upload_dates' );
 	delete_option( 'vidgalblk_activation_redirect' );
+	delete_option( 'vidgalblk_redirected_once' );
 
 	// 4. Delete the "hide feed alerts" choice of every user.
 	delete_metadata( 'user', 0, 'vidgalblk_feed_alerts_hidden', '', true );

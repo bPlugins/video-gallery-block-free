@@ -99,7 +99,7 @@ function vidgalblk_vimeo_feed_video( $id, $title, $timestamp, $thumbnail, $extra
 
 	return array(
 		'video'      => 'https://vimeo.com/' . $id,
-		'caption'    => (string) $title,
+		'caption'    => sanitize_text_field( (string) $title ),
 		'poster'     => esc_url_raw( $thumbnail ),
 		'albs'       => array(),
 		'dateAdded'  => $timestamp ? $timestamp * 1000 : 0,
@@ -197,7 +197,7 @@ function vidgalblk_vimeo_feed_fetch( $parsed ) {
 			return $list;
 		}
 		return array(
-			'title'         => $rss['title'],
+			'title'         => sanitize_text_field( (string) $rss['title'] ),
 			'kind'          => $kind,
 			'provider'      => 'vimeo',
 			'shortsApplied' => false,
@@ -243,7 +243,7 @@ function vidgalblk_vimeo_feed_fetch( $parsed ) {
 	}
 
 	return array(
-		'title'         => (string) $title,
+		'title'         => sanitize_text_field( (string) $title ),
 		'kind'          => $kind,
 		'provider'      => 'vimeo',
 		'shortsApplied' => false,

@@ -10,9 +10,9 @@ add_filter( 'block_categories_all', function ( $categories ) {
 			return $categories;
 		}
 	}
-	array_unshift( $categories, [
+	$categories[] = [
 		'slug'  => 'videoblocks',
 		'title' => __( 'Video Gallery', 'video-gallery-block' ),
-	] );
+	];
 	return $categories;
 } );

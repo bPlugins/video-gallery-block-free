@@ -29,10 +29,10 @@ class VidGalBlk_AI_Assistant {
 		}
 	}
 
-	/** Forget the remembered "ready" answer (and, in Pro, what the provider can do). */
+	/** Forget the remembered "ready" answer. */
 	public static function flush_status() {
 		delete_transient( 'vidgalblk_ai_ready' );
-		/** Lets the Pro build forget what it remembered about the provider's abilities. */
+		/** Fires when the remembered answer about the AI provider is dropped. */
 		do_action( 'vidgalblk_ai_status_flushed' );
 	}
 

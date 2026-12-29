@@ -10,7 +10,7 @@ class VIDGALBLK_REST_Handler {
 		add_action( 'wp_ajax_vidgalblkSaveUninstallOption', array( $this, 'handle_uninstall_option' ) );
 		add_action( 'wp_ajax_vidgalblkSaveGoogleFonts', array( $this, 'handle_google_fonts' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'google_fonts_front_flag' ) );
-		add_action( 'admin_head', array( $this, 'google_fonts_flag' ), 1 );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'google_fonts_flag' ) );
 	}
 
 	/**
@@ -47,15 +47,10 @@ class VIDGALBLK_REST_Handler {
 	 * Settings page link for the typography note.
 	 */
 	public function google_fonts_flag() {
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || ! $screen->is_block_editor() ) {
-			return;
-		}
-
 		if ( get_option( 'vidgalblk_google_fonts', false ) ) {
-			wp_print_inline_script_tag( 'window.vidgalblkGoogleFonts=true;' );
+			wp_add_inline_script( 'vgb-video-gallery-editor-script', 'window.vidgalblkGoogleFonts=true;', 'before' );
 		} elseif ( current_user_can( 'manage_options' ) ) {
-			wp_print_inline_script_tag( 'window.vidgalblkGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#/settings' ) ) . ';' );
+			wp_add_inline_script( 'vgb-video-gallery-editor-script', 'window.vidgalblkGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=video-gallery-block&page=vgb-help-demo#/settings' ) ) . ';', 'before' );
 		}
 	}
 

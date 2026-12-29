@@ -48,16 +48,17 @@ function vidgalblk_has_pro( $installed = false ) {
 		// The folder checks read files, so the answer is kept until the list of active plugins changes.
 		$hash = md5( implode( '|', $files ) );
 		$seen = get_option( 'vidgalblk_pro_seen' );
-		if ( is_array( $seen ) && ( $seen[0] ?? '' ) === $hash ) {
-			return ! empty( $seen[1] );
+		// A Pro folder removed by hand stays in that list, so its file is looked for each time.
+		if ( is_array( $seen ) && ( $seen[0] ?? '' ) === $hash && is_string( $seen[1] ?? null ) ) {
+			return '' !== $seen[1] && file_exists( $plugins_root . '/' . $seen[1] );
 		}
 	}
 
-	$found = false;
+	$found = '';
 	foreach ( $files as $file ) {
 		$file = (string) $file;
 		if ( 0 === strpos( $file, 'video-gallery-block-pro' ) ) {
-			$found = true;
+			$found = $file;
 			break;
 		}
 
@@ -67,7 +68,7 @@ function vidgalblk_has_pro( $installed = false ) {
 		if ( ! $installed && '.' !== $dir && file_exists( $plugins_root . '/' . $dir . '/includes/fs.php' ) ) {
 			$header = get_file_data( $plugins_root . '/' . $file, array( 'TextDomain' => 'Text Domain' ) );
 			if ( 'video-gallery-block' === $header['TextDomain'] ) {
-				$found = true;
+				$found = $file;
 				break;
 			}
 		}
@@ -77,5 +78,5 @@ function vidgalblk_has_pro( $installed = false ) {
 		update_option( 'vidgalblk_pro_seen', array( $hash, $found ) );
 	}
 
-	return $found;
+	return '' !== $found && file_exists( $plugins_root . '/' . $found );
 }

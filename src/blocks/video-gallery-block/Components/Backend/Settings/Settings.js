@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { withSelect, withDispatch } from "@wordpress/data";
 import { compose } from "@wordpress/compose";
@@ -51,6 +51,7 @@ import BulkImport from "./BulkImport";
 import CopyFeedButton from "./CopyFeedButton";
 import FeedSource from "./FeedSource";
 import LoadMoreCount, { RestToggle } from "./LoadMoreCount";
+import { safeStyles } from "../../../../utils/safeStyles";
 import LoadMoreStylePanel from "./LoadMoreStylePanel";
 import AnimationPanel from "./AnimationPanel";
 import AlignOptions from "./AlignOptions";
@@ -109,7 +110,7 @@ const FILTER_DIVIDER_COLOR = "#e3e3e3";
 const FILTER_BAR_MARGIN = { side: 4, top: "0px", right: "0px", bottom: "20px", left: "0px" };
 
 const Settings = ({
-  attributes,
+  attributes: savedAttributes,
   setAttributes,
   activeIndex,
   setActiveIndex,
@@ -122,6 +123,7 @@ const Settings = ({
   canMove,
 }) => {
   syncGoogleFonts();
+  const attributes = useMemo(() => safeStyles(savedAttributes), [savedAttributes]);
   const {
     albums,
     videos,

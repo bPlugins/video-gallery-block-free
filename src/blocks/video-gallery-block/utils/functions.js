@@ -192,7 +192,7 @@ export const safeLightboxSrc = (url) => {
   let src = url.trim();
 
   // Never a script or data link: it would run inside the lightbox frame.
-  if (/^(javascript|data|vbscript):/i.test(src)) return "";
+  if (/^(javascript|data|vbscript):/i.test(src.replace(/\s/g, ""))) return "";
 
   if (IMAGE_LINK.test(src)) {
     const youtube = getYoutubeId(src);

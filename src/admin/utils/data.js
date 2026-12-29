@@ -249,6 +249,84 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
+      version: "1.8.4",
+      type: "update",
+      list: [
+        __(
+          "<strong>Security:</strong> Text typed into block markup can no longer add its own CSS to the page.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Previews by Contributors no longer use the site's YouTube API quota.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Shortcodes typed into a video title or album name show as text and no longer run.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Colors saved in a block can no longer load an address in the editor.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Vimeo caption text and track names show as plain text.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A video title with an encoded quote no longer stops the lightbox and the filter.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A block with damaged settings no longer breaks the page on PHP 8.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The gallery shortcode works when the gallery comes after another block or inside a group.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Renaming an album keeps its videos in it.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> On a multisite network, Pro on one site no longer turns the free plugin off on the others.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> \"Delete data on uninstall\" also removes galleries in the trash, and keeps saved thumbnails that your posts use.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A long gallery shows its videos without a wait after a filter.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The gallery keeps working when the Pro plugin's folder was removed by hand.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The dashboard opens by itself only after the first activation, and not after WP-CLI.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Keyboard users see which video they are on.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Tweak:</strong> The refund texts on the Pricing and Feature Comparison pages match our refund policy.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Tweak:</strong> The Settings page lists exactly what is deleted on uninstall.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Tweak:</strong> The customer stories pattern uses neutral sample names.",
+          "video-gallery-block",
+        ),
+      ],
+    },
+    {
       version: "1.8.3 - 13 December 2026",
       type: "update",
       list: [

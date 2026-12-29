@@ -379,6 +379,11 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages
 		return new WP_Error( 'vidgalblk_rate', __( 'Too many new links in a short time. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
 	}
 
+	// A preview by someone who may not spend the site's API quota shows only cached feeds.
+	if ( ! $editor && ! $force && is_user_logged_in() && vidgalblk_is_preview_request() && ! vidgalblk_can_use_remote() ) {
+		return new WP_Error( 'vidgalblk_feed_later', __( 'This feed loads on the next page view.', 'video-gallery-block' ) );
+	}
+
 	// A page with many new feeds loads two of them per view, and a long list
 	// is never read inside a visitor's request; the cron job gets the rest.
 	if ( ! $editor && ! $force && ( $pages > 4 || ! vidgalblk_render_budget( 'feed', 2 ) ) ) {

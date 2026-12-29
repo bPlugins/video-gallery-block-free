@@ -69,7 +69,8 @@ function vidgalblk_upload_dates_store() {
 }
 
 function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
-	if ( vidgalblk_throttled( 'upload_dates', 120 ) ) {
+	// Contributors get fewer lookups, since each one can spend the site's API quota.
+	if ( vidgalblk_throttled( 'upload_dates', vidgalblk_can_use_remote() ? 120 : 20 ) ) {
 		return new WP_Error( 'vidgalblk_rate', __( 'Too many requests. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
 	}
 	$urls  = array_slice( array_values( (array) $request->get_param( 'urls' ) ), 0, 50 );

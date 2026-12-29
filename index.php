@@ -35,8 +35,18 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
         }
     });
 
+    // Active for a whole network with Pro on this site: stay idle here, other sites still use it.
+    $vidgalblk_stay_idle = function () use ($vidgalblk_other_copy) {
+        return !$vidgalblk_other_copy && is_plugin_active_for_network(plugin_basename(__FILE__));
+    };
+
     $vidgalblk_just_activated = false;
-    add_action('admin_init', function () use (&$vidgalblk_just_activated) {
+    $vidgalblk_turned_off = false;
+    add_action('admin_init', function () use (&$vidgalblk_just_activated, &$vidgalblk_turned_off, $vidgalblk_stay_idle) {
+        if ($vidgalblk_stay_idle()) {
+            return;
+        }
+        $vidgalblk_turned_off = true;
         // Only then would WordPress say "Plugin activated." for a plugin that switches itself off.
         // When Pro was the one just activated, that message is true and stays.
         if (get_transient('vidgalblk_just_activated')) {
@@ -48,8 +58,8 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
     });
 
     // Says why the plugin is not active. Shown once, on the request that switches it off.
-    add_action('admin_notices', function () use ($vidgalblk_other_copy, &$vidgalblk_just_activated) {
-        if (!current_user_can('activate_plugins')) {
+    add_action('admin_notices', function () use ($vidgalblk_other_copy, &$vidgalblk_just_activated, &$vidgalblk_turned_off) {
+        if (!$vidgalblk_turned_off || !current_user_can('activate_plugins')) {
             return;
         }
         if ($vidgalblk_other_copy) {

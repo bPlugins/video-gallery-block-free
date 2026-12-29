@@ -23,6 +23,51 @@ function vidgalblk_can_use_remote() {
 	return current_user_can( apply_filters( 'vidgalblk_remote_capability', 'publish_posts' ) );
 }
 
+/** A draft or block preview, not a page a visitor sees. */
+function vidgalblk_is_preview_request() {
+	return ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( did_action( 'wp' ) && is_preview() );
+}
+
+/**
+ * JSON whose texts hold no plain square brackets, so a caption like "[audio]"
+ * is not run as a shortcode later in the page. It reads back the same.
+ */
+function vidgalblk_json( $value, $flags = 0 ) {
+	$json = (string) wp_json_encode( $value, $flags );
+	$safe = preg_replace_callback(
+		'/"(?:[^"\\\\]++|\\\\.)*+"/s',
+		static function ( $text ) {
+			return str_replace( array( '[', ']' ), array( '\u005b', '\u005d' ), $text[0] );
+		},
+		$json
+	);
+	return null === $safe ? $json : $safe;
+}
+
+/**
+ * JSON for a data attribute. esc_attr() leaves an entity such as &quot; as it is,
+ * and the browser would read it as a quote that ends the text. So entities are
+ * decoded here, once, as the browser did, and none is left in the JSON.
+ */
+function vidgalblk_data_json( $value ) {
+	if ( is_array( $value ) ) {
+		array_walk_recursive(
+			$value,
+			static function ( &$item ) {
+				if ( is_string( $item ) ) {
+					$item = html_entity_decode( $item, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+				}
+			}
+		);
+	}
+	return vidgalblk_json( $value, JSON_HEX_AMP );
+}
+
+/** Square brackets as entities, for text printed in the page. Escape the result as usual. */
+function vidgalblk_no_shortcode( $text ) {
+	return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), (string) $text );
+}
+
 function vidgalblk_youtube_id( $url ) {
 	if ( ! is_string( $url ) || '' === $url ) {
 		return '';
@@ -225,8 +270,8 @@ function vidgalblk_cache_remote_thumbnail( $remote_url, $cache_key ) {
 
 	static $vidgalblk_caching_budget = 1;
 
-	// The editor's block preview runs through REST, where a user who cannot upload must not add media.
-	$no_upload = defined( 'REST_REQUEST' ) && REST_REQUEST && ! current_user_can( 'upload_files' );
+	// A preview by a user who cannot upload must not add media.
+	$no_upload = vidgalblk_is_preview_request() && ! current_user_can( 'upload_files' );
 
 	if ( $no_upload || $vidgalblk_caching_budget < 1 ) {
 		// The larger YouTube sizes are missing for many videos; hqdefault always exists.
@@ -688,13 +733,13 @@ function vidgalblk_clean_videos( $videos ) {
 		}
 
 		foreach ( array( 'video', 'poster' ) as $key ) {
-			if ( isset( $video[ $key ] ) && is_string( $video[ $key ] ) ) {
-				$video[ $key ] = vidgalblk_clean_link( $video[ $key ] );
+			if ( isset( $video[ $key ] ) ) {
+				$video[ $key ] = is_string( $video[ $key ] ) ? vidgalblk_clean_link( $video[ $key ] ) : '';
 			}
 		}
 
-		if ( isset( $video['caption'] ) && is_string( $video['caption'] ) ) {
-			$video['caption'] = wp_kses( $video['caption'], vidgalblk_caption_tags() );
+		if ( isset( $video['caption'] ) ) {
+			$video['caption'] = is_scalar( $video['caption'] ) ? wp_kses( (string) $video['caption'], vidgalblk_caption_tags() ) : '';
 		}
 
 		$videos[ $index ] = $video;
@@ -763,7 +808,8 @@ function vidgalblk_layout_vars( $attributes ) {
 		'center' => 'center',
 		'end'    => 'flex-end',
 	);
-	$row_align     = $row_align_map[ $attributes['options']['rowAlign'] ?? 'center' ] ?? 'center';
+	$row_align     = $attributes['options']['rowAlign'] ?? 'center';
+	$row_align     = is_string( $row_align ) ? ( $row_align_map[ $row_align ] ?? 'center' ) : 'center';
 
 	// Only the ratios the editor offers. Anything else is treated as unset,
 	// rather than passed through into a stylesheet.
@@ -834,8 +880,8 @@ function vidgalblk_item_channel( $video ) {
 	$url = isset( $video['channelUrl'] ) && preg_match( '#^https://#', (string) $video['channelUrl'] ) ? esc_url( (string) $video['channelUrl'] ) : '';
 
 	return '' !== $url
-		? sprintf( '<span class="vgbItemChannel" role="link" tabindex="0" data-href="%1$s">%2$s</span>', $url, esc_html( $channel ) )
-		: sprintf( '<span class="vgbItemChannel">%s</span>', esc_html( $channel ) );
+		? sprintf( '<span class="vgbItemChannel" role="link" tabindex="0" data-href="%1$s">%2$s</span>', $url, esc_html( vidgalblk_no_shortcode( $channel ) ) )
+		: sprintf( '<span class="vgbItemChannel">%s</span>', esc_html( vidgalblk_no_shortcode( $channel ) ) );
 }
 
 

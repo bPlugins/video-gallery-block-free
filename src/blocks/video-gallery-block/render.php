@@ -57,7 +57,9 @@ $vidgalblk_videos     = vidgalblk_apply_sort_order(
 $vidgalblk_videos     = vidgalblk_clean_videos( $vidgalblk_videos );
 $attributes['videos'] = $vidgalblk_videos;
 
-$vidgalblk_albums = isset( $attributes['albums'] ) && is_array( $attributes['albums'] ) ? $attributes['albums'] : array();
+$vidgalblk_albums     = isset( $attributes['albums'] ) && is_array( $attributes['albums'] ) ? array_values( array_filter( $attributes['albums'], 'is_scalar' ) ) : array();
+$attributes['albums'] = $vidgalblk_albums;
+
 $vidgalblk_filter = isset( $attributes['filter'] ) && is_array( $attributes['filter'] ) ? $attributes['filter'] : array();
 $vidgalblk_show_caption   = ! empty( $attributes['options']['showCaptionOnThumbnail'] );
 $vidgalblk_show_channel   = ! empty( $attributes['options']['showChannel'] );
@@ -111,14 +113,14 @@ $vidgalblk_thumb_sizes = vidgalblk_thumbnail_sizes( $attributes );
 $vidgalblk_wrapper_attrs = array(
 	'id'              => $vidgalblk_id,
 	'style'           => vidgalblk_layout_vars( $attributes ),
-	'data-attributes' => wp_json_encode( $attributes ),
-	'data-thumbs'     => wp_json_encode( $vidgalblk_thumbs ),
+	'data-attributes' => vidgalblk_data_json( $attributes ),
+	'data-thumbs'     => vidgalblk_data_json( $vidgalblk_thumbs ),
 );
 
 // Handed to the script too: it redraws the tiles, and must keep the same
 // picture the server chose instead of fetching the full-size one again.
 if ( array_filter( $vidgalblk_thumb_sets ) ) {
-	$vidgalblk_wrapper_attrs['data-thumb-sets'] = wp_json_encode(
+	$vidgalblk_wrapper_attrs['data-thumb-sets'] = vidgalblk_data_json(
 		array(
 			'sizes' => $vidgalblk_thumb_sizes,
 			'sets'  => $vidgalblk_thumb_sets,
@@ -152,10 +154,10 @@ if ( 'zoom' === ( $vidgalblk_animation['hover'] ?? '' ) ) {
 <div <?php echo $vidgalblk_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>><div class="<?php echo esc_attr( implode( ' ', $vidgalblk_root_classes ) ); ?>">
 	<?php if ( $vidgalblk_show_filter ) : ?>
 		<div id="<?php echo esc_attr( $vidgalblk_id ); ?>-filter" class="filter" role="group">
-			<button type="button" class="current" data-filter="*" aria-pressed="true"><?php echo esc_html( $vidgalblk_filter['commonLabel'] ); ?></button>
+			<button type="button" class="current" data-filter="*" aria-pressed="true"><?php echo esc_html( vidgalblk_no_shortcode( $vidgalblk_filter['commonLabel'] ) ); ?></button>
 			<?php foreach ( $vidgalblk_albums as $vidgalblk_album ) : ?>
 				<?php if ( '' === trim( (string) $vidgalblk_album ) ) { continue; } ?>
-				<button type="button" data-filter="<?php echo esc_attr( vidgalblk_album_class( $vidgalblk_albums, $vidgalblk_album ) ); ?>" aria-pressed="false"><?php echo esc_html( $vidgalblk_album ); ?></button>
+				<button type="button" data-filter="<?php echo esc_attr( vidgalblk_album_class( $vidgalblk_albums, $vidgalblk_album ) ); ?>" aria-pressed="false"><?php echo esc_html( vidgalblk_no_shortcode( $vidgalblk_album ) ); ?></button>
 			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>
@@ -169,7 +171,7 @@ if ( 'zoom' === ( $vidgalblk_animation['hover'] ?? '' ) ) {
 
 			$vidgalblk_src     = ! empty( $vidgalblk_video['video'] ) ? $vidgalblk_video['video'] : ( $vidgalblk_video['poster'] ?? '' );
 			$vidgalblk_thumb   = $vidgalblk_thumbs[ $vidgalblk_index ];
-			$vidgalblk_caption = isset( $vidgalblk_video['caption'] ) ? (string) $vidgalblk_video['caption'] : '';
+			$vidgalblk_caption = isset( $vidgalblk_video['caption'] ) ? vidgalblk_no_shortcode( $vidgalblk_video['caption'] ) : '';
 			$vidgalblk_alt     = trim( wp_strip_all_tags( $vidgalblk_caption ) );
 			$vidgalblk_label   = '' !== $vidgalblk_alt
 				? $vidgalblk_alt

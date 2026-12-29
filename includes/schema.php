@@ -113,9 +113,9 @@ function vidgalblk_print_video_schema( $attributes ) {
 
 	foreach ( $nodes as $node ) {
 		$node = array_merge( array( '@context' => 'https://schema.org' ), $node );
-		printf(
-			'<script type="application/ld+json">%s</script>',
-			wp_json_encode( $node, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP )
+		wp_print_inline_script_tag(
+			vidgalblk_json( $node, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ),
+			array( 'type' => 'application/ld+json' )
 		);
 	}
 }

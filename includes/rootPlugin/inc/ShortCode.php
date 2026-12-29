@@ -58,12 +58,19 @@ class ShortCode {
         }
     }
     function displayContent( $post ){
-        $blocks = parse_blocks( $post->post_content );
+        $gallery = $this->findGallery( parse_blocks( $post->post_content ) );
 
-        if ( empty( $blocks[0]['blockName'] ) || 'vgb/video-gallery' !== $blocks[0]['blockName'] ) {
-            return '';
+        return $gallery ? render_block( $gallery ) : '';
+    }
+
+    // The first gallery in the post, also after another block or inside a group.
+    function findGallery( $blocks ){
+        foreach ( $blocks as $block ) {
+            $found = 'vgb/video-gallery' === $block['blockName'] ? $block : $this->findGallery( $block['innerBlocks'] );
+            if ( $found ) {
+                return $found;
+            }
         }
-
-        return render_block( $blocks[0] );
+        return null;
     }
 }

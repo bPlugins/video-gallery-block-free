@@ -4,6 +4,14 @@ Full change list of every Video Gallery Block release. The readme.txt shows only
 
 = 1.8.4 =
 * Security: Text typed into block markup can no longer add its own CSS to the page.
+* Security: Previews by Contributors no longer use the site's YouTube API quota.
+* Security: Shortcodes typed into a video title or album name show as text and no longer run.
+* Fix: A video title with an encoded quote no longer stops the lightbox and the filter.
+* Fix: A block with damaged settings no longer breaks the page on PHP 8.
+* Fix: The gallery shortcode works when the gallery comes after another block or inside a group.
+* Fix: Renaming an album keeps its videos in it.
+* Fix: On a multisite network, Pro on one site no longer turns the free plugin off on the others.
+* Fix: "Delete data on uninstall" also removes galleries in the trash, and keeps saved thumbnails that your posts use.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 
 = 1.8.3 - 13 December 2026 =

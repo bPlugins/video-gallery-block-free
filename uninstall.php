@@ -53,7 +53,7 @@ $vidgalblk_uninstall_site = function () {
 	// 1. Delete all 'video-gallery-block' custom post type posts and their meta/revisions efficiently.
 	$vidgalblk_post_ids = get_posts( array(
 		'post_type'   => 'video-gallery-block',
-		'post_status' => 'any',
+		'post_status' => array_keys( get_post_stati() ), // 'any' leaves out the trash.
 		'numberposts' => -1,
 		'fields'      => 'ids',
 	) );
@@ -73,6 +73,16 @@ $vidgalblk_uninstall_site = function () {
 		"SELECT option_value FROM {$wpdb->options} WHERE option_name LIKE 'vidgalblk_cthumb_%'"
 	);
 	foreach ( $vidgalblk_cached_attachment_ids as $vidgalblk_attachment_id ) {
+		// Also used outside the galleries, as a featured image or in a post: keep it.
+		$vidgalblk_name = pathinfo( (string) get_post_meta( (int) $vidgalblk_attachment_id, '_wp_attached_file', true ), PATHINFO_FILENAME );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API finds where a picture is used, and uninstall runs once.
+		$vidgalblk_in_use = $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->postmeta} WHERE meta_value = %s LIMIT 1", (string) (int) $vidgalblk_attachment_id ) )
+			|| ( '' !== $vidgalblk_name && $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->posts} WHERE post_type NOT IN ( 'revision', 'attachment' ) AND post_content LIKE %s LIMIT 1", '%' . $wpdb->esc_like( $vidgalblk_name ) . '%' ) ) );
+		// phpcs:enable
+		if ( $vidgalblk_in_use ) {
+			continue;
+		}
+
 		// The smaller copy made for narrow tiles is not an attachment of its own.
 		$vidgalblk_file = get_attached_file( (int) $vidgalblk_attachment_id );
 		if ( $vidgalblk_file ) {

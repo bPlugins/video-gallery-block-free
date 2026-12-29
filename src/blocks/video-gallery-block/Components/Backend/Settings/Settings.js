@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { withSelect, withDispatch } from "@wordpress/data";
 import { compose } from "@wordpress/compose";
@@ -247,6 +248,37 @@ const Settings = ({
   const setOption = (key, value) =>
     setAttributes({ options: updateData(options, value, key) });
 
+  // The videos' albums when an album name gets focus, so each typed letter
+  // renames the album in them too, also when it passes through another name.
+  const albumRename = useRef(null);
+
+  const startAlbumRename = (index) => {
+    const name = albums[index];
+    albumRename.current =
+      albums.filter((album) => album === name).length > 1
+        ? null
+        : { name, albs: videos.map((item) => item?.albs) };
+  };
+
+  const renameAlbum = (index, val) => {
+    const newAlbums = [...albums];
+    newAlbums[index] = val;
+    const start = albumRename.current;
+    if (!start) {
+      setAttributes({ albums: newAlbums });
+      return;
+    }
+    setAttributes({
+      albums: newAlbums,
+      videos: videos.map((item, i) => {
+        const albs = start.albs[i];
+        return Array.isArray(albs) && albs.includes(start.name)
+          ? { ...item, albs: [...new Set(albs.map((alb) => (alb === start.name ? val : alb)))] }
+          : item;
+      }),
+    });
+  };
+
   const newItem = {
     video: "",
     albs: [],
@@ -465,11 +497,8 @@ const Settings = ({
                                 __("Album %d name", "video-gallery-block"),
                                 index + 1,
                               )}
-                              onChange={(val) => {
-                                const newAlbums = [...albums];
-                                newAlbums[index] = val;
-                                setAttributes({ albums: newAlbums });
-                              }}
+                              onFocus={() => startAlbumRename(index)}
+                              onChange={(val) => renameAlbum(index, val)}
                             />
 
                             <Tooltip

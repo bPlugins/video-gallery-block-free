@@ -27,7 +27,7 @@ Build responsive video galleries from YouTube, Vimeo, Facebook and your own vide
 - **Video SEO markup:** Schema.org `VideoObject` JSON-LD for every video.
 - **Ask before loading (off by default):** no player loads and no third-party cookie is set until the visitor agrees.
 - **Google Analytics 4 video events:** play, 25%, 50%, 75% and finished.
-- **Thumbnails served from your own site:** copied to your Media Library, so a page view sends no request to YouTube or Vimeo until a visitor plays a video.
+- **Thumbnails served from your own site:** copied to your Media Library over the first page views. Once they are saved, a page view sends no request to YouTube or Vimeo until a visitor plays a video.
 - **Fast:** no jQuery, rendered on the server, and scripts load only on pages that use the block.
 
 ### Free Features
@@ -78,10 +78,10 @@ In the block's **Video source** panel choose **YouTube / Vimeo**, paste your cha
 For a YouTube channel or playlist feed, yes: a free YouTube Data API key, set up once. The sidebar walks you through it with links. Vimeo feeds need no key. Adding single videos by link, or many with Bulk Import, needs no key for either site. [How to get a YouTube API key in 2 minutes (video)](https://youtu.be/0cIHKcSjCmQ).
 
 = Can videos wait for the visitor's consent before setting cookies? =
-Yes. Turn on **Ask before loading YouTube / Vimeo** under Privacy & SEO. The player, and with it any third-party cookie, loads only after the visitor agrees, and the choice is remembered.
+Yes. Turn on **Ask before loading YouTube / Vimeo** under Privacy & SEO. It covers Facebook videos too. The player, and with it any third-party cookie, loads only after the visitor agrees, and the choice is remembered.
 
 = Does the plugin use AI? Is any of my data sent anywhere? =
-Only if you choose to use it. The **Edit with AI** panel uses the AI provider you connect under Settings > Connectors. The plugin has no AI server and never sees your API key. When you press a button, WordPress sends your provider the text you typed, the gallery's settings and, for titles and albums, the video links, file names and titles. Nothing is applied until you click **Apply**, and you can **Undo** it. With no provider connected, nothing is sent.
+Only if you choose to use it. The **Edit with AI** panel uses the AI provider you connect under Settings > Connectors. The plugin has no AI server and never sees your API key. When you press a button, WordPress sends your provider the text you typed and the gallery's settings. For titles it sends the page title and the video links with their file names, and for albums the video titles and your album names. Nothing is applied until you click **Apply**, and you can **Undo** it. With no provider connected, nothing is sent.
 
 = Does it add video schema so my videos can appear in Google? =
 Yes. Each video gets Schema.org `VideoObject` markup. If your SEO plugin already does this, switch **Video SEO markup** off under Privacy & SEO.
@@ -127,7 +127,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * Terms: [Google Analytics Terms of Service](https://marketingplatform.google.com/about/analytics/terms/us/). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Facebook (Meta) =
-* **Video player** (`https://www.facebook.com/plugins/video.php`): only for Facebook videos you add. When a visitor plays one, the player loads from Facebook with the video's link, and Facebook receives the visitor's IP address and browser details.
+* **Video player** (`https://www.facebook.com/plugins/video.php`): only for Facebook videos you add. When a visitor plays one, the player loads from Facebook with the video's link, and Facebook receives the visitor's IP address and browser details. With the ask-before-loading option on, nothing loads until the visitor agrees.
 * Terms: [Meta Terms of Service](https://www.facebook.com/terms.php). Privacy: [Meta Privacy Policy](https://www.facebook.com/privacy/policy/).
 
 = Share buttons in the lightbox =
@@ -140,7 +140,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 
 = AI provider =
 * **Key page links.** The AI setup screen links to the key pages of Google (`aistudio.google.com`), OpenAI (`platform.openai.com`) and Anthropic (`console.anthropic.com`). They open in a new tab only if an administrator clicks them. Nothing is sent from your site. Terms and privacy: [Google](https://policies.google.com/terms) / [Privacy](https://policies.google.com/privacy), [OpenAI](https://openai.com/policies/terms-of-use/) / [Privacy](https://openai.com/policies/privacy-policy/), [Anthropic](https://www.anthropic.com/legal/consumer-terms) / [Privacy](https://www.anthropic.com/legal/privacy).
-* **AI provider you connect (optional).** The Edit with AI panel sends your request to the provider you connected in WordPress, only when you press a button. What is sent: the text you typed, the gallery's settings and, for titles and albums, the video links, file names and titles. When the panel opens, WordPress may also check that the provider is reachable, sending only your key.
+* **AI provider you connect (optional).** The Edit with AI panel sends your request to the provider you connected in WordPress, only when you press a button. What is sent: the text you typed and the gallery's settings; for titles, the page title and the video links with their file names; for albums, the video titles and your album names. When the panel opens, WordPress may also check that the provider is reachable, sending only your key.
 
 = Plugin dashboard (Help & Demos) =
 The Help & Demos and Upgrade pages are shown only to administrators. They make no requests on their own. The sites below are opened only when you click a link to them. No data about your site is sent.

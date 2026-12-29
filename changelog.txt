@@ -2,6 +2,10 @@
 
 Full change list of every Video Gallery Block release. The readme.txt shows only the latest.
 
+= 1.8.4 =
+* Security: Text typed into block markup can no longer add its own CSS to the page.
+* Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
+
 = 1.8.3 - 13 December 2026 =
 * Security: The block preview no longer saves thumbnails for users who cannot upload files.
 * Update: The upgrade link on the Welcome tab no longer shows a crown icon.

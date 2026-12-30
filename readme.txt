@@ -181,6 +181,7 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * Security: Shortcodes typed into a video title or album name show as text and no longer run.
 * Security: Colors saved in a block can no longer load an address in the editor.
 * Security: Vimeo caption text and track names show as plain text.
+* Security: Answers from YouTube and Vimeo are checked and cleaned before anything is saved.
 * Fix: A video title with an encoded quote no longer stops the lightbox and the filter.
 * Fix: A block with damaged settings no longer breaks the page on PHP 8.
 * Fix: The gallery shortcode works when the gallery comes after another block or inside a group.

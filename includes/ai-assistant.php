@@ -1161,7 +1161,7 @@ class VidGalBlk_AI_Assistant {
 					$models = is_object( $group ) && method_exists( $group, 'getModels' ) ? $group->getModels() : array( $group );
 					foreach ( $models as $m ) {
 						if ( is_object( $m ) && method_exists( $m, 'getId' ) ) {
-							$ids[] = (string) $m->getId();
+							$ids[] = sanitize_text_field( (string) $m->getId() );
 						}
 					}
 				}

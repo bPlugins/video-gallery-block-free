@@ -192,7 +192,7 @@ function vidgalblk_vimeo_thumbnail( $video_id ) {
 	if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
 		$data = json_decode( wp_remote_retrieve_body( $response ), true );
 
-		if ( ! empty( $data['thumbnail_url'] ) ) {
+		if ( ! empty( $data['thumbnail_url'] ) && is_string( $data['thumbnail_url'] ) ) {
 			$thumbnail = esc_url_raw( $data['thumbnail_url'] );
 		}
 	}

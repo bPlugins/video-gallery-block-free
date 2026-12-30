@@ -270,6 +270,7 @@ export const welcomeInfo = (adminUrl = "") => ({
         ),
         __(
           "<strong>Security:</strong> Vimeo caption text and track names show as plain text.",
+          "<strong>Security:</strong> Answers from YouTube and Vimeo are checked and cleaned before anything is saved.",
           "video-gallery-block",
         ),
         __(

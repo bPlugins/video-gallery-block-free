@@ -154,7 +154,7 @@ function vidgalblk_feed_api( $endpoint, $query, $key = null ) {
 		sprintf(
 			/* translators: %s: error message from YouTube. */
 			__( 'YouTube answered with an error: %s', 'video-gallery-block' ),
-			isset( $body['error']['message'] ) ? wp_strip_all_tags( (string) $body['error']['message'] ) : (string) $code
+			isset( $body['error']['message'] ) ? sanitize_text_field( $body['error']['message'] ) : (string) $code
 		)
 	);
 }

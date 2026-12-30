@@ -114,7 +114,8 @@ function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
 			$data = vidgalblk_feed_api( 'videos', array( 'part' => 'snippet', 'id' => implode( ',', array_keys( $ids ) ), 'maxResults' => 50 ) );
 			foreach ( is_array( $data ) ? ( $data['items'] ?? array() ) : array() as $item ) {
 				$date = isset( $item['snippet']['publishedAt'] ) ? strtotime( (string) $item['snippet']['publishedAt'] ) : false;
-				if ( ! empty( $item['id'] ) && $date ) {
+				// Only the videos that were asked for, so nothing else in the answer is stored.
+				if ( $date && is_string( $item['id'] ?? null ) && isset( $ids[ $item['id'] ] ) ) {
 					$found[ 'youtube:' . $item['id'] ] = gmdate( 'c', $date );
 				}
 			}

@@ -1,6 +1,6 @@
 {
 	"name": "video-gallery-block",
-	"version": "1.8.3",
+	"version": "1.8.4",
 	"description": "Video Gallery block for WordPress: YouTube, Vimeo and self-hosted videos in a grid with a lightbox.",
 	"author": "Wasek Bellah",
 	"license": "GPL-3.0-or-later",

@@ -20,6 +20,7 @@ Full change list of every Video Gallery Block release. The readme.txt shows only
 * Fix: The gallery keeps working when the Pro plugin's folder was removed by hand.
 * Fix: The dashboard opens by itself only after the first activation, and not after WP-CLI.
 * Fix: Keyboard users see which video they are on.
+* Fix: A video title with "&" reaches search engines as it is written.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 * Tweak: The Settings page lists exactly what is deleted on uninstall.
 * Tweak: The customer stories pattern uses neutral sample names.

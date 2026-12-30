@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, himur98
 Tags: video gallery, youtube gallery, vimeo gallery, youtube feed, video playlist
 Tested up to: 7.2
-Stable tag: 1.8.3
+Stable tag: 1.8.4
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -151,7 +151,7 @@ The Help & Demos and Upgrade pages are shown only to administrators. They make n
 == Source Code ==
 
 The non-minified source code is public on GitHub:
-* **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free), version [1.8.3](https://github.com/bPlugins/video-gallery-block-free/tree/v1.8.3)
+* **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free), version [1.8.4](https://github.com/bPlugins/video-gallery-block-free/tree/v1.8.4)
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
 
 To build it, clone both repositories into the same parent folder, check out the `v3.2.1` tag in `bpl-tools` and run `npm ci` there, then `npm install` and `npm run build` in the plugin folder.
@@ -193,6 +193,7 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * Fix: The gallery keeps working when the Pro plugin's folder was removed by hand.
 * Fix: The dashboard opens by itself only after the first activation, and not after WP-CLI.
 * Fix: Keyboard users see which video they are on.
+* Fix: A video title with "&" reaches search engines as it is written.
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 * Tweak: The Settings page lists exactly what is deleted on uninstall.
 * Tweak: The customer stories pattern uses neutral sample names.

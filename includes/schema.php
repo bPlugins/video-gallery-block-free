@@ -11,7 +11,7 @@ function vidgalblk_video_schema_node( $video, $upload_date ) {
 		return null;
 	}
 
-	$name = isset( $video['caption'] ) ? trim( wp_strip_all_tags( (string) $video['caption'] ) ) : '';
+	$name = isset( $video['caption'] ) ? trim( html_entity_decode( wp_strip_all_tags( (string) $video['caption'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) : '';
 	$url  = isset( $video['video'] ) ? (string) $video['video'] : '';
 
 	// No title, no node. See the note at the top of this file.

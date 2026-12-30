@@ -64,8 +64,7 @@ export const feedItemToItem = (item, dateAdded) => {
     dateAdded: Number(item?.dateAdded) > 0 ? Number(item.dateAdded) : dateAdded,
   };
 
-  // A YouTube date is looked up again when it is shown, not saved in the block.
-  if (item?.uploadDate && !getYoutubeId(item.video)) {
+  if (item?.uploadDate) {
     copy.uploadDate = item.uploadDate;
   }
   if (item?.duration) {
@@ -73,6 +72,45 @@ export const feedItemToItem = (item, dateAdded) => {
   }
 
   return copy;
+};
+
+/**
+ * The list without YouTube upload times, which may not be stored for long. A
+ * video copied from a feed also has that time as its `dateAdded`: it gets a
+ * stamp just before the next newer video, so Newest/Oldest sorts as before.
+ *
+ * @param {Array} videos The gallery's videos.
+ * @return {Array} The cleaned list, or the same one when there is nothing to clean.
+ */
+export const withoutYoutubeDates = (videos) => {
+  const list = Array.isArray(videos) ? videos : [];
+  const isDated = (item) => !!item?.uploadDate && !!getYoutubeId(item.video);
+
+  if (!list.some(isDated)) {
+    return videos;
+  }
+
+  const next = [...list];
+  let newer = Date.now() + 1;
+
+  list
+    .map((item, index) => ({ item, index, added: Number(item?.dateAdded) || 0 }))
+    .sort((a, b) => b.added - a.added)
+    .forEach(({ item, index, added }) => {
+      if (isDated(item)) {
+        const { uploadDate, ...clean } = item;
+        if (added && Date.parse(uploadDate) === added) {
+          newer -= 1;
+          clean.dateAdded = newer;
+        }
+        next[index] = clean;
+      }
+      if (added && next[index].dateAdded === added) {
+        newer = Math.min(newer, added);
+      }
+    });
+
+  return next;
 };
 
 /**

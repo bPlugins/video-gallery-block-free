@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import apiFetch from "@wordpress/api-fetch";
 import { dispatch, select } from "@wordpress/data";
 
+import { withoutYoutubeDates } from "./editorItems";
 import { getYoutubeId } from "./functions";
 
 // Link => promise of its date, so nothing is asked twice in this editor session.
@@ -33,8 +34,8 @@ const lookUp = (urls) => {
 const updateVideos = (clientId, change) => {
   const current = select("core/block-editor").getBlockAttributes(clientId)?.videos;
   if (!Array.isArray(current)) return;
-  const next = current.map(change);
-  if (next.every((item, i) => item === current[i])) return;
+  const next = change(current);
+  if (next === current || next.every((item, i) => item === current[i])) return;
   const editor = dispatch("core/block-editor");
   editor.__unstableMarkNextChangeAsNotPersistent?.();
   editor.updateBlockAttributes(clientId, { videos: next });
@@ -55,12 +56,7 @@ const useUploadDates = (clientId, videos, enabled) => {
 
   // YouTube dates that an older version saved in the block.
   useEffect(() => {
-    updateVideos(clientId, (item) => {
-      if (!item?.uploadDate || !getYoutubeId(item.video)) return item;
-      const clean = { ...item };
-      delete clean.uploadDate;
-      return clean;
-    });
+    updateVideos(clientId, withoutYoutubeDates);
   }, [clientId, videos]);
 
   useEffect(() => {
@@ -75,17 +71,19 @@ const useUploadDates = (clientId, videos, enabled) => {
     if (!urls.length) return undefined;
 
     let active = true;
-    lookUp(urls).then((list) => {
+    lookUp(urls).then((answers) => {
       if (!active) return;
       const found = {};
       urls.forEach((url, i) => {
-        if (list[i]) found[url] = list[i];
+        if (answers[i]) found[url] = answers[i];
       });
       setDates((old) => (JSON.stringify(old) === JSON.stringify(found) ? old : found));
-      updateVideos(clientId, (item) =>
-        item?.video && !item.uploadDate && found[item.video] && !getYoutubeId(item.video)
-          ? { ...item, uploadDate: found[item.video] }
-          : item,
+      updateVideos(clientId, (list) =>
+        list.map((item) =>
+          item?.video && !item.uploadDate && found[item.video] && !getYoutubeId(item.video)
+            ? { ...item, uploadDate: found[item.video] }
+            : item,
+        ),
       );
     });
     return () => {

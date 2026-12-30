@@ -3,7 +3,7 @@ import { useDispatch } from "@wordpress/data";
 import { store as noticesStore } from "@wordpress/notices";
 import { __, sprintf, _n } from "@wordpress/i18n";
 
-import { appendUnique, feedItemToItem } from "../../../utils/editorItems";
+import { appendUnique, feedItemToItem, withoutYoutubeDates } from "../../../utils/editorItems";
 
 /**
  * Feed mode: turn the videos the feed shows right now into the gallery's own
@@ -32,7 +32,7 @@ const CopyFeedButton = ({ attributes, setAttributes, feedVideos }) => {
     );
 
     setAttributes({
-      videos: result.videos,
+      videos: withoutYoutubeDates(result.videos),
       feed: { ...(attributes.feed || {}), enabled: false },
     });
 

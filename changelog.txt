@@ -2,7 +2,7 @@
 
 Full change list of every Video Gallery Block release. The readme.txt shows only the latest.
 
-= 1.8.4 =
+= 1.8.3 =
 * Security: Text typed into block markup can no longer add its own CSS to the page.
 * Security: Previews by Contributors no longer use the site's YouTube API quota.
 * Security: Shortcodes typed into a video title or album name show as text and no longer run.
@@ -24,8 +24,6 @@ Full change list of every Video Gallery Block release. The readme.txt shows only
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 * Tweak: The Settings page lists exactly what is deleted on uninstall.
 * Tweak: The customer stories pattern uses neutral sample names.
-
-= 1.8.3 - 13 December 2026 =
 * Security: The block preview no longer saves thumbnails for users who cannot upload files.
 * Update: The upgrade link on the Welcome tab no longer shows a crown icon.
 * Security: Block style values that could break out of their CSS rule are now ignored.

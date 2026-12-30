@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, himur98
 Tags: video gallery, youtube gallery, vimeo gallery, youtube feed, video playlist
 Tested up to: 7.2
-Stable tag: 1.8.4
+Stable tag: 1.8.3
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -151,7 +151,7 @@ The Help & Demos and Upgrade pages are shown only to administrators. They make n
 == Source Code ==
 
 The non-minified source code is public on GitHub:
-* **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free), version [1.8.4](https://github.com/bPlugins/video-gallery-block-free/tree/v1.8.4)
+* **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free), version [1.8.3](https://github.com/bPlugins/video-gallery-block-free/tree/v1.8.3)
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
 
 To build it, clone both repositories into the same parent folder, check out the `v3.2.1` tag in `bpl-tools` and run `npm ci` there, then `npm install` and `npm run build` in the plugin folder.
@@ -175,7 +175,7 @@ This plugin uses the following third-party libraries. The licence texts are in `
 
 == Changelog ==
 
-= 1.8.4 =
+= 1.8.3 =
 * Security: Text typed into block markup can no longer add its own CSS to the page.
 * Security: Previews by Contributors no longer use the site's YouTube API quota.
 * Security: Shortcodes typed into a video title or album name show as text and no longer run.
@@ -197,8 +197,6 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * Tweak: The refund texts on the Pricing and Feature Comparison pages match our refund policy.
 * Tweak: The Settings page lists exactly what is deleted on uninstall.
 * Tweak: The customer stories pattern uses neutral sample names.
-
-= 1.8.3 - 13 December 2026 =
 * Security: Block style values that could break out of their CSS rule are ignored. Feed and lookup requests are limited per page view. The YouTube feed and the AI helper are for Authors and above.
 * New: Shortcode name `[vidgalblk_video_gallery]`. The old `[video_gallery]` keeps working.
 * Update: The dashboard no longer loads anything from other sites. AI Setup no longer installs or turns on plugins for you. Tested up to WordPress 7.2.

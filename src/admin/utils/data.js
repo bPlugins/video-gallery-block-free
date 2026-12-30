@@ -249,7 +249,7 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
     {
-      version: "1.8.4",
+      version: "1.8.3",
       type: "update",
       list: [
         __(
@@ -336,12 +336,6 @@ export const welcomeInfo = (adminUrl = "") => ({
           "<strong>Tweak:</strong> The customer stories pattern uses neutral sample names.",
           "video-gallery-block",
         ),
-      ],
-    },
-    {
-      version: "1.8.3 - 13 December 2026",
-      type: "update",
-      list: [
         __(
           "<strong>Security:</strong> Block style values that could break out of their CSS rule are now ignored.",
           "video-gallery-block",

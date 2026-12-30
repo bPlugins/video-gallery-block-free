@@ -152,9 +152,9 @@ The Help & Demos and Upgrade pages are shown only to administrators. They make n
 
 The non-minified source code is public on GitHub:
 * **Plugin source:** [github.com/bPlugins/video-gallery-block-free](https://github.com/bPlugins/video-gallery-block-free), version [1.8.3](https://github.com/bPlugins/video-gallery-block-free/tree/v1.8.3)
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version 3.2.1, commit [93af000](https://github.com/bPlugins/bpl-tools/tree/93af000)
 
-To build it, clone both repositories into the same parent folder, check out the `v3.2.1` tag in `bpl-tools` and run `npm ci` there, then `npm install` and `npm run build` in the plugin folder.
+To build it, clone both repositories into the same parent folder, check out commit `93af000` in `bpl-tools` and run `npm ci` there, then `npm install` and `npm run build` in the plugin folder.
 
 == Third-Party Libraries ==
 

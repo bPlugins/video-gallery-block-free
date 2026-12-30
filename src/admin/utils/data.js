@@ -277,6 +277,10 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
+          "<strong>Privacy:</strong> Upload times of YouTube videos are refreshed every week and are no longer saved inside the gallery. To remove a time saved by an older version, open the gallery in the editor and save it.",
+          "video-gallery-block",
+        ),
+        __(
           "<strong>Fix:</strong> A video title with an encoded quote no longer stops the lightbox and the filter.",
           "video-gallery-block",
         ),

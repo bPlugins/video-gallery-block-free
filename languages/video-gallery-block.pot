@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T02:21:45+00:00\n"
+"POT-Creation-Date: 2026-12-30T02:31:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -858,7 +858,7 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: includes/upload-dates.php:74
+#: includes/upload-dates.php:219
 msgid "Too many requests. Please wait a little and try again."
 msgstr ""
 
@@ -982,7 +982,7 @@ msgid "Video Gallery Block was turned off because Video Gallery Pro is active an
 msgstr ""
 
 #. translators: %d: video number within the gallery.
-#: src/blocks/video-gallery-block/render.php:179
+#: src/blocks/video-gallery-block/render.php:180
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Play video %d"
 msgstr ""
@@ -1588,6 +1588,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Security:</strong> Answers from YouTube and Vimeo are checked and cleaned before anything is saved."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Privacy:</strong> Upload times of YouTube videos are refreshed every week and are no longer saved inside the gallery. To remove a time saved by an older version, open the gallery in the editor and save it."
 msgstr ""
 
 #: build/admin/dashboard.js

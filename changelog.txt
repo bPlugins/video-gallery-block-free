@@ -9,6 +9,7 @@ Full change list of every Video Gallery Block release. The readme.txt shows only
 * Security: Colors saved in a block can no longer load an address in the editor.
 * Security: Vimeo caption text and track names show as plain text.
 * Security: Answers from YouTube and Vimeo are checked and cleaned before anything is saved.
+* Privacy: Upload times of YouTube videos are refreshed every week and are no longer saved inside the gallery. To remove a time saved by an older version, open the gallery in the editor and save it.
 * Fix: A video title with an encoded quote no longer stops the lightbox and the filter.
 * Fix: A block with damaged settings no longer breaks the page on PHP 8.
 * Fix: The gallery shortcode works when the gallery comes after another block or inside a group.

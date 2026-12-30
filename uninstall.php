@@ -94,8 +94,9 @@ $vidgalblk_uninstall_site = function () {
 		wp_delete_attachment( (int) $vidgalblk_attachment_id, true );
 	}
 
-	// Feed refreshes still waiting to run (a silent deactivation skips the usual clean up).
+	// Jobs still waiting to run (a silent deactivation skips the usual clean up).
 	wp_unschedule_hook( 'vidgalblk_refresh_feed' );
+	wp_unschedule_hook( 'vidgalblk_clean_upload_dates' );
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API deletes options by prefix, and uninstall runs once.
 	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'vidgalblk_cthumb_%' OR option_name LIKE 'vidgalblk_clock_%'" );
 

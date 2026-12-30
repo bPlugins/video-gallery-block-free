@@ -59,13 +59,158 @@ function vidgalblk_upload_dates_source( $url ) {
 	return $id ? array( 'file', (int) $id ) : null;
 }
 
+/** How long an outdated date may still be shown while it cannot be refreshed. With its week, under YouTube's 30 days. */
+const VIDGALBLK_UPLOAD_DATES_GRACE = 3 * WEEK_IN_SECONDS;
+
 /**
- * Dates found so far, "provider:id" => array( date, expiry ), in one option that does not autoload.
+ * Dates found so far, "provider:id" => array( date, refresh time ), in one option that does not autoload.
  * Only dates the provider returned are kept, so a request cannot make rows.
  */
 function vidgalblk_upload_dates_store() {
 	$store = get_option( 'vidgalblk_upload_dates', array() );
 	return is_array( $store ) ? $store : array();
+}
+
+/** The entries that may still be kept. */
+function vidgalblk_upload_dates_alive( $store ) {
+	$oldest = time() - VIDGALBLK_UPLOAD_DATES_GRACE;
+	return array_filter(
+		$store,
+		static function ( $entry ) use ( $oldest ) {
+			return is_array( $entry ) && isset( $entry[0], $entry[1] ) && is_string( $entry[0] ) && $entry[1] > $oldest;
+		}
+	);
+}
+
+/** Saves dates just looked up, "provider:id" => ISO date, for a week. */
+function vidgalblk_upload_dates_save( $found ) {
+	// Another request may have saved dates meanwhile; read the option again so they are kept.
+	wp_cache_delete( 'vidgalblk_upload_dates', 'options' );
+	$store = vidgalblk_upload_dates_store();
+	foreach ( $found as $key => $date ) {
+		$store[ $key ] = array( $date, time() + WEEK_IN_SECONDS );
+	}
+	$store = vidgalblk_upload_dates_alive( $store );
+	uasort(
+		$store,
+		static function ( $a, $b ) {
+			return $b[1] <=> $a[1];
+		}
+	);
+	update_option( 'vidgalblk_upload_dates', array_slice( $store, 0, 2000, true ), false );
+	vidgalblk_upload_dates_schedule();
+}
+
+function vidgalblk_upload_dates_schedule() {
+	if ( ! wp_next_scheduled( 'vidgalblk_clean_upload_dates' ) ) {
+		wp_schedule_single_event( time() + DAY_IN_SECONDS, 'vidgalblk_clean_upload_dates' );
+	}
+}
+
+/** Once a day while there are dates: deletes the ones that were not refreshed in time. */
+function vidgalblk_upload_dates_clean() {
+	$store = vidgalblk_upload_dates_store();
+	$alive = vidgalblk_upload_dates_alive( $store );
+	if ( ! $alive ) {
+		delete_option( 'vidgalblk_upload_dates' );
+		return;
+	}
+	if ( count( $alive ) !== count( $store ) ) {
+		update_option( 'vidgalblk_upload_dates', $alive, false );
+	}
+	vidgalblk_upload_dates_schedule();
+}
+add_action( 'vidgalblk_clean_upload_dates', 'vidgalblk_upload_dates_clean' );
+
+// Dates stored before there was a clean up.
+add_action(
+	'admin_init',
+	static function () {
+		if ( vidgalblk_upload_dates_store() ) {
+			vidgalblk_upload_dates_schedule();
+		}
+	}
+);
+
+/** Asks YouTube for the dates of up to 50 video ids: "youtube:id" => ISO date, or WP_Error. */
+function vidgalblk_upload_dates_youtube( $ids ) {
+	$data = vidgalblk_feed_api( 'videos', array( 'part' => 'snippet', 'id' => implode( ',', $ids ), 'maxResults' => 50 ) );
+	if ( is_wp_error( $data ) ) {
+		return $data;
+	}
+	$found = array();
+	foreach ( is_array( $data['items'] ?? null ) ? $data['items'] : array() as $item ) {
+		$date = isset( $item['snippet']['publishedAt'] ) ? strtotime( (string) $item['snippet']['publishedAt'] ) : false;
+		// Only the videos that were asked for, so nothing else in the answer is stored.
+		if ( $date && is_string( $item['id'] ?? null ) && in_array( $item['id'], $ids, true ) ) {
+			$found[ 'youtube:' . $item['id'] ] = gmdate( 'c', $date );
+		}
+	}
+	return $found;
+}
+
+/**
+ * Gives a gallery's own YouTube videos their upload date. YouTube lets a site keep it for 30 days
+ * only, so it comes from the store above, never from the date an older version saved in the block.
+ *
+ * @param array $videos    The gallery's own videos.
+ * @param bool  $show_time Whether upload times are shown.
+ */
+function vidgalblk_upload_dates_for_videos( $videos, $show_time ) {
+	$keys = array(); // index => "youtube:id".
+	foreach ( $videos as $i => $video ) {
+		// With upload times off, only a video that had a date needs one (for the video schema).
+		if ( ! is_array( $video ) || ( ! $show_time && empty( $video['uploadDate'] ) ) ) {
+			continue;
+		}
+		$source = vidgalblk_upload_dates_source( $video['video'] ?? '' );
+		if ( $source && 'youtube' === $source[0] ) {
+			$keys[ $i ] = 'youtube:' . $source[1];
+		}
+	}
+	if ( ! $keys ) {
+		return $videos;
+	}
+
+	$dates = vidgalblk_upload_dates_alive( vidgalblk_upload_dates_store() );
+	$due   = array();
+	foreach ( array_unique( $keys ) as $key ) {
+		if ( ! isset( $dates[ $key ] ) || $dates[ $key ][1] <= time() ) {
+			$due[] = substr( $key, 8 );
+		}
+	}
+
+	$api_key = vidgalblk_feed_api_key();
+	// A preview by someone who may not spend the site's API quota shows only stored dates.
+	if ( $due && '' !== $api_key && ! ( is_user_logged_in() && vidgalblk_is_preview_request() && ! vidgalblk_can_use_remote() ) ) {
+		foreach ( array_chunk( $due, 50 ) as $ids ) {
+			// The same question is not repeated on every page view when it fails or a video is gone.
+			$asked = 'vidgalblk_ud_' . md5( $api_key . implode( ',', $ids ) );
+			if ( get_transient( $asked ) ) {
+				continue;
+			}
+			if ( ! vidgalblk_render_budget( 'upload_dates', 1 ) ) {
+				break;
+			}
+			$found = vidgalblk_upload_dates_youtube( $ids );
+			set_transient( $asked, 1, is_wp_error( $found ) ? 10 * MINUTE_IN_SECONDS : DAY_IN_SECONDS );
+			if ( ! is_wp_error( $found ) && $found ) {
+				vidgalblk_upload_dates_save( $found );
+				foreach ( $found as $key => $date ) {
+					$dates[ $key ] = array( $date );
+				}
+			}
+		}
+	}
+
+	foreach ( $keys as $i => $key ) {
+		if ( isset( $dates[ $key ] ) ) {
+			$videos[ $i ]['uploadDate'] = $dates[ $key ][0];
+		} else {
+			unset( $videos[ $i ]['uploadDate'] );
+		}
+	}
+	return $videos;
 }
 
 function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
@@ -111,14 +256,8 @@ function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
 			}
 		}
 		if ( $ids && '' !== vidgalblk_feed_api_key() ) {
-			$data = vidgalblk_feed_api( 'videos', array( 'part' => 'snippet', 'id' => implode( ',', array_keys( $ids ) ), 'maxResults' => 50 ) );
-			foreach ( is_array( $data ) ? ( $data['items'] ?? array() ) : array() as $item ) {
-				$date = isset( $item['snippet']['publishedAt'] ) ? strtotime( (string) $item['snippet']['publishedAt'] ) : false;
-				// Only the videos that were asked for, so nothing else in the answer is stored.
-				if ( $date && is_string( $item['id'] ?? null ) && isset( $ids[ $item['id'] ] ) ) {
-					$found[ 'youtube:' . $item['id'] ] = gmdate( 'c', $date );
-				}
-			}
+			$dates = vidgalblk_upload_dates_youtube( array_map( 'strval', array_keys( $ids ) ) );
+			$found = is_wp_error( $dates ) ? array() : $dates;
 		}
 
 		// Vimeo: its public oEmbed answer has the upload date. Built from the id alone.
@@ -145,28 +284,9 @@ function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
 			$out[ $i ] = $found[ $source[0] . ':' . $source[1] ] ?? '';
 		}
 
-		// A date never changes: kept a week. Misses are not kept, so a key added later is noticed.
+		// Misses are not kept, so a key added later is noticed.
 		if ( $found ) {
-			// Another request may have saved dates meanwhile; read the option again so they are kept.
-			wp_cache_delete( 'vidgalblk_upload_dates', 'options' );
-			$store = vidgalblk_upload_dates_store();
-			$now   = time();
-			foreach ( $found as $key => $date ) {
-				$store[ $key ] = array( $date, $now + WEEK_IN_SECONDS );
-			}
-			$store = array_filter(
-				$store,
-				static function ( $entry ) use ( $now ) {
-					return is_array( $entry ) && isset( $entry[1] ) && $entry[1] > $now;
-				}
-			);
-			uasort(
-				$store,
-				static function ( $a, $b ) {
-					return $b[1] <=> $a[1];
-				}
-			);
-			update_option( 'vidgalblk_upload_dates', array_slice( $store, 0, 2000, true ), false );
+			vidgalblk_upload_dates_save( $found );
 		}
 	}
 

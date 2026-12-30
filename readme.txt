@@ -110,7 +110,7 @@ Use the WordPress.org support forum. Step by step guides are in the [documentati
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts, icon and sample video ship with the plugin. The services below are contacted only to show the videos you add, or when you open a dashboard page that needs one.
 
 = YouTube (Google) =
-* **YouTube Data API** (`https://www.googleapis.com/youtube/v3/`): used only for a YouTube channel or playlist feed, and for "Show upload time". Your server sends the channel or playlist ID (or the video IDs), your own API key and your site's address, when the feed refreshes on the schedule you chose or when you click Check now. When you paste an API key, your server sends it once to check that it works.
+* **YouTube Data API** (`https://www.googleapis.com/youtube/v3/`): used only for a YouTube channel or playlist feed, and for "Show upload time". Your server sends the channel or playlist ID (or the video IDs), your own API key and your site's address, when the feed refreshes on the schedule you chose or when you click Check now. When you paste an API key, your server sends it once to check that it works. Your site keeps the answers for up to 30 days, then refreshes or deletes them. If you copy a feed's videos to My videos, their links, titles and lengths are saved in your gallery.
 * **YouTube oEmbed** (`https://www.youtube.com/oembed`): when you paste a single video's link as a feed, your server sends that link to find the video's channel. When you add a YouTube video in the editor, WordPress asks oEmbed for its title and thumbnail.
 * **Thumbnails** (`https://img.youtube.com`, `https://i.ytimg.com`): your server downloads a video's thumbnail by its video ID and saves it to your Media Library, so visitors load it from your site. Until it is saved, and in the editor, it loads from YouTube.
 * **Player** (`https://www.youtube-nocookie.com`, `https://www.youtube.com`): when a visitor plays a YouTube video, the player loads from YouTube with the video ID, and YouTube receives the visitor's IP address and browser details. With the ask-before-loading option on, nothing loads until the visitor agrees.
@@ -182,6 +182,7 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * Security: Colors saved in a block can no longer load an address in the editor.
 * Security: Vimeo caption text and track names show as plain text.
 * Security: Answers from YouTube and Vimeo are checked and cleaned before anything is saved.
+* Privacy: Upload times of YouTube videos are refreshed every week and are no longer saved inside the gallery. To remove a time saved by an older version, open the gallery in the editor and save it.
 * Fix: A video title with an encoded quote no longer stops the lightbox and the filter.
 * Fix: A block with damaged settings no longer breaks the page on PHP 8.
 * Fix: The gallery shortcode works when the gallery comes after another block or inside a group.

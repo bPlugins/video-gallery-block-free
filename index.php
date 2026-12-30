@@ -131,9 +131,12 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
             update_option( 'vidgalblk_activation_redirect', true );
         }
 
-        // Pending feed refreshes would run with no plugin to handle them. A stale feed schedules a new one.
+        // Pending jobs would run with no plugin to handle them. A stale feed schedules a new one.
         public function onDeactivation() {
             wp_unschedule_hook( 'vidgalblk_refresh_feed' );
+            // Nothing would clean the YouTube dates while the plugin is off.
+            wp_unschedule_hook( 'vidgalblk_clean_upload_dates' );
+            delete_option( 'vidgalblk_upload_dates' );
         }
 
         public function maybeRedirectAfterActivation() {

@@ -8,6 +8,8 @@
  * editor preview, render.php, the page script -- can tell them apart.
  */
 
+import { getYoutubeId } from "./functions";
+
 /** Media Library's stand-in icon for a file with no picture of its own. */
 const isDefaultIcon = (src) => !src || /\/wp-includes\/images\/media\//.test(src);
 
@@ -62,7 +64,8 @@ export const feedItemToItem = (item, dateAdded) => {
     dateAdded: Number(item?.dateAdded) > 0 ? Number(item.dateAdded) : dateAdded,
   };
 
-  if (item?.uploadDate) {
+  // A YouTube date is looked up again when it is shown, not saved in the block.
+  if (item?.uploadDate && !getYoutubeId(item.video)) {
     copy.uploadDate = item.uploadDate;
   }
   if (item?.duration) {

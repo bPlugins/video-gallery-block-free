@@ -49,6 +49,7 @@ if ( null !== $vidgalblk_feed_videos ) {
 		$vidgalblk_videos,
 		$attributes['options']['shortsFilter'] ?? 'all'
 	);
+	$vidgalblk_videos = vidgalblk_upload_dates_for_videos( $vidgalblk_videos, ! empty( $attributes['options']['showUploadTime'] ) );
 }
 $vidgalblk_videos     = vidgalblk_apply_sort_order(
 	$vidgalblk_videos,

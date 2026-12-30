@@ -46,8 +46,8 @@ const Edit = (props) => {
    */
   const feed = attributes.feed || {};
   const isFeed = !!feed.enabled;
-  // "Show upload time": the gallery's own videos get their upload date (a feed's already have it).
-  useUploadDates(clientId, attributes.videos, !isFeed && !!attributes.options?.showUploadTime);
+  // "Show upload time": the gallery's own videos with their upload date (a feed's already have it).
+  const datedVideos = useUploadDates(clientId, attributes.videos, !isFeed && !!attributes.options?.showUploadTime);
   const keyState = useYoutubeKey(isFeed);
   // Vimeo needs no key; only a YouTube link waits for one.
   const canLoadFeed = !!keyState.connected || isVimeoFeedUrl(feed.url);
@@ -67,7 +67,9 @@ const Edit = (props) => {
   const galleryAttributes =
     isFeed && feedVideos
       ? { ...attributes, videos: feedVideos, albums: [] }
-      : attributes;
+      : datedVideos === attributes.videos
+        ? attributes
+        : { ...attributes, videos: datedVideos };
 
   /*
    * The video being edited, kept inside the gallery's own list.

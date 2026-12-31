@@ -7,6 +7,7 @@ class VIDGALBLK_VideoGallery{
         $this -> loaded_classes();
     }
     function loaded_classes(){
+		require_once VIDGALBLK_DIR_PATH . 'includes/rootPlugin/inc/GalleriesRestController.php';
 		require_once VIDGALBLK_DIR_PATH . 'includes/rootPlugin/inc/Init.php';
 		require_once VIDGALBLK_DIR_PATH . 'includes/rootPlugin/inc/BlockEditor.php';
 		require_once VIDGALBLK_DIR_PATH . 'includes/rootPlugin/inc/Enqueue.php';

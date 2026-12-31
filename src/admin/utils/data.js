@@ -277,6 +277,38 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
+          "<strong>Security:</strong> Video titles are cleaned again on the page, so markup in a title, also in a feed saved by an older version, cannot run a script.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Galleries can be read through the REST API only by users who can edit posts.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Editor previews no longer ask Vimeo for pictures or save them.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> With Ask before loading on, a video link typed in the poster field also waits for the visitor's consent.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The line under the album filter bar takes theme colors too.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The lightbox styles and the sidebar spacing of this block no longer reach other elements and blocks.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Video Gallery Pro is found when the plugin folder is a link to another place.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Update:</strong> React Router 7.18.8.",
+          "video-gallery-block",
+        ),
+        __(
           "<strong>Privacy:</strong> Upload times of YouTube videos are refreshed every week and are no longer saved inside the gallery. To remove a time saved by an older version, open the gallery in the editor and save it.",
           "video-gallery-block",
         ),

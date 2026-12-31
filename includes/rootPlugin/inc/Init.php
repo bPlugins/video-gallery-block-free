@@ -36,6 +36,8 @@ class Init {
 				'item_updated'          => __('Video Gallery Updated', 'video-gallery-block'),
 			],
             'show_in_rest' => true,
+			// The galleries are not public, so reading them over REST needs a user who can edit posts.
+			'rest_controller_class' => GalleriesRestController::class,
 			'public' => false,
 			'show_ui' => true,
 			'show_in_menu' => true,

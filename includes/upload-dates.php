@@ -182,7 +182,7 @@ function vidgalblk_upload_dates_for_videos( $videos, $show_time ) {
 
 	$api_key = vidgalblk_feed_api_key();
 	// A preview by someone who may not spend the site's API quota shows only stored dates.
-	if ( $due && '' !== $api_key && ! ( is_user_logged_in() && vidgalblk_is_preview_request() && ! vidgalblk_can_use_remote() ) ) {
+	if ( $due && '' !== $api_key && vidgalblk_render_may_look_up() ) {
 		foreach ( array_chunk( $due, 50 ) as $ids ) {
 			// The same question is not repeated on every page view when it fails or a video is gone.
 			$asked = 'vidgalblk_ud_' . md5( $api_key . implode( ',', $ids ) );
@@ -214,7 +214,7 @@ function vidgalblk_upload_dates_for_videos( $videos, $show_time ) {
 }
 
 function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
-	// Contributors get fewer lookups, since each one can spend the site's API quota.
+	// Contributors get fewer lookups, and none that spends the site's YouTube quota.
 	if ( vidgalblk_throttled( 'upload_dates', vidgalblk_can_use_remote() ? 120 : 20 ) ) {
 		return new WP_Error( 'vidgalblk_rate', __( 'Too many requests. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
 	}
@@ -255,7 +255,7 @@ function vidgalblk_upload_dates_rest( WP_REST_Request $request ) {
 				$ids[ $source[1] ] = true;
 			}
 		}
-		if ( $ids && '' !== vidgalblk_feed_api_key() ) {
+		if ( $ids && '' !== vidgalblk_feed_api_key() && vidgalblk_can_use_remote() ) {
 			$dates = vidgalblk_upload_dates_youtube( array_map( 'strval', array_keys( $ids ) ) );
 			$found = is_wp_error( $dates ) ? array() : $dates;
 		}

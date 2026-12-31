@@ -19,6 +19,51 @@ function vidgalblk_feed_pages( $count ) {
 	return (int) max( 1, min( VIDGALBLK_FEED_MAX / VIDGALBLK_FEED_PAGE, ceil( (int) $count / VIDGALBLK_FEED_PAGE ) ) );
 }
 
+/** A text from YouTube or Vimeo, or '' when they sent a list or nothing. */
+function vidgalblk_feed_text( $value ) {
+	return is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
+}
+
+/**
+ * A saved list, cleaned as a new one is: versions before 1.8.3 kept the texts of
+ * YouTube and Vimeo as they came. The saved row itself is not changed.
+ */
+function vidgalblk_feed_clean_data( $data ) {
+	$videos = array();
+	foreach ( is_array( $data['videos'] ?? null ) ? $data['videos'] : array() as $video ) {
+		$link = is_array( $video ) && is_string( $video['video'] ?? null ) ? $video['video'] : '';
+		if ( ! preg_match( '#^https://(?:www\.youtube\.com/(?:watch\?v=|shorts/)[\w-]{11}|vimeo\.com/\d+)$#D', $link ) ) {
+			continue;
+		}
+		$clean = array(
+			'video'      => $link,
+			'caption'    => vidgalblk_feed_text( $video['caption'] ?? '' ),
+			'albs'       => array(),
+			'dateAdded'  => is_numeric( $video['dateAdded'] ?? null ) ? (int) $video['dateAdded'] : 0,
+			'uploadDate' => vidgalblk_feed_text( $video['uploadDate'] ?? '' ),
+		);
+		if ( isset( $video['poster'] ) ) {
+			$clean['poster'] = vidgalblk_vimeo_image( $video['poster'] );
+		}
+		if ( isset( $video['channel'] ) ) {
+			$clean['channel'] = vidgalblk_feed_text( $video['channel'] );
+		}
+		if ( isset( $video['channelUrl'] ) ) {
+			$page                = is_string( $video['channelUrl'] ) ? $video['channelUrl'] : '';
+			$clean['channelUrl'] = preg_match( '#^https://(?:www\.youtube\.com|vimeo\.com)/#', $page ) ? esc_url_raw( $page ) : '';
+		}
+		$videos[] = $clean;
+	}
+
+	return array(
+		'title'         => vidgalblk_feed_text( $data['title'] ?? '' ),
+		'kind'          => 'playlist' === ( $data['kind'] ?? '' ) ? 'playlist' : 'channel',
+		'provider'      => 'vimeo' === ( $data['provider'] ?? '' ) ? 'vimeo' : 'youtube',
+		'shortsApplied' => ! empty( $data['shortsApplied'] ),
+		'videos'        => $videos,
+	);
+}
+
 function vidgalblk_feed_api_key() {
 	if ( defined( 'VIDGALBLK_YOUTUBE_API_KEY' ) && VIDGALBLK_YOUTUBE_API_KEY ) {
 		return (string) VIDGALBLK_YOUTUBE_API_KEY;
@@ -123,12 +168,12 @@ function vidgalblk_feed_api( $endpoint, $query, $key = null ) {
 	$reasons = array();
 	if ( isset( $body['error']['errors'] ) && is_array( $body['error']['errors'] ) ) {
 		foreach ( $body['error']['errors'] as $error ) {
-			$reasons[] = $error['reason'] ?? '';
+			$reasons[] = is_array( $error ) && is_string( $error['reason'] ?? null ) ? $error['reason'] : '';
 		}
 	}
 	if ( isset( $body['error']['details'] ) && is_array( $body['error']['details'] ) ) {
 		foreach ( $body['error']['details'] as $detail ) {
-			$reasons[] = $detail['reason'] ?? '';
+			$reasons[] = is_array( $detail ) && is_string( $detail['reason'] ?? null ) ? $detail['reason'] : '';
 		}
 	}
 	$reasons = array_filter( $reasons );
@@ -209,6 +254,9 @@ function vidgalblk_feed_fetch( $url, $shorts, $pages = 1 ) {
 		$title   = $info['items'][0]['snippet']['title'] ?? '';
 		$kind    = 'channel';
 		$uploads = $info['items'][0]['contentDetails']['relatedPlaylists']['uploads'];
+		if ( ! is_string( $uploads ) || ! preg_match( '#^UU[\w-]+$#D', $uploads ) ) {
+			return new WP_Error( 'vidgalblk_feed_api_error', __( 'YouTube sent something we could not read. Please try again later.', 'video-gallery-block' ) );
+		}
 		$suffix  = substr( $uploads, 2 );
 
 		$prefixes    = array(
@@ -247,42 +295,45 @@ function vidgalblk_feed_fetch( $url, $shorts, $pages = 1 ) {
 			return $page;
 		}
 
-		$items['items'] = array_merge( $items['items'], (array) ( $page['items'] ?? array() ) );
-		$token          = (string) ( $page['nextPageToken'] ?? '' );
+		$items['items'] = array_merge( $items['items'], is_array( $page['items'] ?? null ) ? $page['items'] : array() );
+		$token          = is_string( $page['nextPageToken'] ?? null ) ? $page['nextPageToken'] : '';
 	} while ( '' !== $token && ++$read < $pages );
 
 	$videos = array();
-	foreach ( (array) ( $items['items'] ?? array() ) as $item ) {
+	foreach ( $items['items'] as $item ) {
+		if ( ! is_array( $item ) ) {
+			continue;
+		}
 		$video_id = $item['contentDetails']['videoId'] ?? '';
 		$privacy  = $item['status']['privacyStatus'] ?? 'public';
 
 		// Private and deleted videos stay listed in playlists, as placeholders.
-		if ( ! preg_match( '#^[\w-]{11}$#', $video_id ) || 'private' === $privacy || 'privacyStatusUnspecified' === $privacy ) {
+		if ( ! is_string( $video_id ) || ! preg_match( '#^[\w-]{11}$#D', $video_id ) || 'private' === $privacy || 'privacyStatusUnspecified' === $privacy ) {
 			continue;
 		}
 
 		$published = $item['contentDetails']['videoPublishedAt'] ?? ( $item['snippet']['publishedAt'] ?? '' );
-		$timestamp = $published ? strtotime( $published ) : false;
-		$owner_id  = (string) ( $item['snippet']['videoOwnerChannelId'] ?? '' );
+		$timestamp = is_string( $published ) && $published ? strtotime( $published ) : false;
+		$owner_id  = is_string( $item['snippet']['videoOwnerChannelId'] ?? null ) ? $item['snippet']['videoOwnerChannelId'] : '';
 
 		$videos[] = array(
 			'video'      => ( 'only' === $shorts && $applied )
 				? 'https://www.youtube.com/shorts/' . $video_id
 				: 'https://www.youtube.com/watch?v=' . $video_id,
-			'caption'    => sanitize_text_field( (string) ( $item['snippet']['title'] ?? '' ) ),
+			'caption'    => vidgalblk_feed_text( $item['snippet']['title'] ?? '' ),
 			'albs'       => array(),
 			// Milliseconds, like the editor's own `Date.now()` stamps, so the
 			// Newest/Oldest sort treats feed videos the same as added ones.
 			'dateAdded'  => $timestamp ? $timestamp * 1000 : 0,
 			'uploadDate' => $timestamp ? gmdate( 'c', $timestamp ) : '',
 			// The video's own channel (a playlist can mix channels).
-			'channel'    => sanitize_text_field( (string) ( $item['snippet']['videoOwnerChannelTitle'] ?? '' ) ),
-			'channelUrl' => preg_match( '#^[\w-]+$#', $owner_id ) ? 'https://www.youtube.com/channel/' . $owner_id : '',
+			'channel'    => vidgalblk_feed_text( $item['snippet']['videoOwnerChannelTitle'] ?? '' ),
+			'channelUrl' => preg_match( '#^[\w-]+$#D', $owner_id ) ? 'https://www.youtube.com/channel/' . $owner_id : '',
 		);
 	}
 
 	return array(
-		'title'         => sanitize_text_field( (string) $title ),
+		'title'         => vidgalblk_feed_text( $title ),
 		'kind'          => $kind,
 		'provider'      => 'youtube',
 		'shortsApplied' => $applied,
@@ -347,7 +398,10 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages
 	if ( false === $cached ) {
 		$cached = get_transient( vidgalblk_feed_cache_key( $url, $shorts, $pages, true ) );
 	}
-	$has = is_array( $cached ) && isset( $cached['data'], $cached['time'] );
+	$has = is_array( $cached ) && isset( $cached['data'], $cached['time'] ) && is_array( $cached['data'] );
+	if ( $has ) {
+		$cached['data'] = vidgalblk_feed_clean_data( $cached['data'] );
+	}
 
 	// A failed lookup is remembered for 10 minutes, so a broken or removed list
 	// does not call the API again on every page view. The API key is part of the
@@ -444,11 +498,11 @@ function vidgalblk_feed_video_owner( $url ) {
 
 	if ( preg_match( '#(^|\.)vimeo\.com$#', $host ) ) {
 		$endpoint = 'https://vimeo.com/api/oembed.json';
-		$owner_re = '#^https://vimeo\.com/[\w-]+/?$#';
+		$owner_re = '#^https://vimeo\.com/[\w-]+/?$#D';
 		$id       = 'vm_' . vidgalblk_vimeo_id( $url );
 	} elseif ( preg_match( '#(^|\.)(youtube\.com|youtu\.be)$#', $host ) ) {
 		$endpoint = 'https://www.youtube.com/oembed';
-		$owner_re = '#^https://www\.youtube\.com/(@[^/?\#]+|channel/UC[\w-]{22}|user/[^/?\#]+|c/[^/?\#]+)/?$#u';
+		$owner_re = '#^https://www\.youtube\.com/(@[^/?\#]+|channel/UC[\w-]{22}|user/[^/?\#]+|c/[^/?\#]+)/?$#uD';
 		$id       = 'yt_' . vidgalblk_youtube_id( $url );
 	} else {
 		return null;
@@ -481,11 +535,11 @@ function vidgalblk_feed_video_owner( $url ) {
 
 	if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
-		$link = isset( $body['author_url'] ) ? (string) $body['author_url'] : '';
+		$link = is_array( $body ) && is_string( $body['author_url'] ?? null ) ? $body['author_url'] : '';
 		if ( preg_match( $owner_re, $link ) ) {
 			$owner = array(
 				'url'  => esc_url_raw( $link ),
-				'name' => sanitize_text_field( (string) ( $body['author_name'] ?? '' ) ),
+				'name' => vidgalblk_feed_text( $body['author_name'] ?? '' ),
 			);
 		}
 	}
@@ -515,8 +569,9 @@ function vidgalblk_feed_videos_for_block( $attributes ) {
 	);
 
 	if ( is_wp_error( $result ) ) {
-		// An empty gallery must not be kept by a page cache.
-		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		// An empty gallery must not be kept by a page cache, unless only a new link in the block can fill it.
+		$lasting = array( 'vidgalblk_feed_unsupported', 'vidgalblk_feed_single_video', 'vidgalblk_feed_not_found' );
+		if ( ! in_array( $result->get_error_code(), $lasting, true ) && ! defined( 'DONOTCACHEPAGE' ) ) {
 			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- the name page cache plugins look for.
 			define( 'DONOTCACHEPAGE', true );
 		}

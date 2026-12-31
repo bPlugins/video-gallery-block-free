@@ -103,7 +103,8 @@ const pickDevice = (value, order) => {
 };
 // The line under the filter buttons: hidden, or its own color / thickness.
 // Nothing set keeps the stylesheet's 1px grey line.
-const DIVIDER_COLOR = /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%deg]+\)|var\(--[\w-]+\))$/i;
+// Any color the browser knows, theme colors too. Unsafe text was emptied by safeStyles.
+const isColor = (value) => window.CSS?.supports?.("color", value);
 const filterDividerCSS = (divider, barSl) => {
   if (!divider || "object" !== typeof divider) return "";
   if (false === divider.show) return `${barSl}{border-bottom: 0;}`;
@@ -112,7 +113,7 @@ const filterDividerCSS = (divider, barSl) => {
     parts.push(`border-bottom-width: ${Math.min(4, Math.max(1, parseInt(divider.width) || 1))}px;`);
   }
   const color = String(divider.color || "").trim();
-  if (color && DIVIDER_COLOR.test(color)) parts.push(`border-bottom-color: ${color};`);
+  if (color && isColor(color)) parts.push(`border-bottom-color: ${color};`);
   return parts.length ? `${barSl}{${parts.join("")}}` : "";
 };
 

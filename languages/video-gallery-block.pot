@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T06:44:05+00:00\n"
+"POT-Creation-Date: 2026-12-31T11:08:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -469,7 +469,7 @@ msgid "Email me about feed problems"
 msgstr ""
 
 #. translators: %s: a number of years.
-#: includes/helpers.php:898
+#: includes/helpers.php:959
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s year ago"
 msgid_plural "%s years ago"
@@ -477,7 +477,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of months.
-#: includes/helpers.php:900
+#: includes/helpers.php:961
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s month ago"
 msgid_plural "%s months ago"
@@ -485,7 +485,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of weeks.
-#: includes/helpers.php:902
+#: includes/helpers.php:963
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
@@ -493,7 +493,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of days.
-#: includes/helpers.php:904
+#: includes/helpers.php:965
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s day ago"
 msgid_plural "%s days ago"
@@ -501,7 +501,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of hours.
-#: includes/helpers.php:906
+#: includes/helpers.php:967
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s hour ago"
 msgid_plural "%s hours ago"
@@ -509,14 +509,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of minutes.
-#: includes/helpers.php:908
+#: includes/helpers.php:969
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s minute ago"
 msgid_plural "%s minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/helpers.php:916
+#: includes/helpers.php:977
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Just now"
 msgstr ""
@@ -804,6 +804,10 @@ msgstr ""
 msgid "Copy To Clipboard"
 msgstr ""
 
+#: includes/rootPlugin/inc/GalleriesRestController.php:17
+msgid "Sorry, you are not allowed to see video galleries."
+msgstr ""
+
 #: includes/rootPlugin/inc/Init.php:24
 msgid "Add New"
 msgstr ""
@@ -879,13 +883,13 @@ msgid "That does not look like a Vimeo profile, channel or showcase link."
 msgstr ""
 
 #: includes/vimeo-feed.php:56
-#: includes/vimeo-feed.php:130
-#: includes/vimeo-feed.php:135
+#: includes/vimeo-feed.php:128
+#: includes/vimeo-feed.php:133
 msgid "Your site could not reach Vimeo just now. Please try again in a minute."
 msgstr ""
 
 #: includes/vimeo-feed.php:66
-#: includes/vimeo-feed.php:138
+#: includes/vimeo-feed.php:136
 msgid "We could not find that on Vimeo. Check that the link opens on Vimeo and that it is public."
 msgstr ""
 
@@ -894,77 +898,81 @@ msgstr ""
 msgid "Vimeo answered with an error (%d). Please try again later."
 msgstr ""
 
-#: includes/vimeo-feed.php:146
+#: includes/vimeo-feed.php:144
 msgid "Vimeo sent something we could not read. Please try again later."
 msgstr ""
 
-#: includes/youtube-feed.php:34
+#: includes/youtube-feed.php:79
 msgid "Paste a YouTube or Vimeo channel or playlist link."
 msgstr ""
 
-#: includes/youtube-feed.php:61
+#: includes/youtube-feed.php:106
 msgid "That is not a YouTube or Vimeo link. Paste a channel link (youtube.com/@name, vimeo.com/name) or a playlist / showcase link."
 msgstr ""
 
-#: includes/youtube-feed.php:84
+#: includes/youtube-feed.php:129
 msgid "This is a link to one video, not a list. Paste the channel link (youtube.com/@name) or a playlist link (.../playlist?list=...) instead."
 msgstr ""
 
-#: includes/youtube-feed.php:87
+#: includes/youtube-feed.php:132
 msgid "That does not look like a YouTube channel or playlist link."
 msgstr ""
 
-#: includes/youtube-feed.php:95
+#: includes/youtube-feed.php:140
 msgid "Connect YouTube first: add your free API key in the block settings."
 msgstr ""
 
-#: includes/youtube-feed.php:112
+#: includes/youtube-feed.php:157
 msgid "Your site could not reach YouTube just now. Please try again in a minute."
 msgstr ""
 
-#: includes/youtube-feed.php:137
+#: includes/youtube-feed.php:182
 msgid "This API key is not valid. Copy it again from Google Cloud -- it starts with \"AIza\"."
 msgstr ""
 
-#: includes/youtube-feed.php:140
+#: includes/youtube-feed.php:185
 msgid "The key works, but \"YouTube Data API v3\" is not turned on for its Google Cloud project. Open step 2 in the block settings, click Enable, wait a minute, and try again."
 msgstr ""
 
-#: includes/youtube-feed.php:143
+#: includes/youtube-feed.php:188
 msgid "This key has a restriction that blocks your site. In Google Cloud, open the key and set \"Application restrictions\" to None. Limiting it to \"YouTube Data API v3\" under API restrictions is fine."
 msgstr ""
 
-#: includes/youtube-feed.php:146
+#: includes/youtube-feed.php:191
 msgid "This key's free daily YouTube quota is used up. Videos already shown stay up; new ones appear after the quota resets (midnight, Pacific time)."
 msgstr ""
 
-#: includes/youtube-feed.php:149
+#: includes/youtube-feed.php:194
 msgid "We could not find that channel or playlist. Check that the link opens on YouTube and that the playlist is public or unlisted."
 msgstr ""
 
 #. translators: %s: error message from YouTube.
-#: includes/youtube-feed.php:156
+#: includes/youtube-feed.php:201
 msgid "YouTube answered with an error: %s"
 msgstr ""
 
-#: includes/youtube-feed.php:181
+#: includes/youtube-feed.php:226
 msgid "We could not find that playlist. Check that it is public or unlisted, not private."
 msgstr ""
 
-#: includes/youtube-feed.php:206
+#: includes/youtube-feed.php:251
 msgid "We could not find that channel. Open it on YouTube and copy the link from the address bar."
 msgstr ""
 
-#: includes/youtube-feed.php:379
+#: includes/youtube-feed.php:258
+msgid "YouTube sent something we could not read. Please try again later."
+msgstr ""
+
+#: includes/youtube-feed.php:433
 msgid "Too many new links in a short time. Please wait a little and try again."
 msgstr ""
 
-#: includes/youtube-feed.php:384
-#: includes/youtube-feed.php:395
+#: includes/youtube-feed.php:438
+#: includes/youtube-feed.php:449
 msgid "This feed loads on the next page view."
 msgstr ""
 
-#: includes/youtube-feed.php:573
+#: includes/youtube-feed.php:628
 msgid "Too many refreshes. Please wait a little and try again."
 msgstr ""
 
@@ -1588,6 +1596,38 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Security:</strong> Answers from YouTube and Vimeo are checked and cleaned before anything is saved."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Security:</strong> Video titles are cleaned again on the page, so markup in a title, also in a feed saved by an older version, cannot run a script."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Security:</strong> Galleries can be read through the REST API only by users who can edit posts."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Security:</strong> Editor previews no longer ask Vimeo for pictures or save them."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> With Ask before loading on, a video link typed in the poster field also waits for the visitor's consent."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The line under the album filter bar takes theme colors too."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The lightbox styles and the sidebar spacing of this block no longer reach other elements and blocks."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Video Gallery Pro is found when the plugin folder is a link to another place."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Update:</strong> React Router 7.18.8."
 msgstr ""
 
 #: build/admin/dashboard.js

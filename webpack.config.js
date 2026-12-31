@@ -27,6 +27,27 @@ const dropGoogleFontImports = {
   },
 };
 
+// PeekBox's own rules start at `.peekbox`, for the whole page. Here they only reach this plugin's lightbox.
+const scopePeekbox = {
+  postcssPlugin: "scope-peekbox",
+  Once(root) {
+    if (!/[\\/]peekbox[\\/]/.test(root.source?.input?.file || "")) return;
+    root.walkAtRules("keyframes", (rule) => {
+      rule.params = rule.params.replace(/^peekbox-/, "vidgalblk-peekbox-");
+    });
+    root.walkDecls(/^animation/, (decl) => {
+      decl.value = decl.value.replace(/\bpeekbox-(spin|progress)\b/g, "vidgalblk-peekbox-$1");
+    });
+    root.walkRules((rule) => {
+      if ("atrule" === rule.parent.type && /keyframes$/.test(rule.parent.name)) return;
+      rule.selectors = rule.selectors.map((sel) => {
+        if (/^\.peekbox(?!-[a-z]|_)/.test(sel)) return ".vidgalblkLightbox" + sel;
+        return /^\.peekbox/.test(sel) ? ".vidgalblkLightbox " + sel : sel;
+      });
+    });
+  },
+};
+
 const withFontImportsDropped = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
@@ -38,7 +59,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopePeekbox],
       },
     },
   };

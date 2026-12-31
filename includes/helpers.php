@@ -28,6 +28,47 @@ function vidgalblk_is_preview_request() {
 	return ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( did_action( 'wp' ) && is_preview() );
 }
 
+/** Whether the block is rendered from attributes sent in a request (the block renderer), not from saved content. */
+function vidgalblk_unsaved_render( $set = null ) {
+	static $unsaved = false;
+	if ( null !== $set ) {
+		$unsaved = (bool) $set;
+	}
+	return $unsaved;
+}
+add_filter(
+	'rest_request_before_callbacks',
+	static function ( $response, $handler, $request ) {
+		vidgalblk_unsaved_render( 0 === strpos( $request->get_route(), '/wp/v2/block-renderer/' ) );
+		return $response;
+	},
+	10,
+	3
+);
+add_filter(
+	'rest_request_after_callbacks',
+	static function ( $response ) {
+		vidgalblk_unsaved_render( false );
+		return $response;
+	}
+);
+
+/**
+ * Whether this render may ask YouTube or Vimeo and keep the answer. Not for attributes
+ * sent with the request, and not for a preview by a user who may not use the remote services.
+ */
+function vidgalblk_render_may_look_up() {
+	if ( vidgalblk_unsaved_render() ) {
+		return false;
+	}
+	return ! ( is_user_logged_in() && vidgalblk_is_preview_request() && ! vidgalblk_can_use_remote() );
+}
+
+/** A picture address from Vimeo's own image server, or ''. */
+function vidgalblk_vimeo_image( $url ) {
+	return is_string( $url ) && preg_match( '#^https://i\.vimeocdn\.com/#', $url ) ? esc_url_raw( $url ) : '';
+}
+
 /**
  * JSON whose texts hold no plain square brackets, so a caption like "[audio]"
  * is not run as a shortcode later in the page. It reads back the same.
@@ -53,9 +94,13 @@ function vidgalblk_data_json( $value ) {
 	if ( is_array( $value ) ) {
 		array_walk_recursive(
 			$value,
-			static function ( &$item ) {
+			static function ( &$item, $key ) {
 				if ( is_string( $item ) ) {
 					$item = html_entity_decode( $item, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+					// Decoding can turn &lt;b&gt; into a real tag, so a title is cleaned again.
+					if ( 'caption' === $key ) {
+						$item = vidgalblk_clean_caption( $item );
+					}
 				}
 			}
 		);
@@ -172,7 +217,7 @@ function vidgalblk_vimeo_thumbnail( $video_id ) {
 	if ( false !== $cached ) {
 		return is_string( $cached ) ? $cached : '';
 	}
-	if ( ! vidgalblk_render_budget( 'vimeo_oembed', 10 ) ) {
+	if ( ! vidgalblk_render_may_look_up() || ! vidgalblk_render_budget( 'vimeo_oembed', 10 ) ) {
 		return '';
 	}
 
@@ -192,9 +237,7 @@ function vidgalblk_vimeo_thumbnail( $video_id ) {
 	if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
 		$data = json_decode( wp_remote_retrieve_body( $response ), true );
 
-		if ( ! empty( $data['thumbnail_url'] ) && is_string( $data['thumbnail_url'] ) ) {
-			$thumbnail = esc_url_raw( $data['thumbnail_url'] );
-		}
+		$thumbnail = is_array( $data ) ? vidgalblk_vimeo_image( $data['thumbnail_url'] ?? '' ) : '';
 	}
 
 	// A week for a hit, an hour for a miss: long enough not to matter, short
@@ -683,6 +726,16 @@ function vidgalblk_caption_tags() {
 	);
 }
 
+/** A video title: the allowed tags only, each one closed. */
+function vidgalblk_clean_caption( $caption ) {
+	return force_balance_tags( wp_kses( (string) $caption, vidgalblk_caption_tags() ) );
+}
+
+/** A link to a YouTube, Vimeo or Facebook video page, which is never a picture. */
+function vidgalblk_is_video_page( $url ) {
+	return '' !== vidgalblk_youtube_id( $url ) || '' !== vidgalblk_vimeo_id( $url ) || vidgalblk_is_facebook_video( $url );
+}
+
 
 /**
  * The drawn pictures the inserter patterns use: a data address, which
@@ -744,8 +797,16 @@ function vidgalblk_clean_videos( $videos ) {
 			}
 		}
 
+		// A video page typed as the poster is played as the video; it is no picture.
+		if ( isset( $video['poster'] ) && vidgalblk_is_video_page( $video['poster'] ) ) {
+			if ( empty( $video['video'] ) ) {
+				$video['video'] = $video['poster'];
+			}
+			$video['poster'] = '';
+		}
+
 		if ( isset( $video['caption'] ) ) {
-			$video['caption'] = is_scalar( $video['caption'] ) ? wp_kses( (string) $video['caption'], vidgalblk_caption_tags() ) : '';
+			$video['caption'] = is_scalar( $video['caption'] ) ? vidgalblk_clean_caption( $video['caption'] ) : '';
 		}
 
 		$videos[ $index ] = $video;

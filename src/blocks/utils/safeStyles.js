@@ -3,19 +3,47 @@ import { cssSafe } from "./cssSafe";
 // The attributes whose values become CSS. The rest are links, texts and numbers.
 const STYLE_KEYS = [
   "background", "padding", "border", "shadow", "itemBorder", "itemShadow", "styles",
-  "filterBar", "filterBtnTypo", "filterBtnColors", "filterBtnHoverColors", "playIconColors", "loadMoreStyle",
+  "filterBar", "filterBtnTypo", "filterBtnColors", "filterBtnHoverColors", "playIconColors", "loadMoreStyle", "itemHeight", "aspectRatio",
 ];
 
 // A color saved as url(...) would load that address, for example in an administrator's
-// editor. Plain links, such as a background picture, start with http or / and pass.
-const LOADS = /(url|image|image-set|src)\s*\(|\\/i;
+// editor. Only a background picture's own address (its `url`) may be a link.
+const LOADS = /(url|image|image-set|src)\s*\(|\\|\/\*/i;
 const LINK = /^(https?:|\/|data:image\/)/i;
 
-const noLoads = (value) => {
-  if ("string" === typeof value) return LOADS.test(value) && !LINK.test(value) ? "" : value;
-  if (Array.isArray(value)) return value.map(noLoads);
+// An open bracket or quote would swallow the rules printed after the value.
+const isBalanced = (value) => {
+  const open = [];
+  let quote = "";
+  for (const char of value) {
+    if (quote) {
+      if (char === quote) quote = "";
+    } else if ('"' === char || "'" === char) {
+      quote = char;
+    } else if ("(" === char || "[" === char) {
+      open.push("(" === char ? ")" : "]");
+    } else if ((")" === char || "]" === char) && open.pop() !== char) {
+      return false;
+    }
+  }
+  return !quote && !open.length;
+};
+
+const noLoads = (value, key) => {
+  // The typography functions of bpl-tools expect texts here; another type would stop the gallery.
+  if ("fontFamily" === key && "string" !== typeof value) return undefined;
+  if ("fontVariant" === key && "string" !== typeof value) return "number" === typeof value ? String(value) : undefined;
+
+  if ("string" === typeof value) {
+    // Only a unit ("em"), saved when the unit is changed before a number is typed.
+    if ("letterSpace" === key && !/\d/.test(value)) return "";
+    if ("url" === key && LINK.test(value)) return value;
+    // A font name is quoted when it is printed, so it may hold an apostrophe.
+    return LOADS.test(value) || ("fontFamily" !== key && !isBalanced(value)) ? "" : value;
+  }
+  if (Array.isArray(value)) return value.map((val) => noLoads(val));
   if (value && "object" === typeof value) {
-    return Object.fromEntries(Object.entries(value).map(([key, val]) => [key, noLoads(val)]));
+    return Object.fromEntries(Object.entries(value).map(([name, val]) => [name, noLoads(val, name)]));
   }
   return value;
 };

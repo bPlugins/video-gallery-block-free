@@ -23,8 +23,8 @@ function vidgalblk_has_pro( $installed = false ) {
 		return true;
 	}
 
-	// Plugins folder, taken from this plugin's own location.
-	$plugins_root = dirname( untrailingslashit( plugin_dir_path( __DIR__ ) ) );
+	// Where Pro would be. This plugin's own folder can be a link to another place.
+	$plugins_root = WP_PLUGIN_DIR;
 
 	if ( $installed ) {
 		// Only used on uninstall, where WordPress has already loaded get_plugins().

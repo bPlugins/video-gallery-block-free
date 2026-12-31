@@ -14,8 +14,8 @@
   }
 }
 
-// Inspector sidebar control spacing & alignment fixes
-.bPlPanelBody {
+// Inspector sidebar control spacing & alignment fixes, in this block's own sidebar only
+.vgbInspector .bPlPanelBody {
   .vgbToggleGroupWrap {
     &.bPlMT20 {
       margin-top: 20px !important;
@@ -894,18 +894,6 @@
   padding: 1px 6px;
 }
 
-.vgbAi__steps {
-  color: #50575e;
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 0 0 14px;
-  padding-left: 18px;
-
-  li {
-    margin: 0 0 6px;
-  }
-}
-
 .vgbAi__setup {
   list-style: none;
   margin: 0;
@@ -1106,10 +1094,6 @@
 
   .vgbAi__test .vgbAi__notice {
     margin: 8px 0 0;
-  }
-
-  .vgbAi__ask .vgbAi__notice {
-    margin: 10px 0 0;
   }
 }
 

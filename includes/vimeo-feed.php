@@ -83,24 +83,22 @@ function vidgalblk_vimeo_feed_time( $date ) {
 	}
 	try {
 		return ( new DateTimeImmutable( $date, new DateTimeZone( 'America/New_York' ) ) )->getTimestamp();
-	} catch ( Exception $e ) {
+	} catch ( Throwable $e ) {
 		return false;
 	}
 }
 
 
 function vidgalblk_vimeo_feed_video( $id, $title, $timestamp, $thumbnail, $extra = array() ) {
-	$thumbnail = (string) $thumbnail;
-	if ( preg_match( '#^https://i\.vimeocdn\.com/#', $thumbnail ) ) {
+	$thumbnail = vidgalblk_vimeo_image( $thumbnail );
+	if ( '' !== $thumbnail ) {
 		$thumbnail = preg_replace( '#-d_\d+(x\d+)?(?=$|\?)#', '-d_1280', $thumbnail );
-	} else {
-		$thumbnail = '';
 	}
 
 	return array(
 		'video'      => 'https://vimeo.com/' . $id,
-		'caption'    => sanitize_text_field( (string) $title ),
-		'poster'     => esc_url_raw( $thumbnail ),
+		'caption'    => vidgalblk_feed_text( $title ),
+		'poster'     => $thumbnail,
 		'albs'       => array(),
 		'dateAdded'  => $timestamp ? $timestamp * 1000 : 0,
 		'uploadDate' => $timestamp ? gmdate( 'c', $timestamp ) : '',
@@ -111,10 +109,10 @@ function vidgalblk_vimeo_feed_video( $id, $title, $timestamp, $thumbnail, $extra
 function vidgalblk_vimeo_feed_details( $extra ) {
 	$out = array();
 	if ( ! empty( $extra['channel'] ) ) {
-		$out['channel'] = sanitize_text_field( (string) $extra['channel'] );
+		$out['channel'] = vidgalblk_feed_text( $extra['channel'] );
 	}
-	if ( ! empty( $extra['channelUrl'] ) && preg_match( '#^https://vimeo\.com/#', (string) $extra['channelUrl'] ) ) {
-		$out['channelUrl'] = esc_url_raw( (string) $extra['channelUrl'] );
+	if ( ! empty( $extra['channelUrl'] ) && is_string( $extra['channelUrl'] ) && preg_match( '#^https://vimeo\.com/#', $extra['channelUrl'] ) ) {
+		$out['channelUrl'] = esc_url_raw( $extra['channelUrl'] );
 	}
 	return $out;
 }
@@ -148,7 +146,7 @@ function vidgalblk_vimeo_feed_rss( $parsed ) {
 
 	$videos = array();
 	foreach ( $xml->channel->item as $item ) {
-		if ( ! preg_match( '#(\d{6,})/?$#', (string) $item->link, $m ) ) {
+		if ( ! preg_match( '#(\d{6,})/?$#D', (string) $item->link, $m ) ) {
 			continue;
 		}
 		$media     = $item->children( 'http://search.yahoo.com/mrss/' );
@@ -197,7 +195,7 @@ function vidgalblk_vimeo_feed_fetch( $parsed ) {
 			return $list;
 		}
 		return array(
-			'title'         => sanitize_text_field( (string) $rss['title'] ),
+			'title'         => vidgalblk_feed_text( $rss['title'] ),
 			'kind'          => $kind,
 			'provider'      => 'vimeo',
 			'shortsApplied' => false,
@@ -216,17 +214,17 @@ function vidgalblk_vimeo_feed_fetch( $parsed ) {
 
 	$videos = array();
 	foreach ( $items as $item ) {
-		$id = isset( $item['id'] ) ? (string) $item['id'] : '';
+		$id = is_array( $item ) && is_scalar( $item['id'] ?? null ) ? (string) $item['id'] : '';
 
 		// "nowhere" means the owner turned embedding off; it could not play here.
-		if ( ! preg_match( '#^\d+$#', $id ) || 'nowhere' === ( $item['embed_privacy'] ?? '' ) ) {
+		if ( ! preg_match( '#^\d+$#D', $id ) || 'nowhere' === ( $item['embed_privacy'] ?? '' ) ) {
 			continue;
 		}
 
 		$videos[] = vidgalblk_vimeo_feed_video(
 			$id,
 			$item['title'] ?? '',
-			vidgalblk_vimeo_feed_time( $item['upload_date'] ?? '' ),
+			vidgalblk_vimeo_feed_time( is_string( $item['upload_date'] ?? null ) ? $item['upload_date'] : '' ),
 			$item['thumbnail_large'] ?? '',
 			array(
 				'channel'    => $item['user_name'] ?? '',
@@ -243,7 +241,7 @@ function vidgalblk_vimeo_feed_fetch( $parsed ) {
 	}
 
 	return array(
-		'title'         => sanitize_text_field( (string) $title ),
+		'title'         => vidgalblk_feed_text( $title ),
 		'kind'          => $kind,
 		'provider'      => 'vimeo',
 		'shortsApplied' => false,

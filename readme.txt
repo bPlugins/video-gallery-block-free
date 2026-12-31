@@ -55,7 +55,7 @@ https://youtu.be/mtPZe8Uxd8s
 - **31 more video blocks:** sliders, carousels, playlist galleries, masonry and bento grids, a video wall with floating player, hotspot scenes, map galleries and more.
 - **More Video Gallery options:** Cards, List and Showcase layouts (a big player with a row of thumbnails, arrows, scroll dots, search and sorting), title placement, view and like counts, preview on hover and live stream badges.
 - **More feed sources:** merge up to 10 channels or playlists, plus Live, Search and chosen-videos feeds.
-- **Design and support:** advanced typography, overlays, per-element styling and priority email support.
+- **Design and support:** overlays, per-element styling and priority email support.
 
 The Pro blocks appear in the inserter next to the free block once the Pro plugin is active. See them in the [live demos](https://bblockswp.com/demo/video-gallery).
 
@@ -81,16 +81,16 @@ For a YouTube channel or playlist feed, yes: a free YouTube Data API key, set up
 Yes. Turn on **Ask before loading YouTube / Vimeo** under Privacy & SEO. It covers Facebook videos too. The player, and with it any third-party cookie, loads only after the visitor agrees, and the choice is remembered.
 
 = Does the plugin use AI? Is any of my data sent anywhere? =
-Only if you choose to use it. The **Edit with AI** panel uses the AI provider you connect under Settings > Connectors. The plugin has no AI server and never sees your API key. When you press a button, WordPress sends your provider the text you typed and the gallery's settings. For titles it sends the page title and the video links with their file names, and for albums the video titles and your album names. Nothing is applied until you click **Apply**, and you can **Undo** it. With no provider connected, nothing is sent.
+Only if you choose to use it. The **Edit with AI** panel uses the AI provider you connect under Settings > Connectors. The plugin has no AI server. If you paste a provider's key on the AI Setup page, WordPress saves it in its own Connectors setting on your site; it is never sent to bPlugins. When you press a button, WordPress sends your provider the text you typed and the gallery's settings. For titles it sends the page title and the video links with their file names, and for albums the video titles and your album names. Nothing is applied until you click **Apply**, and you can **Undo** it. With no provider connected, nothing is sent.
 
 = Does it add video schema so my videos can appear in Google? =
-Yes. Each video gets Schema.org `VideoObject` markup. If your SEO plugin already does this, switch **Video SEO markup** off under Privacy & SEO.
+Yes. Each video that has a title and a thumbnail gets Schema.org `VideoObject` markup. If your SEO plugin already does this, switch **Video SEO markup** off under Privacy & SEO.
 
 = Can I use it with Elementor or the classic editor? =
 Yes. Use the `[vidgalblk_video_gallery]` shortcode (the older `[video_gallery]` still works) or the shortcode generator in the plugin dashboard.
 
 = Is Video Gallery Block free? What does Pro add? =
-Yes. The free version has everything listed under Free Features. Pro is a separate plugin that adds 31 more video blocks, Cards, List and Showcase layouts, live streams, view and like counts, preview on hover, up to 10 channels merged in one feed, and advanced typography.
+Yes. The free version has everything listed under Free Features. Pro is a separate plugin that adds 31 more video blocks, Cards, List and Showcase layouts, live streams, view and like counts, preview on hover, and up to 10 channels merged in one feed.
 
 = How do I get support? =
 Use the WordPress.org support forum. Step by step guides are in the [documentation](https://bplugins.com/docs/video-gallery-block/).
@@ -110,7 +110,7 @@ Use the WordPress.org support forum. Step by step guides are in the [documentati
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts, icon and sample video ship with the plugin. The services below are contacted only to show the videos you add, or when you open a dashboard page that needs one.
 
 = YouTube (Google) =
-* **YouTube Data API** (`https://www.googleapis.com/youtube/v3/`): used only for a YouTube channel or playlist feed, and for "Show upload time". Your server sends the channel or playlist ID (or the video IDs), your own API key and your site's address, when the feed refreshes on the schedule you chose or when you click Check now. When you paste an API key, your server sends it once to check that it works. Your site keeps the answers for up to 30 days, then refreshes or deletes them. If you copy a feed's videos to My videos, their links, titles and lengths are saved in your gallery.
+* **YouTube Data API** (`https://www.googleapis.com/youtube/v3/`): used only for a YouTube channel or playlist feed, and for "Show upload time". Your server sends the channel or playlist ID (or the video IDs), your own API key and your site's address, when the feed refreshes on the schedule you chose or when you click Check now. When you paste an API key, your server sends it once to check that it works. Your site keeps the answers for up to 30 days, then refreshes or deletes them. If you copy a feed's videos to My videos, their links and titles are saved in your gallery.
 * **YouTube oEmbed** (`https://www.youtube.com/oembed`): when you paste a single video's link as a feed, your server sends that link to find the video's channel. When you add a YouTube video in the editor, WordPress asks oEmbed for its title and thumbnail.
 * **Thumbnails** (`https://img.youtube.com`, `https://i.ytimg.com`): your server downloads a video's thumbnail by its video ID and saves it to your Media Library, so visitors load it from your site. Until it is saved, and in the editor, it loads from YouTube.
 * **Player** (`https://www.youtube-nocookie.com`, `https://www.youtube.com`): when a visitor plays a YouTube video, the player loads from YouTube with the video ID, and YouTube receives the visitor's IP address and browser details. With the ask-before-loading option on, nothing loads until the visitor agrees.
@@ -165,7 +165,7 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens).
 * [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (editor, drag to reorder).
 * [Immer](https://github.com/immerjs/immer) 11.2.26 - MIT License (compiled into the block editor script, keeps video edits undoable).
-* [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script, switches its tabs).
+* [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script, switches its tabs).
 * Sample video at `public/sample/` (the block's default video and the patterns): a short clip from [Sprite Fright](https://studio.blender.org/projects/sprite-fright/) by Blender Studio, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 = bpl-tools =
@@ -182,6 +182,14 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * Security: Colors saved in a block can no longer load an address in the editor.
 * Security: Vimeo caption text and track names show as plain text.
 * Security: Answers from YouTube and Vimeo are checked and cleaned before anything is saved.
+* Security: Video titles are cleaned again on the page, so markup in a title, also in a feed saved by an older version, cannot run a script.
+* Security: Galleries can be read through the REST API only by users who can edit posts.
+* Security: Editor previews no longer ask Vimeo for pictures or save them.
+* Fix: With Ask before loading on, a video link typed in the poster field also waits for the visitor's consent.
+* Fix: The line under the album filter bar takes theme colors too.
+* Fix: The lightbox styles and the sidebar spacing of this block no longer reach other elements and blocks.
+* Fix: Video Gallery Pro is found when the plugin folder is a link to another place.
+* Update: React Router 7.18.8.
 * Privacy: Upload times of YouTube videos are refreshed every week and are no longer saved inside the gallery. To remove a time saved by an older version, open the gallery in the editor and save it.
 * Fix: A video title with an encoded quote no longer stops the lightbox and the filter.
 * Fix: A block with damaged settings no longer breaks the page on PHP 8.

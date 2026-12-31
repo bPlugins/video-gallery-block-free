@@ -156,7 +156,7 @@ class VidGalBlk_Abilities {
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
-					'properties'           => new stdClass(),
+					'properties'           => array(),
 					'additionalProperties' => false,
 					'default'              => array(),
 				),

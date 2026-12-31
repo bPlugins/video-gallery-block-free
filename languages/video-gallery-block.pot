@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T02:56:18+00:00\n"
+"POT-Creation-Date: 2026-12-31T06:44:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -4002,6 +4002,10 @@ msgid "Billed monthly, cancel anytime."
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Buy Now"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "No plans available right now."
 msgstr ""
 
@@ -4027,10 +4031,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Taxonomy terms and associations"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "All tracking and analytics data"
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -4214,6 +4214,10 @@ msgid "Leave a Review"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Plugin active"
 msgstr ""
 
@@ -4229,10 +4233,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Watch the quick start video (opens in a new tab)"
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
@@ -4369,6 +4369,10 @@ msgid "Button %d"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
+msgid "Reset"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
 msgid "Options"
 msgstr ""
 
@@ -4389,10 +4393,6 @@ msgid "Theme Colors"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
-msgid "Reset"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
 msgid "Colors:"
 msgstr ""
 
@@ -4402,6 +4402,18 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
 msgid "Background Color:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Desktop"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Tablet"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Mobile"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
@@ -4538,6 +4550,12 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+#. translators: %s: Item name, e.g. Slide 2.
+#. translators: %s: Item name.
+#: build/blocks/video-gallery-block/index.js
+msgid "Reorder %s"
+msgstr ""
+
 #: build/blocks/video-gallery-block/index.js
 msgid "Enter URL"
 msgstr ""
@@ -4640,6 +4658,66 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
 msgid "Letter Spacing:"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Primary"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Buttons, links, active states"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Secondary"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Hover states, badges"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "On Primary"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Text on Primary and Secondary"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Heading"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Titles and headings"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Text"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Body text, excerpts"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Muted"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Meta text, icons, captions"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Surface"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Chips, date badges, light panels"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Borders, lines, dividers"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js

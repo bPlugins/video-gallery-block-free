@@ -188,7 +188,7 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * Fix: The gallery shortcode works when the gallery comes after another block or inside a group.
 * Fix: Renaming an album keeps its videos in it.
 * Fix: On a multisite network, Pro on one site no longer turns the free plugin off on the others.
-* Fix: "Delete data on uninstall" also removes galleries in the trash, and keeps saved thumbnails that your posts use.
+* Fix: "Delete data on uninstall" also works when several plugins are deleted at once, removes galleries in the trash, and keeps saved thumbnails that your posts use.
 * Fix: A long gallery shows its videos without a wait after a filter.
 * Fix: The gallery keeps working when the Pro plugin's folder was removed by hand.
 * Fix: The dashboard opens by itself only after the first activation, and not after WP-CLI.

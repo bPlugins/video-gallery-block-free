@@ -44,8 +44,13 @@ $vidgalblk_uninstall_site = function () {
 	// A second copy of this plugin in another folder (an older version uploaded as a
 	// new plugin) uses all of it, its settings too. Pro, which shares the text
 	// domain, is handled above. WordPress has loaded get_plugins() on uninstall.
+	// WP_UNINSTALL_PLUGIN names only the first plugin of a bulk delete, so this copy is known by its folder.
+	// A copy deleted a moment ago can still be in the list, so its file is checked too.
 	foreach ( get_plugins() as $vidgalblk_file => $vidgalblk_data ) {
-		if ( WP_UNINSTALL_PLUGIN !== $vidgalblk_file && 'video-gallery-block' === ( $vidgalblk_data['TextDomain'] ?? '' ) ) {
+		if ( basename( __DIR__ ) === dirname( $vidgalblk_file ) || ! file_exists( WP_PLUGIN_DIR . '/' . $vidgalblk_file ) ) {
+			continue;
+		}
+		if ( 'video-gallery-block' === ( $vidgalblk_data['TextDomain'] ?? '' ) ) {
 			return;
 		}
 	}

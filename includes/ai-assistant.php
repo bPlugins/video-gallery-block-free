@@ -956,6 +956,8 @@ class VidGalBlk_AI_Assistant {
 		$summary  = array();
 		$keep_new = array();
 		foreach ( $counts as $name => $count ) {
+			// PHP turns an array key like "2025" into a number.
+			$name      = (string) $name;
 			$is_new    = in_array( $name, $new, true );
 			$summary[] = array(
 				'album' => $name,
@@ -1392,7 +1394,11 @@ class VidGalBlk_AI_Assistant {
 		$out = array();
 		foreach ( $fields as $key => $f ) {
 			if ( 'gap' === $key ) {
-				$value = isset( $attrs['columnGap'] ) ? $attrs['columnGap'] : $f['default'];
+				// As the page reads it: the gaps per device once one of them changed, else the older single number.
+				$gaps   = isset( $attrs['columnGapResponsive'] ) && is_array( $attrs['columnGapResponsive'] ) ? $attrs['columnGapResponsive'] : array();
+				$custom = $gaps && ( 10 !== ( $gaps['desktop'] ?? null ) || 10 !== ( $gaps['tablet'] ?? null ) || 10 !== ( $gaps['mobile'] ?? null ) );
+				$legacy = $attrs['columnGap'] ?? $f['default'];
+				$value  = $custom ? ( $gaps['desktop'] ?? 10 ) : ( is_int( $legacy ) || is_float( $legacy ) ? $legacy : 10 );
 			} elseif ( 'feedUrl' === $key ) {
 				$value = ( ! empty( $attrs['feed']['enabled'] ) && isset( $attrs['feed']['url'] ) ) ? $attrs['feed']['url'] : '';
 			} else {

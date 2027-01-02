@@ -119,7 +119,7 @@ $vidgalblk_uninstall_site = function () {
 	wp_unschedule_hook( 'vidgalblk_refresh_feed' );
 	wp_unschedule_hook( 'vidgalblk_clean_upload_dates' );
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API deletes options by prefix, and uninstall runs once.
-	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'vidgalblk_cthumb_%' OR option_name LIKE 'vidgalblk_clock_%'" );
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'vidgalblk_cthumb_%' OR option_name LIKE 'vidgalblk_clock_%' OR option_name LIKE 'vidgalblk_rlock_%'" );
 
 	// 3. Delete plugin options.
 	delete_option( 'vidgalblk_delete_data_on_uninstall' );

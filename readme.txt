@@ -53,7 +53,7 @@ https://youtu.be/mtPZe8Uxd8s
 [Video Gallery Block Pro](https://bplugins.com/products/video-gallery-block/pricing/) is a separate plugin with extra blocks and options. Nothing in the free block is limited to make room for it.
 
 - **31 more video blocks:** sliders, carousels, playlist galleries, masonry and bento grids, a video wall with floating player, hotspot scenes, map galleries and more.
-- **More Video Gallery options:** Cards, List and Showcase layouts (a big player with a row of thumbnails, arrows, scroll dots, search and sorting), title placement, view and like counts, preview on hover and live stream badges.
+- **More Video Gallery options:** Cards, List and Showcase layouts (a big player with a row of thumbnails, arrows, scroll dots, and search and sorting for visitors), title placement, view and like counts, preview on hover and live stream badges.
 - **More feed sources:** merge up to 10 channels or playlists, plus Live, Search and chosen-videos feeds.
 - **Design and support:** more styling options in the Pro blocks and priority email support.
 
@@ -113,7 +113,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * **YouTube Data API** (`https://www.googleapis.com/youtube/v3/`): used only for a YouTube channel or playlist feed, and for "Show upload time". Your server sends the channel or playlist ID (or the video IDs), your own API key and your site's address, when the feed refreshes on the schedule you chose or when you click Check now. When you paste an API key, your server sends it once to check that it works. Your site keeps the answers for up to 30 days, then refreshes or deletes them. If you copy a feed's videos to My videos, their links and titles are saved in your gallery.
 * **YouTube oEmbed** (`https://www.youtube.com/oembed`): when you paste a single video's link as a feed, your server sends that link to find the video's channel. When you add a YouTube video in the editor, WordPress asks oEmbed for its title and thumbnail.
 * **Thumbnails** (`https://img.youtube.com`, `https://i.ytimg.com`): your server downloads a video's thumbnail by its video ID and saves it to your Media Library, so visitors load it from your site. Until it is saved, and in the editor, it loads from YouTube.
-* **Player** (`https://www.youtube-nocookie.com`, `https://www.youtube.com`): when a visitor plays a YouTube video, the player loads from YouTube with the video ID, and YouTube receives the visitor's IP address and browser details. With the ask-before-loading option on, nothing loads until the visitor agrees.
+* **Player** (`https://www.youtube-nocookie.com`, `https://www.youtube.com`): when a visitor plays a YouTube video, the player loads from YouTube with the video ID, and YouTube receives the visitor's IP address and browser details. With the ask-before-loading option on, the player does not load until the visitor agrees.
 * Terms: [YouTube Terms of Service](https://www.youtube.com/t/terms), [YouTube API Services Terms](https://developers.google.com/youtube/terms/api-services-terms-of-service). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Vimeo =
@@ -127,7 +127,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * Terms: [Google Analytics Terms of Service](https://marketingplatform.google.com/about/analytics/terms/us/). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Facebook (Meta) =
-* **Video player** (`https://www.facebook.com/plugins/video.php`): only for Facebook videos you add. When a visitor plays one, the player loads from Facebook with the video's link, and Facebook receives the visitor's IP address and browser details. With the ask-before-loading option on, nothing loads until the visitor agrees.
+* **Video player** (`https://www.facebook.com/plugins/video.php`): only for Facebook videos you add. When a visitor plays one, the player loads from Facebook with the video's link, and Facebook receives the visitor's IP address and browser details. With the ask-before-loading option on, the player does not load until the visitor agrees.
 * Terms: [Meta Terms of Service](https://www.facebook.com/terms.php). Privacy: [Meta Privacy Policy](https://www.facebook.com/privacy/policy/).
 
 = Share buttons in the lightbox =
@@ -140,10 +140,10 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 
 = AI provider =
 * **Key page links.** The AI setup screen links to the key pages of Google (`aistudio.google.com`), OpenAI (`platform.openai.com`) and Anthropic (`console.anthropic.com`). They open in a new tab only if an administrator clicks them. Nothing is sent from your site. Terms and privacy: [Google](https://policies.google.com/terms) / [Privacy](https://policies.google.com/privacy), [OpenAI](https://openai.com/policies/terms-of-use/) / [Privacy](https://openai.com/policies/privacy-policy/), [Anthropic](https://www.anthropic.com/legal/consumer-terms) / [Privacy](https://www.anthropic.com/legal/privacy).
-* **AI provider you connect (optional).** The Edit with AI panel sends your request to the provider you connected in WordPress, only when you press a button. What is sent: the text you typed and the gallery's settings; for titles, the page title and the video links with their file names; for albums, the video titles and your album names. Only Authors, Editors and Administrators can use it. When one of them selects a gallery block in the editor, WordPress may also check that the provider can be reached, sending only your key.
+* **AI provider you connect (optional).** The Edit with AI panel sends your request to the provider you connected in WordPress, only when you press a button. What is sent: the text you typed and the gallery's settings; for titles, the page title and the video links with their file names; for albums, the video titles and your album names. Only Authors, Editors and Administrators can use it. When one of them selects a gallery block in the editor, or an administrator opens the AI Setup page, WordPress may also check that the provider can be reached, sending only your key.
 
 = Plugin dashboard (Help & Demos) =
-The Help & Demos and Upgrade pages are shown only to administrators. They make no requests on their own. The sites below are opened only when you click a link to them. No data about your site is sent.
+The Help & Demos and Upgrade pages are shown only to administrators. They make no requests on their own, except the AI Setup page (see AI provider above). The sites below are opened only when you click a link to them. No data about your site is sent.
 * **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo opens in a new browser tab, and your browser sends its IP address and browser details to that site. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Facebook group** (`https://facebook.com`): only when you click the community link in the dashboard. The group opens in a new browser tab. [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. What you enter there goes to Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
@@ -229,6 +229,7 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * Fix: "Delete data on uninstall" removes all plugin data and keeps galleries when another copy is installed.
 * Fix: The free plugin steps aside for Video Gallery Pro in any folder, and a notice says which copy was turned off.
 * Fix: Removing an album also takes it off its videos, and an empty or repeated album name no longer adds an extra filter button.
+* Fix: Facebook links written in capital letters play, and the AI helper reads the gap you set per device.
 * Full list: see changelog.txt in the plugin folder.
 
 = Older versions =

@@ -141,7 +141,7 @@ function vidgalblk_feed_api( $endpoint, $query, $key = null ) {
 	}
 
 	$response = wp_remote_get(
-		add_query_arg( array_merge( $query, array( 'key' => $key ) ), 'https://www.googleapis.com/youtube/v3/' . $endpoint ),
+		add_query_arg( array_map( 'rawurlencode', array_merge( $query, array( 'key' => $key ) ) ), 'https://www.googleapis.com/youtube/v3/' . $endpoint ),
 		array(
 			'timeout' => 8,
 			'headers' => array(

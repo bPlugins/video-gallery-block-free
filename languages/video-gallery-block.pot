@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T09:37:36+00:00\n"
+"POT-Creation-Date: 2027-01-02T09:46:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -325,62 +325,62 @@ msgstr ""
 msgid "Add titles to at least 4 videos first, so there is something to sort."
 msgstr ""
 
-#: includes/ai-assistant.php:1041
+#: includes/ai-assistant.php:1043
 msgid "AI needs WordPress 7.0 or newer."
 msgstr ""
 
-#: includes/ai-assistant.php:1043
+#: includes/ai-assistant.php:1045
 msgid "AI is switched off on this site."
 msgstr ""
 
-#: includes/ai-assistant.php:1045
-#: includes/ai-assistant.php:1197
+#: includes/ai-assistant.php:1047
+#: includes/ai-assistant.php:1199
 msgid "Your AI connector is waiting for approval. Approve it under Tools, Connector Approvals, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1047
+#: includes/ai-assistant.php:1049
 msgid "We could not reach your AI provider right now. Check the key under Settings, Connectors, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1049
+#: includes/ai-assistant.php:1051
 msgid "AI is not set up yet. Connect an AI provider under Settings, Connectors."
 msgstr ""
 
-#: includes/ai-assistant.php:1108
-#: includes/ai-assistant.php:1236
+#: includes/ai-assistant.php:1110
+#: includes/ai-assistant.php:1238
 msgid "The AI could not answer right now. Please try again in a moment."
 msgstr ""
 
-#: includes/ai-assistant.php:1205
+#: includes/ai-assistant.php:1207
 msgid "The AI provider took too long to answer. Please try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1213
+#: includes/ai-assistant.php:1215
 msgid "The AI provider is busy right now. Please try again in a moment."
 msgstr ""
 
 #. translators: %s: AI provider name, for example Google
-#: includes/ai-assistant.php:1224
+#: includes/ai-assistant.php:1226
 msgid "%s says its usage limit has been reached. Free keys allow very few requests: wait a few minutes, or turn on billing for the key, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1225
+#: includes/ai-assistant.php:1227
 msgid "The AI provider says its usage limit has been reached. Wait a few minutes, or check the plan or billing with your provider, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1232
+#: includes/ai-assistant.php:1234
 msgid "The AI provider did not accept the saved key. Check it under Settings, Connectors."
 msgstr ""
 
-#: includes/ai-assistant.php:1468
+#: includes/ai-assistant.php:1474
 msgid "On"
 msgstr ""
 
-#: includes/ai-assistant.php:1468
+#: includes/ai-assistant.php:1474
 msgid "Off"
 msgstr ""
 
-#: includes/ai-assistant.php:1474
+#: includes/ai-assistant.php:1480
 #: build/blocks/video-gallery-block/index.js
 msgid "None"
 msgstr ""
@@ -2103,6 +2103,14 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Fix:</strong> The settings now say that Only Shorts hides every other video, also MP4 and Vimeo, and Show channel name appears only where there are channel names."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> An album name that is only a number, like 2025, is no longer lost when the AI helper sorts videos into albums."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Facebook links written in capital letters play, and the AI helper reads the gap you set per device."
 msgstr ""
 
 #: build/admin/dashboard.js

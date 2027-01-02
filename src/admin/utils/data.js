@@ -642,6 +642,14 @@ export const welcomeInfo = (adminUrl = "") => ({
           "<strong>Fix:</strong> The settings now say that Only Shorts hides every other video, also MP4 and Vimeo, and Show channel name appears only where there are channel names.",
           "video-gallery-block",
         ),
+        __(
+          "<strong>Fix:</strong> An album name that is only a number, like 2025, is no longer lost when the AI helper sorts videos into albums.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Facebook links written in capital letters play, and the AI helper reads the gap you set per device.",
+          "video-gallery-block",
+        ),
       ],
     },
     {

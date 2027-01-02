@@ -35,7 +35,7 @@ class CustomColumn {
                 </div>',
                 esc_attr( $post_id ),
                 esc_attr( $shortcode ),
-                strlen( $shortcode ),
+                absint( strlen( $shortcode ) ),
                 esc_html__( 'Copy To Clipboard', 'video-gallery-block' )
             );
         }

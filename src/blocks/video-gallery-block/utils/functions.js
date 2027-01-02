@@ -161,7 +161,7 @@ export const getYoutubeStart = (url) => {
  */
 export const isFacebookVideo = (url) =>
   typeof url === "string" &&
-  /(?:facebook\.com\/.+\/videos\/|facebook\.com\/watch\/?\?|facebook\.com\/reel\/|facebook\.com\/share\/[rv]\/|fb\.watch\/)/.test(url);
+  /(?:facebook\.com\/.+\/videos\/|facebook\.com\/watch\/?\?|facebook\.com\/reel\/|facebook\.com\/share\/[rv]\/|fb\.watch\/)/i.test(url);
 
 /*
  * Which third-party player a link loads, "YouTube", "Vimeo", "Facebook" or "".

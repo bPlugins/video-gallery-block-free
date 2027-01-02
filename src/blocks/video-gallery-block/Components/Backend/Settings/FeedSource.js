@@ -118,10 +118,10 @@ const Step = ({ number, title, done = false, optional = false, summary = "", pen
 
 /** Paste-a-link field with its button; shared by the sidebar and the canvas. */
 export const FeedLinkForm = ({ url, onSubmit, disabled, autoFocus }) => {
-  const [value, setValue] = useState(url || "");
+  const [value, setValue] = useState(String(url || ""));
 
   // Follow the saved link when it changes elsewhere (canvas ↔ sidebar).
-  useEffect(() => setValue(url || ""), [url]);
+  useEffect(() => setValue(String(url || "")), [url]);
 
   const submit = () => {
     const next = value.trim();

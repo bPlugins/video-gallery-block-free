@@ -15,6 +15,8 @@ import { cssSafeId } from "../../../utils/cssSafeId";
 import { syncGoogleFonts } from "../../utils/googleFonts";
 
 
+const OBJECT_FITS = ["contain", "cover", "fill", "none", "scale-down"];
+
 const layoutVars = (attributes) => {
   const {
     columnGap,
@@ -79,7 +81,7 @@ const layoutVars = (attributes) => {
      */
     "--vgbItemH": aspectRatio ? "auto" : formattedItemHeight,
     "--vgbRatio": aspectRatio || "auto",
-    "--vgbFit": options?.objectFit || "cover",
+    "--vgbFit": OBJECT_FITS.includes(options?.objectFit) ? options.objectFit : "cover",
   };
 };
 

@@ -1,4 +1,4 @@
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import blocks from "./blocks";
 import { videoGalleryBanner } from "../assets/banner";
 
@@ -19,9 +19,11 @@ export const dashboardInfo = (info) => {
 
   return {
     name: `Video Gallery Block`,
-    displayName: `Video Gallery Block - Display your videos as a gallery in a professional way`,
-    description:
+    displayName: __("Video Gallery Block - Display your videos as a gallery in a professional way", "video-gallery-block"),
+    description: __(
       "Show your YouTube channel, playlist, Vimeo videos or your own videos as a fast, responsive gallery with albums, filters and a lightbox. New uploads appear by themselves. Video SEO markup, an ask-before-loading consent option and Google Analytics tracking are included free.",
+      "video-gallery-block",
+    ),
     slug,
     version,
     licenseActiveNonce,
@@ -289,7 +291,11 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Security:</strong> Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures or save video pictures to the site.",
+          "<strong>Security:</strong> A gallery typed by hand in the page code can no longer change the styles of other parts of the page.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures, save video pictures or load and keep new feeds.",
           "video-gallery-block",
         ),
         __(
@@ -309,15 +315,31 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> With Ask before loading on, youtube-nocookie, playlist, showcase and other YouTube, Vimeo and Facebook links also wait for the visitor's consent.",
+          "<strong>Fix:</strong> With Ask before loading on, youtube-nocookie, playlist, showcase and other YouTube, Vimeo and Facebook links also wait for the visitor's consent, in the video field and in the poster field.",
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> More texts can be translated: the Video label, the fit options, Start Now, Buy Now, and the All Videos and Load More defaults.",
+          "<strong>Fix:</strong> More texts can be translated: the player buttons, the Video label, the fit options, Start Now, Buy Now, the All Videos and Load More defaults, and the dashboard texts.",
           "video-gallery-block",
         ),
         __(
           "<strong>Fix:</strong> With Show upload time on, videos from your own site no longer add a database query each.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> YouTube Shorts and live links, and Vimeo channel and group links, play in the lightbox.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A YouTube picture saved by version 1.5 or 1.6 is kept when a post or page uses it.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> Deleting a second copy of the plugin in another folder no longer removes the galleries of the copy you use.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A block with a damaged saved value opens in the editor.",
           "video-gallery-block",
         ),
         __(
@@ -748,12 +770,30 @@ export const welcomeInfo = (adminUrl = "") => ({
           "<strong>New:</strong> Feed alerts. When a feed stops updating, for example because of a wrong or expired API key, a used-up daily quota or a deleted playlist, administrators see a notice saying what is wrong and where to fix it. It can be hidden for a day, sent by email if you turn that on, and goes away by itself once the feed works again.",
           "video-gallery-block",
         ),
-        "<strong>New:</strong> Show the channel name under each title for YouTube and Vimeo feeds.",
-        '<strong>New:</strong> "Add from Media Library": pick or upload many videos at once.',
-        "<strong>New:</strong> Drag video files from your computer, or YouTube and Vimeo links from another tab, onto the gallery to add them.",
-        '<strong>New:</strong> "Copy these videos to My videos" turns a feed\'s videos into your own list, to reorder and edit.',
-        "<strong>New:</strong> Drag videos on the canvas to reorder them, or use the Move left / Move right buttons.",
-        "<strong>Improvement:</strong> Clearer settings. Panels follow the order you work in (Video source, Videos, Layout, Display, Playback, Privacy & SEO), feed setup is a set of short steps, and short dropdowns are now buttons.",
+        __(
+          "<strong>New:</strong> Show the channel name under each title for YouTube and Vimeo feeds.",
+          "video-gallery-block",
+        ),
+        __(
+          '<strong>New:</strong> "Add from Media Library": pick or upload many videos at once.',
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Drag video files from your computer, or YouTube and Vimeo links from another tab, onto the gallery to add them.",
+          "video-gallery-block",
+        ),
+        __(
+          '<strong>New:</strong> "Copy these videos to My videos" turns a feed\'s videos into your own list, to reorder and edit.',
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>New:</strong> Drag videos on the canvas to reorder them, or use the Move left / Move right buttons.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Improvement:</strong> Clearer settings. Panels follow the order you work in (Video source, Videos, Layout, Display, Playback, Privacy & SEO), feed setup is a set of short steps, and short dropdowns are now buttons.",
+          "video-gallery-block",
+        ),
         __(
           "<strong>Improvement:</strong> YouTube thumbnails use the best size that exists for each video, and the live page now shows the same thumbnail as the editor instead of a cropped, blurrier one.",
           "video-gallery-block",
@@ -778,7 +818,10 @@ export const welcomeInfo = (adminUrl = "") => ({
           "<strong>Fix:</strong> The lightbox no longer keeps following the mouse after the button is released outside the window.",
           "video-gallery-block",
         ),
-        "<strong>Fix:</strong> Google Analytics never received 25/50/75% progress or video_watch_complete for Vimeo videos.",
+        __(
+          "<strong>Fix:</strong> Google Analytics never received 25/50/75% progress or video_watch_complete for Vimeo videos.",
+          "video-gallery-block",
+        ),
         __(
           "<strong>Fix:</strong> The lightbox no longer conflicts with other plugins that also load a lightbox.",
           "video-gallery-block",
@@ -1162,7 +1205,8 @@ export const welcomeInfo = (adminUrl = "") => ({
 export const demoInfo = {
   demos: blocks.map((block) => ({
     icon: block.icon,
-    title: block.isPremium ? `${block.title} (Pro)` : block.title,
+    /* translators: %s: name of a block. */
+    title: block.isPremium ? sprintf(__("%s (Pro)", "video-gallery-block"), block.title) : block.title,
     url: block.demo,
   })),
 };

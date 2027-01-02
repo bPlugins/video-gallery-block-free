@@ -4,11 +4,14 @@ import { cssSafe } from "./cssSafe";
 const STYLE_KEYS = [
   "background", "padding", "border", "shadow", "itemBorder", "itemShadow", "styles",
   "filterBar", "filterBtnTypo", "filterBtnColors", "filterBtnHoverColors", "playIconColors", "loadMoreStyle", "itemHeight", "aspectRatio",
+  // Layout values are printed in the same style tag.
+  "columns", "columnGap", "rowGap", "columnGapResponsive", "rowGapResponsive", "playIconSize", "playIconHoverScale",
 ];
 
 // A color saved as url(...) would load that address, for example in an administrator's
 // editor. Only a background picture's own address (its `url`) may be a link.
-const LOADS = /(url|image|image-set|src)\s*\(|\\|\/\*/i;
+// A comment mark, opening or closing, would move the rules after it to another selector.
+const LOADS = /(url|image|image-set|src)\s*\(|\\|\/\*|\*\//i;
 const LINK = /^(https?:|\/|data:image\/)/i;
 
 // An open bracket or quote would swallow the rules printed after the value.

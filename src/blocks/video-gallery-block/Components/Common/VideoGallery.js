@@ -115,12 +115,18 @@ const lightboxItem = (item, thumb) => {
 
   const href = safeLightboxSrc(rawSrc);
 
-  if (getYoutubeId(rawSrc)) {
-    return { ...base, href, type: "video", videoProvider: "youtube" };
+  // Plyr reads the id only from some link shapes (the patterns below are its own). A Shorts,
+  // live, channel or group link gets the plain video link, or Plyr sends the whole address as the id.
+  const youtubeId = getYoutubeId(rawSrc);
+  if (youtubeId) {
+    const plyrReads = /(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)[\w-]{11}/.test(rawSrc);
+    return { ...base, href: plyrReads ? href : `https://www.youtube.com/watch?v=${youtubeId}`, type: "video", videoProvider: "youtube" };
   }
 
-  if (getVimeoId(rawSrc)) {
-    return { ...base, href, type: "video", videoProvider: "vimeo" };
+  const vimeoId = getVimeoId(rawSrc);
+  if (vimeoId) {
+    const plyrReads = /(vimeo.com\/|video\/)\d+/.test(rawSrc);
+    return { ...base, href: plyrReads ? href : `https://vimeo.com/${vimeoId}`, type: "video", videoProvider: "vimeo" };
   }
 
   return { ...base, href, ...(item.video ? {} : { type: "image" }) };
@@ -184,7 +190,7 @@ const Thumbnail = ({ video, poster, thumb, thumbSet, thumbSizes, caption }) => {
     // The browser shows the frame at 2 seconds as the tile picture.
     return (
       <figure className="galleryFigure">
-        <video src={`${video.split("#")[0]}#t=2`} muted playsInline preload="metadata" tabIndex={-1} aria-hidden="true" />
+        <video src={`${String(video).split("#")[0]}#t=2`} muted playsInline preload="metadata" tabIndex={-1} aria-hidden="true" />
       </figure>
     );
   }

@@ -409,6 +409,12 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages
 	$fail_key = $key . '_e' . substr( md5( vidgalblk_feed_api_key() ), 0, 8 );
 	$failed   = $force ? false : get_transient( $fail_key );
 
+	// A block preview in the editor sends its own attributes: it may show a saved feed, never start, refresh or keep one.
+	$preview = ! $editor && ! $force && vidgalblk_unsaved_render();
+	if ( $preview ) {
+		return $has ? $cached['data'] + array( 'fetchedAt' => (int) $cached['time'] ) : new WP_Error( 'vidgalblk_feed_later', __( 'This feed loads on the next page view.', 'video-gallery-block' ) );
+	}
+
 	if ( $has && ! $force ) {
 		if ( time() - (int) $cached['time'] < $refresh * HOUR_IN_SECONDS ) {
 			return $cached['data'] + array( 'fetchedAt' => (int) $cached['time'] );

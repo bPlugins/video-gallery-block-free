@@ -123,12 +123,12 @@ export const withoutYoutubeDates = (videos) => {
  */
 export const appendUnique = (videos, items) => {
   const list = Array.isArray(videos) ? videos : [];
-  const seen = new Set(list.map((item) => (item?.video || "").trim()).filter(Boolean));
+  const seen = new Set(list.map((item) => String(item?.video || "").trim()).filter(Boolean));
   const added = [];
   let duplicates = 0;
 
   items.forEach((item) => {
-    const url = (item?.video || "").trim();
+    const url = String(item?.video || "").trim();
 
     if (!url) {
       return;

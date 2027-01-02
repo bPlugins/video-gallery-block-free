@@ -28,7 +28,9 @@ const ItemSettings = ({
 }) => {
   const items = attributes[arrKey];
   // An index past the end (a list that just got shorter) must not crash the block.
-  const { video = "", poster = "", caption = "", albs = [] } = items?.[index] || {};
+  const { video = "", poster = "", caption = "", albs: savedAlbs } = items?.[index] || {};
+  // A damaged saved value (null, a number) must not stop the block.
+  const albs = Array.isArray(savedAlbs) ? savedAlbs : [];
   const albums = attributes.albums || [];
 
   // The list as it is when the provider answers, not as it was when the link was typed.

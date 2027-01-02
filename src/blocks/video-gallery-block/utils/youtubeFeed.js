@@ -221,7 +221,7 @@ export const timeAgo = (seconds) => {
  *
  * @param {string} url Pasted link.
  */
-export const isVimeoFeedUrl = (url) => /(^|[/.])vimeo\.com(\/|$)/i.test((url || "").trim());
+export const isVimeoFeedUrl = (url) => /(^|[/.])vimeo\.com(\/|$)/i.test(String(url || "").trim());
 
 /** Google Cloud pages the setup steps link to. */
 export const GOOGLE_LINKS = {

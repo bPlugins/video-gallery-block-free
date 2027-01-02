@@ -60,6 +60,7 @@ const UNUSED_BPL_CLASSES = [
   "flex1", "flex2", "flex3", "flex4", "flex5", "flex6",
   "bPlInspectorInfo", "bPlAutoTab", "helpTooltip", "helpItem", "rateUs",
   "bPlCustomPopoverWrapper", "bPlCustomPopoverChildren", "bPlColorPopover", "bplMediaAreaErrorMessage",
+  "bPlMediaPlaceholder", "bPlUrlInput", "bPlMediaArea",
   "components-datetime", "CalendarDay", "DayPickerNavigation_button__horizontalDefault",
   "bPlDashboardContainer",
 ];

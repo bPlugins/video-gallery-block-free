@@ -472,12 +472,35 @@ function vidgalblk_youtube_thumbnail( $id ) {
 
 function vidgalblk_forget_legacy_youtube_thumbnail( $id ) {
 	$option     = 'vidgalblk_cthumb_yt_' . $id;
-	$attachment = get_option( $option );
+	$attachment = (int) get_option( $option );
 
 	if ( $attachment ) {
-		wp_delete_attachment( (int) $attachment, true );
+		// The owner may have picked the old picture for a post or as a featured image: then it stays.
+		if ( ! vidgalblk_attachment_in_use( $attachment ) ) {
+			wp_delete_attachment( $attachment, true );
+		}
 		delete_option( $option );
 	}
+}
+
+
+/** Whether a picture is used outside the cache: in a post, page, widget or template, as a featured image, site logo or site icon. */
+function vidgalblk_attachment_in_use( $attachment ) {
+	global $wpdb;
+
+	$name = pathinfo( (string) get_post_meta( $attachment, '_wp_attached_file', true ), PATHINFO_FILENAME );
+	if ( '' === $name ) {
+		return false;
+	}
+	$like = '%' . $wpdb->esc_like( $name ) . '%';
+
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API finds where a picture is used, and it runs once per old picture.
+	return (int) get_option( 'site_logo' ) === $attachment
+		|| (int) get_option( 'site_icon' ) === $attachment
+		|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->posts} WHERE post_type NOT IN ( 'revision', 'attachment' ) AND post_content LIKE %s LIMIT 1", $like ) )
+		|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->postmeta} WHERE post_id <> %d AND ( meta_value = %s OR meta_value LIKE %s ) LIMIT 1", $attachment, (string) $attachment, $like ) )
+		|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->options} WHERE option_name LIKE %s AND option_value LIKE %s LIMIT 1", 'widget\\_%', $like ) );
+	// phpcs:enable
 }
 
 
@@ -734,6 +757,13 @@ function vidgalblk_clean_caption( $caption ) {
 
 /** A link to a YouTube, Vimeo or Facebook video page, which is never a picture. */
 function vidgalblk_is_video_page( $url ) {
+	// Any page of these sites: a playlist, a showcase or an embed link too. Their pictures come from
+	// other hosts (i.ytimg.com, i.vimeocdn.com, fbcdn.net), and img.youtube.com only has pictures.
+	$host = strtolower( rtrim( (string) wp_parse_url( trim( (string) $url ), PHP_URL_HOST ), '.' ) );
+	if ( 'img.youtube.com' !== $host && preg_match( '#(^|\.)(youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com|facebook\.com|fb\.com|fb\.watch)$#', $host ) ) {
+		return true;
+	}
+
 	return '' !== vidgalblk_youtube_id( $url ) || '' !== vidgalblk_vimeo_id( $url ) || vidgalblk_is_facebook_video( $url );
 }
 

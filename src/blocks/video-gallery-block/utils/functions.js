@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { blankVideo } from "./blankVideo";
 
 export const controlsHandler = (controls) => {
@@ -43,6 +44,40 @@ export const plyrOptions = {
   // an empty local value so it never leaves the site. The player then uses
   // the ratio from its config.
   urls: { youtube: { api: "data:," } },
+  // Names of the player buttons and menus, read by screen readers too.
+  i18n: {
+    play: __("Play", "video-gallery-block"),
+    pause: __("Pause", "video-gallery-block"),
+    /* translators: keep the words in braces as they are. */
+    rewind: __("Rewind {seektime}s", "video-gallery-block"),
+    /* translators: keep the words in braces as they are. */
+    fastForward: __("Forward {seektime}s", "video-gallery-block"),
+    seek: __("Seek", "video-gallery-block"),
+    /* translators: keep the words in braces as they are. */
+    seekLabel: __("{currentTime} of {duration}", "video-gallery-block"),
+    played: __("Played", "video-gallery-block"),
+    buffered: __("Buffered", "video-gallery-block"),
+    currentTime: __("Current time", "video-gallery-block"),
+    duration: __("Duration", "video-gallery-block"),
+    volume: __("Volume", "video-gallery-block"),
+    mute: __("Mute", "video-gallery-block"),
+    unmute: __("Unmute", "video-gallery-block"),
+    enableCaptions: __("Enable captions", "video-gallery-block"),
+    disableCaptions: __("Disable captions", "video-gallery-block"),
+    enterFullscreen: __("Enter fullscreen", "video-gallery-block"),
+    exitFullscreen: __("Exit fullscreen", "video-gallery-block"),
+    /* translators: keep the words in braces as they are. */
+    frameTitle: __("Player for {title}", "video-gallery-block"),
+    captions: __("Captions", "video-gallery-block"),
+    settings: __("Settings", "video-gallery-block"),
+    menuBack: __("Go back to previous menu", "video-gallery-block"),
+    speed: __("Speed", "video-gallery-block"),
+    normal: __("Normal", "video-gallery-block"),
+    quality: __("Quality", "video-gallery-block"),
+    reset: __("Reset", "video-gallery-block"),
+    disabled: __("Disabled", "video-gallery-block"),
+    enabled: __("Enabled", "video-gallery-block"),
+  },
 };
 
 /**

@@ -12,14 +12,19 @@ Full change list of every Video Gallery Block release. The readme.txt shows only
 * Security: Video titles are cleaned again on the page, so markup in a title, also in a feed saved by an older version, cannot run a script.
 * Security: Galleries can be read through the REST API only by users who can edit posts.
 * Security: A video link with a hidden character before "javascript:" no longer runs a script when a visitor clicks the tile.
-* Security: Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures or save video pictures to the site.
+* Security: A gallery typed by hand in the page code can no longer change the styles of other parts of the page.
+* Security: Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures, save video pictures or load and keep new feeds.
 * Fix: With Ask before loading on, a video link typed in the poster field also waits for the visitor's consent.
 * Fix: The line under the album filter bar takes theme colors too.
 * Fix: The lightbox styles and the sidebar spacing of this block no longer reach other elements and blocks.
 * Fix: Video Gallery Pro is found when the plugin folder is a link to another place.
-* Fix: With Ask before loading on, youtube-nocookie, playlist, showcase and other YouTube, Vimeo and Facebook links also wait for the visitor's consent.
-* Fix: More texts can be translated: the Video label, the fit options, Start Now, Buy Now, and the All Videos and Load More defaults.
+* Fix: With Ask before loading on, youtube-nocookie, playlist, showcase and other YouTube, Vimeo and Facebook links also wait for the visitor's consent, in the video field and in the poster field.
+* Fix: More texts can be translated: the player buttons, the Video label, the fit options, Start Now, Buy Now, the All Videos and Load More defaults, and the dashboard texts.
 * Fix: With Show upload time on, videos from your own site no longer add a database query each.
+* Fix: YouTube Shorts and live links, and Vimeo channel and group links, play in the lightbox.
+* Fix: A YouTube picture saved by version 1.5 or 1.6 is kept when a post or page uses it.
+* Fix: Deleting a second copy of the plugin in another folder no longer removes the galleries of the copy you use.
+* Fix: A block with a damaged saved value opens in the editor.
 * Tweak: Smaller editor and dashboard files: unused styles and code are left out.
 * Update: React Router 7.18.8.
 * Privacy: Upload times of YouTube videos are refreshed every week and are no longer saved inside the gallery. To remove a time saved by an older version, open the gallery in the editor and save it.

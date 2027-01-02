@@ -51,7 +51,8 @@ function vidgalblk_pattern_video( $caption, $back, $front, $albs = array() ) {
 
 
 function vidgalblk_pattern_block( $attrs ) {
-	return '<!-- wp:vgb/video-gallery ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' /-->';
+	// Core's own writer: a translated title with "-->" cannot end the block comment.
+	return '<!-- wp:vgb/video-gallery ' . serialize_block_attributes( $attrs ) . ' /-->';
 }
 
 

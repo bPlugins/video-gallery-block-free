@@ -65,7 +65,7 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
         if ($vidgalblk_other_copy) {
             $message = sprintf(
                 /* translators: 1: folder of the copy that was turned off, 2: folder of the copy that stays active. */
-                __('Two copies of Video Gallery Block were active, so the copy in the "%1$s" folder was turned off. The copy in "%2$s" stays active. Delete the copy you do not use.', 'video-gallery-block'),
+                __('Two copies of Video Gallery Block were active, so the copy in the "%1$s" folder was turned off. The copy in "%2$s" stays active. Before you delete the copy you do not use, switch off "Delete data on uninstall" under Video Gallery > Help & Demos > Settings, so your galleries are kept.', 'video-gallery-block'),
                 dirname(plugin_basename(__FILE__)),
                 basename(VIDGALBLK_DIR_PATH)
             );
@@ -87,6 +87,8 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
 
     // Used by the block's server-side render; loaded before anything can render.
     require_once VIDGALBLK_DIR_PATH . '/includes/helpers.php';
+    // Keeps the galleries when another copy in another folder is deleted.
+    require_once VIDGALBLK_DIR_PATH . '/includes/uninstall-guard.php';
     require_once __DIR__ . '/includes/plugin-links.php';
     require_once __DIR__ . '/includes/block-category.php';
 

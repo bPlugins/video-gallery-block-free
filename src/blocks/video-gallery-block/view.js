@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import "./style.scss";
 import VideoGallery from "./Components/Common/VideoGallery";
+import { cssSafeId } from "../utils/cssSafeId";
 import { fitFullWidth } from "./utils/fitFullWidth";
 
 const readJSON = (value, fallback) => {
@@ -11,6 +12,22 @@ const readJSON = (value, fallback) => {
   } catch (error) {
     return fallback;
   }
+};
+
+/*
+ * The id the gallery's styles are printed for. A gallery can be typed by hand in a
+ * Custom HTML block, so an id that is not clean or that another element has too
+ * is replaced. The styles then only reach this gallery.
+ */
+const ownId = (el) => {
+  const count = (id) => document.querySelectorAll(`[id="${id}"]`).length;
+
+  if (el.id && cssSafeId(el.id) === el.id && 1 === count(el.id)) return el.id;
+
+  let n = 1;
+  while (count(`vidgalblkVideoGallery-x${n}`)) n++;
+  el.id = `vidgalblkVideoGallery-x${n}`;
+  return el.id;
 };
 
 const mountGalleries = () => {
@@ -50,7 +67,7 @@ const mountGalleries = () => {
           thumbs={thumbs}
           thumbSets={thumbSetData?.sets}
           thumbSizes={thumbSetData?.sizes}
-          id={galleryEl.id}
+          id={ownId(galleryEl)}
         />,
       );
 

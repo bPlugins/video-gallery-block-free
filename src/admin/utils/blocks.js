@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import {
   videoGalleryIcon,
   lightBoxIcon,
@@ -39,7 +40,7 @@ const demoLink = `${siteURL}/demo`;
 export default [
   {
     name: "vgb/video-gallery",
-    title: "Video Gallery",
+    title: __("Video Gallery", "video-gallery-block"),
     icon: videoGalleryIcon,
     demo: `${demoLink}/video-gallery-block-default/`,
     status: "published",
@@ -47,7 +48,7 @@ export default [
   },
   {
     name: "vgblk/lightbox-video-gallery",
-    title: "Lightbox Video Gallery",
+    title: __("Lightbox Video Gallery", "video-gallery-block"),
     icon: lightBoxIcon,
     demo: `${demoLink}/video-gallery-block-lightbox-video-gallery/`,
     status: "published",
@@ -55,7 +56,7 @@ export default [
   },
   {
     name: "vgblk/masonry-video-grid-one",
-    title: "Masonry Video Grid",
+    title: __("Masonry Video Grid", "video-gallery-block"),
     icon: masonryVideoGridIcon,
     demo: `${demoLink}/video-gallery-block-masonry-video-grid/`,
     status: "published",
@@ -63,7 +64,7 @@ export default [
   },
   {
     name: "vgblk/parallax-row-video-gallery",
-    title: "Parallax Row Video Gallery",
+    title: __("Parallax Row Video Gallery", "video-gallery-block"),
     icon: parallaxRowIcon,
     demo: `${demoLink}/video-gallery-block-parallax-row-video-gallery/`,
     status: "published",
@@ -71,7 +72,7 @@ export default [
   },
   {
     name: "vgblk/slider-autoplay-video",
-    title: "Slider Autoplay Video",
+    title: __("Slider Autoplay Video", "video-gallery-block"),
     icon: sliderAutoplayIcon,
     demo: `${demoLink}/video-gallery-block-slider-autoplay-video/`,
     status: "published",
@@ -79,7 +80,7 @@ export default [
   },
   {
     name: "vgblk/video-carousel-gallery",
-    title: "Video Carousel Gallery",
+    title: __("Video Carousel Gallery", "video-gallery-block"),
     icon: videoCarouselIcon,
     demo: `${demoLink}/video-gallery-block-video-carousel-gallery/`,
     status: "published",
@@ -87,7 +88,7 @@ export default [
   },
   {
     name: "vgblk/video-playlist-gallery",
-    title: "Video Playlist Gallery",
+    title: __("Video Playlist Gallery", "video-gallery-block"),
     icon: videoPlaylistIcon,
     demo: `${demoLink}/video-gallery-block-video-playlist-gallery/`,
     status: "published",
@@ -95,7 +96,7 @@ export default [
   },
   {
     name: "vgblk/video-shorts-reel",
-    title: "Video Shorts Reel",
+    title: __("Video Shorts Reel", "video-gallery-block"),
     icon: videoShortsReelIcon,
     demo: `${demoLink}/video-gallery-block-video-shorts-reel/`,
     status: "published",
@@ -103,7 +104,7 @@ export default [
   },
   {
     name: "vgblk/video-showcase-wall",
-    title: "Video Showcase Wall",
+    title: __("Video Showcase Wall", "video-gallery-block"),
     icon: videoShowcaseWallIcon,
     demo: `${demoLink}/video-gallery-block-video-showcase-wall/`,
     status: "published",
@@ -111,7 +112,7 @@ export default [
   },
   {
     name: "vgblk/video-slider",
-    title: "Video Slider",
+    title: __("Video Slider", "video-gallery-block"),
     icon: videoSliderIcon,
     demo: `${demoLink}/video-gallery-block-video-slider/`,
     status: "published",
@@ -119,7 +120,7 @@ export default [
   },
   {
     name: "vgblk/video-testimonial-section",
-    title: "Video Testimonial Section",
+    title: __("Video Testimonial Section", "video-gallery-block"),
     icon: testimonialIcon,
     demo: `${demoLink}/video-gallery-block-video-testimonial-section/`,
     status: "published",
@@ -127,7 +128,7 @@ export default [
   },
   {
     name: "vgblk/video-curriculum-accordion",
-    title: "Video Curriculum Accordion",
+    title: __("Video Curriculum Accordion", "video-gallery-block"),
     icon: videoCurriculumAccordionIcon,
     demo: `${demoLink}/video-gallery-block-video-curriculum-accordion/`,
     status: "published",
@@ -135,7 +136,7 @@ export default [
   },
   {
     name: "vgblk/video-hotspot-scene",
-    title: "Video Hotspot Scene",
+    title: __("Video Hotspot Scene", "video-gallery-block"),
     icon: videoHotspotSceneIcon,
     demo: `${demoLink}/video-gallery-block-video-hotspot-scene/`,
     status: "published",
@@ -143,7 +144,7 @@ export default [
   },
   {
     name: "vgblk/video-tabs-gallery",
-    title: "Video Tabs Gallery",
+    title: __("Video Tabs Gallery", "video-gallery-block"),
     icon: videoTabsGalleryIcon,
     demo: `${demoLink}/video-gallery-block-video-tabs-gallery/`,
     status: "published",
@@ -151,7 +152,7 @@ export default [
   },
   {
     name: "vgblk/video-scrollytelling-showcase",
-    title: "Video Scrollytelling Showcase",
+    title: __("Video Scrollytelling Showcase", "video-gallery-block"),
     icon: videoScrollytellingShowcaseIcon,
     demo: `${demoLink}/video-gallery-block-video-scrollytelling-showcase/`,
     status: "published",
@@ -159,7 +160,7 @@ export default [
   },
   {
     name: "vgblk/video-timeline-gallery",
-    title: "Video Timeline Gallery",
+    title: __("Video Timeline Gallery", "video-gallery-block"),
     icon: videoTimelineGalleryIcon,
     demo: `${demoLink}/video-gallery-block-video-timeline-gallery/`,
     status: "published",
@@ -167,7 +168,7 @@ export default [
   },
   {
     name: "vgblk/video-bento-grid",
-    title: "Video Bento Grid",
+    title: __("Video Bento Grid", "video-gallery-block"),
     icon: videoBentoGridIcon,
     demo: `${demoLink}/video-gallery-block-video-bento-grid/`,
     status: "published",
@@ -175,7 +176,7 @@ export default [
   },
   {
     name: "vgblk/video-comparison-gallery",
-    title: "Video Comparison Gallery",
+    title: __("Video Comparison Gallery", "video-gallery-block"),
     icon: videoComparisonGalleryIcon,
     demo: `${demoLink}/video-gallery-block-video-comparison-gallery/`,
     status: "published",
@@ -183,7 +184,7 @@ export default [
   },
   {
     name: "vgblk/video-justified-gallery",
-    title: "Video Justified Gallery",
+    title: __("Video Justified Gallery", "video-gallery-block"),
     icon: videoJustifiedGalleryIcon,
     demo: `${demoLink}/video-gallery-block-video-justified-gallery/`,
     status: "published",
@@ -191,7 +192,7 @@ export default [
   },
   {
     name: "vgblk/video-expanding-panels",
-    title: "Video Expanding Panels",
+    title: __("Video Expanding Panels", "video-gallery-block"),
     icon: videoExpandingPanelsIcon,
     demo: `${demoLink}/video-gallery-block-video-expanding-panels/`,
     status: "published",
@@ -199,7 +200,7 @@ export default [
   },
   {
     name: "vgblk/video-pip-wall",
-    title: "Video Wall with Floating Player",
+    title: __("Video Wall with Floating Player", "video-gallery-block"),
     icon: videoPipWallIcon,
     demo: `${demoLink}/video-gallery-block-video-wall-with-floating-player/`,
     status: "published",
@@ -207,7 +208,7 @@ export default [
   },
   {
     name: "vgblk/video-swipe-deck",
-    title: "Video Swipe Deck",
+    title: __("Video Swipe Deck", "video-gallery-block"),
     icon: videoSwipeDeckIcon,
     demo: `${demoLink}/video-gallery-block-video-swipe-deck/`,
     status: "published",
@@ -215,7 +216,7 @@ export default [
   },
   {
     name: "vgblk/video-marquee-wall",
-    title: "Video Marquee Wall",
+    title: __("Video Marquee Wall", "video-gallery-block"),
     icon: videoMarqueeWallIcon,
     demo: `${demoLink}/video-gallery-block-video-marquee-wall/`,
     status: "published",
@@ -223,7 +224,7 @@ export default [
   },
   {
     name: "vgblk/video-flip-cards-gallery",
-    title: "Video Flip Cards Gallery",
+    title: __("Video Flip Cards Gallery", "video-gallery-block"),
     icon: videoFlipCardsGalleryIcon,
     demo: `${demoLink}/video-gallery-block-video-flip-cards-gallery/`,
     status: "published",
@@ -231,7 +232,7 @@ export default [
   },
   {
     name: "vgblk/video-map-gallery",
-    title: "Video Map Gallery",
+    title: __("Video Map Gallery", "video-gallery-block"),
     icon: videoMapGalleryIcon,
     demo: `${demoLink}/video-gallery-block-video-map-gallery/`,
     status: "published",
@@ -239,7 +240,7 @@ export default [
   },
   {
     name: "vgblk/video-stories",
-    title: "Video Stories",
+    title: __("Video Stories", "video-gallery-block"),
     icon: videoStoriesIcon,
     demo: `${demoLink}/video-gallery-block-video-stories/`,
     status: "published",
@@ -247,7 +248,7 @@ export default [
   },
   {
     name: "vgblk/video-podcast-episodes",
-    title: "Video Podcast Episodes",
+    title: __("Video Podcast Episodes", "video-gallery-block"),
     icon: videoPodcastEpisodesIcon,
     demo: `${demoLink}/video-gallery-block-video-podcast-episodes/`,
     status: "published",
@@ -255,7 +256,7 @@ export default [
   },
   {
     name: "vgblk/video-property-tour-gallery",
-    title: "Video Property Tour Gallery",
+    title: __("Video Property Tour Gallery", "video-gallery-block"),
     icon: videoPropertyTourGalleryIcon,
     demo: `${demoLink}/video-gallery-block-video-property-tour-gallery/`,
     status: "published",
@@ -263,7 +264,7 @@ export default [
   },
   {
     name: "vgblk/video-workout-planner",
-    title: "Video Workout Planner",
+    title: __("Video Workout Planner", "video-gallery-block"),
     icon: videoWorkoutPlannerIcon,
     demo: `${demoLink}/video-gallery-block-video-workout-planner/#vwp-d1`,
     status: "published",
@@ -271,7 +272,7 @@ export default [
   },
   {
     name: "vgblk/video-wedding-story-gallery",
-    title: "Video Wedding Story Gallery",
+    title: __("Video Wedding Story Gallery", "video-gallery-block"),
     icon: videoWeddingStoryGalleryIcon,
     demo: `${demoLink}/video-gallery-block-video-wedding-story-gallery/`,
     status: "published",
@@ -279,7 +280,7 @@ export default [
   },
   {
     name: "vgblk/video-menu-showcase",
-    title: "Video Menu Showcase",
+    title: __("Video Menu Showcase", "video-gallery-block"),
     icon: videoMenuShowcaseIcon,
     demo: `${demoLink}/video-gallery-block-video-menu-showcase/`,
     status: "published",
@@ -287,7 +288,7 @@ export default [
   },
   {
     name: "vgblk/video-feature-tour",
-    title: "Video Feature Tour",
+    title: __("Video Feature Tour", "video-gallery-block"),
     icon: videoFeatureTourIcon,
     demo: `${demoLink}/video-gallery-block-video-feature-tour/#step-1`,
     status: "published",

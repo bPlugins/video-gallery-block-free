@@ -15,7 +15,7 @@ import GoogleFontsSetting from "./GoogleFontsSetting";
 import Layout from "./Layout";
 import Settings from "../../../../bpl-tools/Admin/Settings";
 import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
-import product from "../utils/product.json";
+import product from "../utils/productTexts";
 
 // What uninstall.php really deletes
 const cleanupItems = [

@@ -100,6 +100,8 @@ Full change list of every Video Gallery Block release. The readme.txt shows only
 * Fix: A poster typed in for a Vimeo video is no longer reused by other galleries that use the same video.
 * Fix: Deleting the plugin on a multisite network now cleans every site that turned on Delete data on uninstall, not only the main one.
 * Fix: A link that is not a video now shows a short message with an Open in a new tab link, instead of a blank lightbox.
+* Fix: Removing an album also takes it off its videos, and an empty or repeated album name no longer adds an extra filter button.
+* Fix: The settings now say that Only Shorts hides every other video, also MP4 and Vimeo, and Show channel name appears only where there are channel names.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

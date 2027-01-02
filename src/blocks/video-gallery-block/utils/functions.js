@@ -232,6 +232,12 @@ export const albumClass = (albums, album) => {
   return index < 0 ? "" : `vgbAlb${index}`;
 };
 
+/** Album names that get a button or a checkbox: no empty or repeated names. */
+export const albumNames = (albums) =>
+  [...new Set(Array.isArray(albums) ? albums : [])].filter(
+    (album) => "string" === typeof album && album.trim(),
+  );
+
 /** Classes for every album a video belongs to. */
 export const albumClasses = (albums, albs) =>
   (Array.isArray(albs) ? albs : [])

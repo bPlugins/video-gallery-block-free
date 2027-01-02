@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T08:45:12+00:00\n"
+"POT-Creation-Date: 2027-01-02T09:37:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -2098,6 +2098,14 @@ msgid "<strong>Fix:</strong> A link that is not a video now shows a short messag
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> Removing an album also takes it off its videos, and an empty or repeated album name no longer adds an extra filter button."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> The settings now say that Only Shorts hides every other video, also MP4 and Vimeo, and Show channel name appears only where there are channel names."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "<strong>Improvement:</strong> The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks."
 msgstr ""
 
@@ -3524,6 +3532,10 @@ msgid "Album %d name"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
+msgid "Same name as an album above, so no second button."
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
 msgid "Remove this album"
 msgstr ""
 
@@ -3537,6 +3549,10 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
 msgid "Show filter bar"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Hidden now, because the 'All' button label is empty."
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
@@ -3641,6 +3657,14 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
 msgid "Uses YouTube's own videos-only or Shorts-only list for this channel."
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "Only YouTube Shorts are shown. Other videos, also MP4 and Vimeo, are hidden."
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "There are no YouTube Shorts in this gallery, so nothing is shown. Set this back to All."
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js

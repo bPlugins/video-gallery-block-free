@@ -228,6 +228,7 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * Fix: With Ask before loading on, the lightbox no longer opens a YouTube or Vimeo slide before the visitor agrees.
 * Fix: "Delete data on uninstall" removes all plugin data and keeps galleries when another copy is installed.
 * Fix: The free plugin steps aside for Video Gallery Pro in any folder, and a notice says which copy was turned off.
+* Fix: Removing an album also takes it off its videos, and an empty or repeated album name no longer adds an extra filter button.
 * Full list: see changelog.txt in the plugin folder.
 
 = Older versions =

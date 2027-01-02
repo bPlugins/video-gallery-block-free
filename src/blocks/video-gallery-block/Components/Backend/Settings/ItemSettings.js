@@ -6,6 +6,7 @@ import { produce } from "immer";
 import { InlineMediaUpload } from "../../../../../../../bpl-tools/Components/MediaControl/MediaControl";
 import Label from "../../../../../../../bpl-tools/Components/Label/Label";
 import { getVideoOembed } from "../../../utils/oembed";
+import { albumNames } from "../../../utils/functions";
 
 // A direct video file on another website, with no thumbnail of its own: the browser
 // is not allowed to read a picture out of it, so the gallery tile can come up black.
@@ -31,7 +32,7 @@ const ItemSettings = ({
   const { video = "", poster = "", caption = "", albs: savedAlbs } = items?.[index] || {};
   // A damaged saved value (null, a number) must not stop the block.
   const albs = Array.isArray(savedAlbs) ? savedAlbs : [];
-  const albums = attributes.albums || [];
+  const albums = albumNames(attributes.albums);
 
   // The list as it is when the provider answers, not as it was when the link was typed.
   const latest = useRef(attributes);
@@ -120,13 +121,13 @@ const ItemSettings = ({
       {!!albums.length && (
         <div className="vgbItemField vgbItemAlbums">
           <Label className="bPlMB5">{__("Albums", "video-gallery-block")}</Label>
-          {albums.map((alb, albIndex) => {
+          {albums.map((alb) => {
             const isInc = albs.includes(alb);
 
             return (
               <CheckboxControl
                 label={alb}
-                key={albIndex}
+                key={alb}
                 checked={isInc}
                 onChange={(val) => {
                   updateVideo(

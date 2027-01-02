@@ -1,5 +1,5 @@
 import { __ } from "@wordpress/i18n";
-import { albumClass } from "../../utils/functions";
+import { albumClass, albumNames } from "../../utils/functions";
 
 /**
  * The album filter bar.
@@ -27,10 +27,10 @@ const VideoGalleryFilter = ({ attributes, id, activeAlbum, setActiveAlbum }) => 
         </button>
       )}
 
-      {albums?.map((album, index) => (
+      {albumNames(albums).map((album) => (
         <button
           type="button"
-          key={index}
+          key={album}
           data-filter={albumClass(albums, album)}
           className={album === activeAlbum ? "current" : ""}
           aria-pressed={album === activeAlbum}

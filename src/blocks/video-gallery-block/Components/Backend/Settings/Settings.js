@@ -57,7 +57,7 @@ import AnimationPanel from "./AnimationPanel";
 import AlignOptions from "./AlignOptions";
 import { syncGoogleFonts } from "../../../utils/googleFonts";
 import { isVimeoFeedUrl } from "../../../utils/youtubeFeed";
-import { getYoutubeId } from "../../../utils/functions";
+import { getYoutubeId, isYoutubeShort, albumNames } from "../../../utils/functions";
 import { updateData } from "../../../../../../../bpl-tools/utils/functions";
 import AdvertiseCard from "../../../../../../../bpl-tools/Components/AdvertiseCard";
 import { pricingUrl } from "../../../utils/data";
@@ -171,7 +171,7 @@ const Settings = ({
   const showTitle = !!options?.showCaptionOnThumbnail;
   const showPlayIcon = false !== options?.showPlayIcon;
   const showFilterBar =
-    !isFeed && false !== filter?.show && !!albums?.length && !!filter?.commonLabel;
+    !isFeed && false !== filter?.show && !!albumNames(albums).length && !!filter?.commonLabel;
 
   /*
    * Platform-only options are shown only where they do something. The Shorts
@@ -190,6 +190,10 @@ const Settings = ({
     shortsApplies = (videos || []).some((item) => !!getYoutubeId(item?.video));
   }
   const showShortsFilter = shortsApplies || (!isFeed && "all" !== shortsFilter);
+  const hasShorts = (videos || []).some((item) => isYoutubeShort(item?.video));
+  // Channel names come only with feed videos; a hand list has none unless copied from a feed.
+  const showChannelToggle =
+    isFeed || !!options?.showChannel || (videos || []).some((item) => item?.channel);
 
   const currentDevice = (device || "desktop").toLowerCase();
   const columnsObj =
@@ -278,6 +282,24 @@ const Settings = ({
           ? { ...item, albs: [...new Set(albs.map((alb) => (alb === start.name ? val : alb)))] }
           : item;
       }),
+    });
+  };
+
+  const removeAlbum = (index) => {
+    const name = albums[index];
+    const newAlbums = [...albums.slice(0, index), ...albums.slice(index + 1)];
+    // A video keeps the name only while another album still has it.
+    if (newAlbums.includes(name)) {
+      setAttributes({ albums: newAlbums });
+      return;
+    }
+    setAttributes({
+      albums: newAlbums,
+      videos: videos.map((item) =>
+        Array.isArray(item?.albs) && item.albs.includes(name)
+          ? { ...item, albs: item.albs.filter((alb) => alb !== name) }
+          : item,
+      ),
     });
   };
 
@@ -501,6 +523,11 @@ const Settings = ({
                               )}
                               onFocus={() => startAlbumRename(index)}
                               onChange={(val) => renameAlbum(index, val)}
+                              help={
+                                album && albums.indexOf(album) < index
+                                  ? __("Same name as an album above, so no second button.", "video-gallery-block")
+                                  : undefined
+                              }
                             />
 
                             <Tooltip
@@ -512,12 +539,7 @@ const Settings = ({
                                 label={__("Remove this album", "video-gallery-block")}
                                 onClick={(e) => {
                                   e.preventDefault();
-                                  setAttributes({
-                                    albums: [
-                                      ...albums.slice(0, index),
-                                      ...albums.slice(index + 1),
-                                    ],
-                                  });
+                                  removeAlbum(index);
                                 }}>
                                 <Dashicon icon="no" />
                               </Button>
@@ -546,10 +568,17 @@ const Settings = ({
                               onChange={(val) =>
                                 setAttributes({ filter: { ...filter, show: val } })
                               }
-                              help={__(
-                                "A button for each album above the gallery.",
-                                "video-gallery-block",
-                              )}
+                              help={
+                                false !== filter?.show && !filter?.commonLabel
+                                  ? __(
+                                      "Hidden now, because the 'All' button label is empty.",
+                                      "video-gallery-block",
+                                    )
+                                  : __(
+                                      "A button for each album above the gallery.",
+                                      "video-gallery-block",
+                                    )
+                              }
                             />
 
                             {false !== filter?.show && (
@@ -741,12 +770,14 @@ const Settings = ({
                       )}
                     />
 
-                    <ToggleControl
-                      label={__("Show channel name", "video-gallery-block")}
-                      checked={!!options?.showChannel}
-                      onChange={(val) => setOption("showChannel", val)}
-                      help={__("From YouTube / Vimeo feeds.", "video-gallery-block")}
-                    />
+                    {showChannelToggle && (
+                      <ToggleControl
+                        label={__("Show channel name", "video-gallery-block")}
+                        checked={!!options?.showChannel}
+                        onChange={(val) => setOption("showChannel", val)}
+                        help={__("From YouTube / Vimeo feeds.", "video-gallery-block")}
+                      />
+                    )}
 
                     <ToggleControl
                       label={__("Show upload time", "video-gallery-block")}
@@ -786,6 +817,16 @@ const Settings = ({
                                       "Uses YouTube's own videos-only or Shorts-only list for this channel.",
                                       "video-gallery-block",
                                     )
+                                  : "only" === shortsFilter
+                                  ? hasShorts
+                                    ? __(
+                                        "Only YouTube Shorts are shown. Other videos, also MP4 and Vimeo, are hidden.",
+                                        "video-gallery-block",
+                                      )
+                                    : __(
+                                        "There are no YouTube Shorts in this gallery, so nothing is shown. Set this back to All.",
+                                        "video-gallery-block",
+                                      )
                                   : shortsApplies
                                   ? __(
                                       "Applies to the YouTube videos in this gallery.",

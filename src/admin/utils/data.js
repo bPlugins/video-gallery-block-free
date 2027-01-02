@@ -634,6 +634,14 @@ export const welcomeInfo = (adminUrl = "") => ({
           "<strong>Fix:</strong> A link that is not a video now shows a short message with an Open in a new tab link, instead of a blank lightbox.",
           "video-gallery-block",
         ),
+        __(
+          "<strong>Fix:</strong> Removing an album also takes it off its videos, and an empty or repeated album name no longer adds an extra filter button.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> The settings now say that Only Shorts hides every other video, also MP4 and Vimeo, and Show channel name appears only where there are channel names.",
+          "video-gallery-block",
+        ),
       ],
     },
     {

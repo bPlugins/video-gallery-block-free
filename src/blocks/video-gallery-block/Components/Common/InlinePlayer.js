@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { useEffect, useRef } from "react";
 
 import {
@@ -89,7 +90,7 @@ const InlinePlayer = ({ source, title, poster, isEditor }) => {
       "<!DOCTYPE html><html><head><meta charset='utf-8'><style>" +
         "html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}" +
         "iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}" +
-        `</style></head><body><iframe src="${attr(source.src)}" title="${attr(title || "Video")}" allow="${ALLOW}" allowfullscreen></iframe></body></html>`,
+        `</style></head><body><iframe src="${attr(source.src)}" title="${attr(title || __("Video", "video-gallery-block"))}" allow="${ALLOW}" allowfullscreen></iframe></body></html>`,
     );
     doc.close();
   }, [useHostFrame, source.src, title]);
@@ -112,7 +113,7 @@ const InlinePlayer = ({ source, title, poster, isEditor }) => {
       <iframe
         ref={frameRef}
         className="vgbInlineMedia"
-        title={title || "Video"}
+        title={title || __("Video", "video-gallery-block")}
         allow={ALLOW}
         allowFullScreen
         // allow-same-origin keeps the written document on the admin origin,
@@ -126,7 +127,7 @@ const InlinePlayer = ({ source, title, poster, isEditor }) => {
     <iframe
       className="vgbInlineMedia"
       src={source.src}
-      title={title || "Video"}
+      title={title || __("Video", "video-gallery-block")}
       allow={ALLOW}
       allowFullScreen
     />

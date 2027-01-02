@@ -1,4 +1,4 @@
-# Copyright (C) 2026 bPlugins
+# Copyright (C) 2027 bPlugins
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T11:08:29+00:00\n"
+"POT-Creation-Date: 2027-01-02T02:39:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -469,7 +469,7 @@ msgid "Email me about feed problems"
 msgstr ""
 
 #. translators: %s: a number of years.
-#: includes/helpers.php:959
+#: includes/helpers.php:960
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s year ago"
 msgid_plural "%s years ago"
@@ -477,7 +477,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of months.
-#: includes/helpers.php:961
+#: includes/helpers.php:962
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s month ago"
 msgid_plural "%s months ago"
@@ -485,7 +485,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of weeks.
-#: includes/helpers.php:963
+#: includes/helpers.php:964
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
@@ -493,7 +493,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of days.
-#: includes/helpers.php:965
+#: includes/helpers.php:966
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s day ago"
 msgid_plural "%s days ago"
@@ -501,7 +501,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of hours.
-#: includes/helpers.php:967
+#: includes/helpers.php:968
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s hour ago"
 msgid_plural "%s hours ago"
@@ -509,14 +509,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of minutes.
-#: includes/helpers.php:969
+#: includes/helpers.php:970
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s minute ago"
 msgid_plural "%s minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/helpers.php:977
+#: includes/helpers.php:978
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Just now"
 msgstr ""
@@ -862,7 +862,7 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: includes/upload-dates.php:219
+#: includes/upload-dates.php:221
 msgid "Too many requests. Please wait a little and try again."
 msgstr ""
 
@@ -987,6 +987,11 @@ msgstr ""
 
 #: index.php:75
 msgid "Video Gallery Block was turned off because Video Gallery Pro is active and already includes all of its features."
+msgstr ""
+
+#: src/blocks/video-gallery-block/render.php:158
+#: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
+msgid "All Videos"
 msgstr ""
 
 #. translators: %d: video number within the gallery.
@@ -1395,6 +1400,10 @@ msgid "Copied Successfully!"
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "Start Now"
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "Channel Feed"
 msgstr ""
 
@@ -1607,7 +1616,11 @@ msgid "<strong>Security:</strong> Galleries can be read through the REST API onl
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Security:</strong> Editor previews no longer ask Vimeo for pictures or save them."
+msgid "<strong>Security:</strong> A video link with a hidden character before \"javascript:\" no longer runs a script when a visitor clicks the tile."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Security:</strong> Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures or save video pictures to the site."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1624,6 +1637,22 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Fix:</strong> Video Gallery Pro is found when the plugin folder is a link to another place."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> With Ask before loading on, youtube-nocookie, playlist, showcase and other YouTube, Vimeo and Facebook links also wait for the visitor's consent."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> More texts can be translated: the Video label, the fit options, Start Now, Buy Now, and the All Videos and Load More defaults."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> With Show upload time on, videos from your own site no longer add a database query each."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> Smaller editor and dashboard files: unused styles and code are left out."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2312,6 +2341,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "Buy Now"
 msgstr ""
 
 #: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
@@ -3605,10 +3638,6 @@ msgid "Fixed"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
-msgid "All Videos"
-msgstr ""
-
-#: build/blocks/video-gallery-block/index.js
 msgid "Newest First"
 msgstr ""
 
@@ -4039,10 +4068,6 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "Billed monthly, cancel anytime."
-msgstr ""
-
-#: build/admin/dashboard.js
-msgid "Buy Now"
 msgstr ""
 
 #: build/admin/dashboard.js

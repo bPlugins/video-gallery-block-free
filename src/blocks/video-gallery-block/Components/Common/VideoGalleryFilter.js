@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { albumClass } from "../../utils/functions";
 
 /**
@@ -22,7 +23,7 @@ const VideoGalleryFilter = ({ attributes, id, activeAlbum, setActiveAlbum }) => 
           className={"*" === activeAlbum ? "current" : ""}
           aria-pressed={"*" === activeAlbum}
           onClick={() => setActiveAlbum("*")}>
-          {commonLabel}
+          {"All Videos" === commonLabel ? __("All Videos", "video-gallery-block") : commonLabel}
         </button>
       )}
 

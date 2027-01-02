@@ -48,6 +48,38 @@ const scopePeekbox = {
   },
 };
 
+// bpl-tools styles for parts this plugin does not use: spacing helpers no
+// markup names, the date picker, help panel, rate box, popovers and the
+// dashboard container. A selector that names one of these classes is
+// dropped, and a rule with none left goes. Before using one of them, take it
+// off this list.
+const UNUSED_BPL_CLASSES = [
+  "bPlGap0", "bPlGap3", "bPlGap5", "bPlGap10", "bPlGap15", "bPlGap20", "bPlGap35",
+  "bPlMT0", "bPlMT3", "bPlMT30", "bPlMT35", "bPlMB0", "bPlMB3", "bPlMB10", "bPlMB20", "bPlMB30", "bPlMB35",
+  ...["bPlML", "bPlMR"].flatMap((p) => [0, 3, 5, 10, 15, 20, 30, 35].map((n) => p + n)),
+  "flex1", "flex2", "flex3", "flex4", "flex5", "flex6",
+  "bPlInspectorInfo", "bPlAutoTab", "helpTooltip", "helpItem", "rateUs",
+  "bPlCustomPopoverWrapper", "bPlCustomPopoverChildren", "bPlColorPopover", "bplMediaAreaErrorMessage",
+  "components-datetime", "CalendarDay", "DayPickerNavigation_button__horizontalDefault",
+  "bPlDashboardContainer",
+];
+const unusedBplClass = new RegExp("\\.(" + UNUSED_BPL_CLASSES.join("|") + ")(?![\\w-])");
+
+const dropUnusedBplStyles = {
+  postcssPlugin: "drop-unused-bpl-styles",
+  Once(root) {
+    root.walkRules((rule) => {
+      if ("atrule" === rule.parent.type && /keyframes$/.test(rule.parent.name)) return;
+      const left = rule.selectors.filter((sel) => !unusedBplClass.test(sel));
+      if (!left.length) rule.remove();
+      else if (left.length < rule.selectors.length) rule.selectors = left;
+    });
+    root.walkAtRules((at) => {
+      if (at.nodes && !at.nodes.length) at.remove();
+    });
+  },
+};
+
 const withFontImportsDropped = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
@@ -59,7 +91,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopePeekbox],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopePeekbox, dropUnusedBplStyles],
       },
     },
   };

@@ -47,7 +47,7 @@ export const dashboardInfo = (info) => {
       plan_id: 34353,
     },
     startButton: {
-      label: "Start Now",
+      label: __("Start Now", "video-gallery-block"),
       url: `${adminUrl}post-new.php?post_type=video-gallery-block`,
       // url: `wp-admin/post-new.php?post_type=page&title=Video Gallery Block&content=<!-- wp:vgb/video-gallery /-->&nonce=${nonce}`,
     },
@@ -285,7 +285,11 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Security:</strong> Editor previews no longer ask Vimeo for pictures or save them.",
+          "<strong>Security:</strong> A video link with a hidden character before \"javascript:\" no longer runs a script when a visitor clicks the tile.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures or save video pictures to the site.",
           "video-gallery-block",
         ),
         __(
@@ -302,6 +306,22 @@ export const welcomeInfo = (adminUrl = "") => ({
         ),
         __(
           "<strong>Fix:</strong> Video Gallery Pro is found when the plugin folder is a link to another place.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> With Ask before loading on, youtube-nocookie, playlist, showcase and other YouTube, Vimeo and Facebook links also wait for the visitor's consent.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> More texts can be translated: the Video label, the fit options, Start Now, Buy Now, and the All Videos and Load More defaults.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> With Show upload time on, videos from your own site no longer add a database query each.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Tweak:</strong> Smaller editor and dashboard files: unused styles and code are left out.",
           "video-gallery-block",
         ),
         __(
@@ -1152,7 +1172,7 @@ export const pricingInfo = {
   planId: 34353,
   licenses: [1, 3, null],
   button: {
-    label: "Buy Now",
+    label: __("Buy Now", "video-gallery-block"),
   },
   featured: {
     selected: 3, // choose from licenses item

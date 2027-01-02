@@ -13,6 +13,7 @@ import {
   isFacebookVideo,
   isYoutubeShort,
   videoProviderId,
+  providerOf,
   safeLightboxSrc,
 } from "../../utils/functions";
 import { prefix } from "../../utils/data";
@@ -99,7 +100,7 @@ const stripThumb = (item) => {
  */
 const lightboxItem = (item, thumb) => {
   const rawSrc = item.video || item.poster;
-  const alt = captionText(item.caption) || "Video";
+  const alt = captionText(item.caption) || __("Video", "video-gallery-block");
   const base = {
     description: sanitizeHTML(item.caption || ""),
     alt,
@@ -130,24 +131,17 @@ const lightboxItem = (item, thumb) => {
  * notice ("Ask before loading YouTube / Vimeo") is about. A file on the site
  * itself shares nothing with anyone, so it plays without the notice.
  */
-const needsConsent = (video) =>
-  !!(getYoutubeId(video) || getVimeoId(video) || isFacebookVideo(video));
+const needsConsent = (video) => !!providerOf(video);
 
 /** Who a video's consent notice should say it is hosted by. */
 const providerName = (video) => {
-  if (getYoutubeId(video)) {
-    return __("YouTube", "video-gallery-block");
-  }
+  const names = {
+    YouTube: __("YouTube", "video-gallery-block"),
+    Vimeo: __("Vimeo", "video-gallery-block"),
+    Facebook: __("Facebook", "video-gallery-block"),
+  };
 
-  if (getVimeoId(video)) {
-    return __("Vimeo", "video-gallery-block");
-  }
-
-  if (isFacebookVideo(video)) {
-    return __("Facebook", "video-gallery-block");
-  }
-
-  return __("its provider", "video-gallery-block");
+  return names[providerOf(video)] || __("its provider", "video-gallery-block");
 };
 
 /**
@@ -178,7 +172,7 @@ const Thumbnail = ({ video, poster, thumb, thumbSet, thumbSizes, caption }) => {
      * fails on CORS and leaves nothing but errors in the console. Those tiles
      * get the empty-tile background from the stylesheet instead.
      */
-    if (getYoutubeId(video) || getVimeoId(video) || isFacebookVideo(video)) {
+    if (providerOf(video)) {
       return null;
     }
 
@@ -910,7 +904,7 @@ const VideoGallery = ({
                 Math.min(count + loadMoreStep, visibleVideos.length),
               )
             }>
-            {loadMoreLabel || __("Load More", "video-gallery-block")}
+            {loadMoreLabel && "Load More" !== loadMoreLabel ? loadMoreLabel : __("Load More", "video-gallery-block")}
           </button>
         )}
       </div>

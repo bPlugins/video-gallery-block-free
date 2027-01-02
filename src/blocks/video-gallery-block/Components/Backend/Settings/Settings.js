@@ -454,7 +454,7 @@ const Settings = ({
                           {...itemsProps}
                           newItem={newItem}
                           ItemSettings={ItemSettings}
-                          itemLabel="Video"
+                          itemLabel={__("Video", "video-gallery-block")}
                           design="single"
                         />
                       </PanelBody>

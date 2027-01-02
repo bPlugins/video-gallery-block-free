@@ -55,7 +55,7 @@ https://youtu.be/mtPZe8Uxd8s
 - **31 more video blocks:** sliders, carousels, playlist galleries, masonry and bento grids, a video wall with floating player, hotspot scenes, map galleries and more.
 - **More Video Gallery options:** Cards, List and Showcase layouts (a big player with a row of thumbnails, arrows, scroll dots, search and sorting), title placement, view and like counts, preview on hover and live stream badges.
 - **More feed sources:** merge up to 10 channels or playlists, plus Live, Search and chosen-videos feeds.
-- **Design and support:** overlays, per-element styling and priority email support.
+- **Design and support:** more styling options in the Pro blocks and priority email support.
 
 The Pro blocks appear in the inserter next to the free block once the Pro plugin is active. See them in the [live demos](https://bblockswp.com/demo/video-gallery).
 
@@ -184,11 +184,16 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * Security: Answers from YouTube and Vimeo are checked and cleaned before anything is saved.
 * Security: Video titles are cleaned again on the page, so markup in a title, also in a feed saved by an older version, cannot run a script.
 * Security: Galleries can be read through the REST API only by users who can edit posts.
-* Security: Editor previews no longer ask Vimeo for pictures or save them.
+* Security: A video link with a hidden character before "javascript:" no longer runs a script when a visitor clicks the tile.
+* Security: Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures or save video pictures to the site.
 * Fix: With Ask before loading on, a video link typed in the poster field also waits for the visitor's consent.
 * Fix: The line under the album filter bar takes theme colors too.
 * Fix: The lightbox styles and the sidebar spacing of this block no longer reach other elements and blocks.
 * Fix: Video Gallery Pro is found when the plugin folder is a link to another place.
+* Fix: With Ask before loading on, youtube-nocookie, playlist, showcase and other YouTube, Vimeo and Facebook links also wait for the visitor's consent.
+* Fix: More texts can be translated: the Video label, the fit options, Start Now, Buy Now, and the All Videos and Load More defaults.
+* Fix: With Show upload time on, videos from your own site no longer add a database query each.
+* Tweak: Smaller editor and dashboard files: unused styles and code are left out.
 * Update: React Router 7.18.8.
 * Privacy: Upload times of YouTube videos are refreshed every week and are no longer saved inside the gallery. To remove a time saved by an older version, open the gallery in the editor and save it.
 * Fix: A video title with an encoded quote no longer stops the lightbox and the filter.

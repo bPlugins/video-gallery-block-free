@@ -39,7 +39,7 @@ function vidgalblk_unsaved_render( $set = null ) {
 add_filter(
 	'rest_request_before_callbacks',
 	static function ( $response, $handler, $request ) {
-		vidgalblk_unsaved_render( 0 === strpos( $request->get_route(), '/wp/v2/block-renderer/' ) );
+		vidgalblk_unsaved_render( 0 === strpos( strtolower( $request->get_route() ), '/wp/v2/block-renderer/' ) );
 		return $response;
 	},
 	10,
@@ -313,8 +313,9 @@ function vidgalblk_cache_remote_thumbnail( $remote_url, $cache_key ) {
 
 	static $vidgalblk_caching_budget = 1;
 
-	// A preview by a user who cannot upload must not add media.
-	$no_upload = vidgalblk_is_preview_request() && ! current_user_can( 'upload_files' );
+	// The block renderer (attributes sent with the request), or a preview by a
+	// user who cannot upload, must not download and keep media.
+	$no_upload = vidgalblk_unsaved_render() || ( vidgalblk_is_preview_request() && ! current_user_can( 'upload_files' ) );
 
 	if ( $no_upload || $vidgalblk_caching_budget < 1 ) {
 		// The larger YouTube sizes are missing for many videos; hqdefault always exists.

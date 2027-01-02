@@ -155,7 +155,7 @@ if ( 'zoom' === ( $vidgalblk_animation['hover'] ?? '' ) ) {
 <div <?php echo $vidgalblk_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by get_block_wrapper_attributes(). ?>><div class="<?php echo esc_attr( implode( ' ', $vidgalblk_root_classes ) ); ?>">
 	<?php if ( $vidgalblk_show_filter ) : ?>
 		<div id="<?php echo esc_attr( $vidgalblk_id ); ?>-filter" class="filter" role="group">
-			<button type="button" class="current" data-filter="*" aria-pressed="true"><?php echo esc_html( vidgalblk_no_shortcode( $vidgalblk_filter['commonLabel'] ) ); ?></button>
+			<button type="button" class="current" data-filter="*" aria-pressed="true"><?php $vidgalblk_common = vidgalblk_no_shortcode( $vidgalblk_filter['commonLabel'] ); echo esc_html( 'All Videos' === $vidgalblk_common ? __( 'All Videos', 'video-gallery-block' ) : $vidgalblk_common ); ?></button>
 			<?php foreach ( $vidgalblk_albums as $vidgalblk_album ) : ?>
 				<?php if ( '' === trim( (string) $vidgalblk_album ) ) { continue; } ?>
 				<button type="button" data-filter="<?php echo esc_attr( vidgalblk_album_class( $vidgalblk_albums, $vidgalblk_album ) ); ?>" aria-pressed="false"><?php echo esc_html( vidgalblk_no_shortcode( $vidgalblk_album ) ); ?></button>

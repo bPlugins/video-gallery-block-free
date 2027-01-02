@@ -163,7 +163,9 @@ function vidgalblk_upload_dates_for_videos( $videos, $show_time ) {
 		if ( ! is_array( $video ) || ( ! $show_time && empty( $video['uploadDate'] ) ) ) {
 			continue;
 		}
-		$source = vidgalblk_upload_dates_source( $video['video'] ?? '' );
+		// Only YouTube links can have a date here; any other link would cost a query each.
+		$link   = is_string( $video['video'] ?? null ) ? $video['video'] : '';
+		$source = false === stripos( $link, 'youtu' ) ? null : vidgalblk_upload_dates_source( $link );
 		if ( $source && 'youtube' === $source[0] ) {
 			$keys[ $i ] = 'youtube:' . $source[1];
 		}

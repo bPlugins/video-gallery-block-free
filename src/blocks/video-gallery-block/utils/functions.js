@@ -112,6 +112,32 @@ export const isFacebookVideo = (url) =>
   typeof url === "string" &&
   /(?:facebook\.com\/.+\/videos\/|facebook\.com\/watch\/?\?|facebook\.com\/reel\/|facebook\.com\/share\/[rv]\/|fb\.watch\/)/.test(url);
 
+/*
+ * Which third-party player a link loads, "YouTube", "Vimeo", "Facebook" or "".
+ * Judged by host, because the ID patterns above miss nocookie, playlist,
+ * showcase, ondemand, other Facebook links and upper-case hosts. The consent
+ * gate uses this, so every link to these hosts waits for the visitor.
+ */
+const PROVIDER_HOSTS = [
+  ["YouTube", /(^|\.)(youtube\.com|youtube-nocookie\.com|youtu\.be)$/],
+  ["Vimeo", /(^|\.)vimeo\.com$/],
+  ["Facebook", /(^|\.)(facebook\.com|fb\.com|fb\.watch)$/],
+];
+export const providerOf = (url) => {
+  if (!url || typeof url !== "string") return "";
+  try {
+    const host = new URL(url.trim(), "https://site.invalid/").hostname.replace(/\.$/, "").toLowerCase();
+    const known = PROVIDER_HOSTS.find(([, pattern]) => pattern.test(host));
+    if (known) return known[0];
+  } catch (error) {
+    // Not a readable link: the patterns below decide.
+  }
+  // A link typed without https:// has no host here, but still plays.
+  if (getYoutubeId(url)) return "YouTube";
+  if (getVimeoId(url)) return "Vimeo";
+  return isFacebookVideo(url) ? "Facebook" : "";
+};
+
 /**
  * Facebook's public video-embed iframe URL for a Facebook video link.
  *
@@ -191,8 +217,15 @@ export const safeLightboxSrc = (url) => {
   if (!url || typeof url !== "string") return "";
   let src = url.trim();
 
-  // Never a script or data link: it would run inside the lightbox frame.
-  if (/^(javascript|data|vbscript):/i.test(src.replace(/\s/g, ""))) return "";
+  // Only web, mail, phone and same-site links: a script or data link would
+  // run in the lightbox frame or from a tile click. The browser's own parser
+  // reads the scheme, so a hidden byte before "javascript:" cannot hide it.
+  try {
+    const { protocol } = new URL(src, "https://site.invalid/");
+    if (!["http:", "https:", "mailto:", "tel:"].includes(protocol)) return "";
+  } catch (error) {
+    return "";
+  }
 
   if (IMAGE_LINK.test(src)) {
     const youtube = getYoutubeId(src);

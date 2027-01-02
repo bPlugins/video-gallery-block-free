@@ -6,10 +6,10 @@ export const generalStyleTabs = [
 ];
 
 export const videoSizeOptions = [
-  { value: "contain", label: "Contain" },
-  { value: "cover", label: "Cover" },
-  { value: "fill", label: "Fill" },
-  { value: "none", label: "None" },
+  { value: "contain", label: __("Contain", "video-gallery-block") },
+  { value: "cover", label: __("Cover", "video-gallery-block") },
+  { value: "fill", label: __("Fill", "video-gallery-block") },
+  { value: "none", label: __("None", "video-gallery-block") },
 ];
 /**
  * Thumbnail shapes.

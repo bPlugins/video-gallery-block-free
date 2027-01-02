@@ -754,17 +754,6 @@
     cursor: grab;
   }
 
-  .vgbTileTools__text {
-    width: auto;
-    padding: 0 8px;
-    font-size: 12px;
-    white-space: nowrap;
-
-    &.is-active {
-      background: #146ef5;
-    }
-  }
-
   &.vgbIsDragged {
     opacity: 0.4;
   }

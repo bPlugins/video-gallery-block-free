@@ -111,6 +111,11 @@ const rules = [
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/plyr-text-loader.js"),
   },
+  {
+    test: /bpl-tools[\\/]utils[\\/]common\.js$/,
+    enforce: "pre",
+    use: path.resolve(__dirname, "scripts/unused-code-loader.js"),
+  },
 ];
 
 // wp.org wants every PHP file to stop direct access, the generated *.asset.php

@@ -95,10 +95,10 @@ export const getYoutubeId = (url) => {
   if (!url || typeof url !== "string") return false;
 
   const patterns = [
-    /youtu\.be\/([\w-]{11})/i,
-    /youtube(?:-nocookie)?\.com\/watch\?(?:.*&)?v=([\w-]{11})/i,
-    /youtube(?:-nocookie)?\.com\/(?:embed|v|shorts|live)\/(?!videoseries)([\w-]{11})/i,
-    /youtube\.com\/u\/\w+\/([\w-]{11})/,
+    /youtu\.be(?::\d+)?\/([\w-]{11})/i,
+    /youtube(?:-nocookie)?\.com(?::\d+)?\/watch\?(?:.*&)?v=([\w-]{11})/i,
+    /youtube(?:-nocookie)?\.com(?::\d+)?\/(?:embed|v|shorts|live)\/(?!videoseries)([\w-]{11})/i,
+    /youtube\.com(?::\d+)?\/u\/\w+\/([\w-]{11})/,
   ];
 
   for (const pattern of patterns) {
@@ -114,7 +114,7 @@ export const getYoutubeId = (url) => {
  * `vidgalblk_is_youtube_short()` in the PHP.
  */
 export const isYoutubeShort = (url) =>
-  typeof url === "string" && /youtube\.com\/shorts\//i.test(url);
+  typeof url === "string" && /youtube\.com(?::\d+)?\/shorts\//i.test(url);
 
 /**
  * Thumbnails YouTube can be asked for, best first.
@@ -234,9 +234,16 @@ export const albumClass = (albums, album) => {
 
 /** Album names that get a button or a checkbox: no empty or repeated names. */
 export const albumNames = (albums) =>
-  [...new Set(Array.isArray(albums) ? albums : [])].filter(
-    (album) => "string" === typeof album && album.trim(),
+  [...new Set((Array.isArray(albums) ? albums : []).map(albumText))].filter(
+    (album) => album.trim(),
   );
+
+// One saved album name as text. A number counts as its text, anything else as "".
+export const albumText = (album) =>
+  "string" === typeof album ? album : "number" === typeof album ? String(album) : "";
+
+// The "All" button label as text, "" when it is missing or damaged.
+export const filterLabel = (filter) => albumText(filter?.commonLabel);
 
 /** Classes for every album a video belongs to. */
 export const albumClasses = (albums, albs) =>

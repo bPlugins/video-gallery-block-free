@@ -81,9 +81,10 @@ class VidGalBlk_AI_Assistant {
 		}
 
 		$supported = false;
+		// At most 60 checks an hour for each person, "Check again" included.
+		$limited = vidgalblk_throttled( 'ai_status', 60 );
 		try {
-			// At most 60 checks an hour for each person, "Check again" included.
-			$supported = ! vidgalblk_throttled( 'ai_status', 60 ) && (bool) self::prompt( 'ping' )->is_supported_for_text_generation();
+			$supported = ! $limited && (bool) self::prompt( 'ping' )->is_supported_for_text_generation();
 		} catch ( \Throwable $e ) { 
 			$supported = false;
 		}
@@ -103,10 +104,15 @@ class VidGalBlk_AI_Assistant {
 
 		// Connected, but the provider cannot be used right now (it did not answer, or
 		// the key is not accepted): different from "not set up", and fixed differently.
-		return self::with_providers( array(
+		$status = array(
 			'state'          => $supported ? 'ready' : 'unreachable',
 			'connectors_url' => $connectors_url,
-		) );
+		);
+		if ( $limited ) {
+			// Not asked at all: the hourly limit of checks was reached, the key may be fine.
+			$status['limited'] = true;
+		}
+		return self::with_providers( $status );
 	}
 
 	/** With two or more ready providers, an administrator may choose which one to use. */

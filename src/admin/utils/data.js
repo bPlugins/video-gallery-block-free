@@ -650,6 +650,14 @@ export const welcomeInfo = (adminUrl = "") => ({
           "<strong>Fix:</strong> Facebook links written in capital letters play, and the AI helper reads the gap you set per device.",
           "video-gallery-block",
         ),
+        __(
+          "<strong>Fix:</strong> A damaged album list or All button label no longer stops the block in the editor, and YouTube links with a port number, like youtube.com:443, play.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> After many connection checks in one hour the AI panel says so instead of blaming the key, a feed alert mail names the page without what a visitor added to its address, and the message about two active copies also shows in the network dashboard.",
+          "video-gallery-block",
+        ),
       ],
     },
     {

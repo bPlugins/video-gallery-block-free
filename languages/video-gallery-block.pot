@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T09:46:51+00:00\n"
+"POT-Creation-Date: 2027-01-02T10:00:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -104,283 +104,283 @@ msgstr ""
 msgid "That page was not found."
 msgstr ""
 
-#: includes/ai-assistant.php:130
+#: includes/ai-assistant.php:136
 msgid "That provider is not ready. Connect it under Settings, Connectors first."
 msgstr ""
 
-#: includes/ai-assistant.php:225
+#: includes/ai-assistant.php:231
 msgid "Columns (desktop)"
 msgstr ""
 
-#: includes/ai-assistant.php:230
+#: includes/ai-assistant.php:236
 msgid "Columns (tablet)"
 msgstr ""
 
-#: includes/ai-assistant.php:235
+#: includes/ai-assistant.php:241
 msgid "Columns (mobile)"
 msgstr ""
 
-#: includes/ai-assistant.php:240
+#: includes/ai-assistant.php:246
 msgid "Space between videos"
 msgstr ""
 
-#: includes/ai-assistant.php:245
+#: includes/ai-assistant.php:251
 msgid "Corner roundness"
 msgstr ""
 
-#: includes/ai-assistant.php:250
+#: includes/ai-assistant.php:256
 msgid "Background color"
 msgstr ""
 
-#: includes/ai-assistant.php:256
+#: includes/ai-assistant.php:262
 msgid "Fixed height"
 msgstr ""
 
-#: includes/ai-assistant.php:262
+#: includes/ai-assistant.php:268
 #: build/blocks/video-gallery-block/index.js
 msgid "Thumbnail shape"
 msgstr ""
 
-#: includes/ai-assistant.php:267
+#: includes/ai-assistant.php:273
 msgid "Play icon color"
 msgstr ""
 
-#: includes/ai-assistant.php:272
+#: includes/ai-assistant.php:278
 msgid "Play button background"
 msgstr ""
 
-#: includes/ai-assistant.php:277
+#: includes/ai-assistant.php:283
 msgid "Play button size"
 msgstr ""
 
-#: includes/ai-assistant.php:282
+#: includes/ai-assistant.php:288
 msgid "Show play button"
 msgstr ""
 
-#: includes/ai-assistant.php:287
+#: includes/ai-assistant.php:293
 msgid "Show video titles"
 msgstr ""
 
-#: includes/ai-assistant.php:293
+#: includes/ai-assistant.php:299
 msgid "Fill (crop)"
 msgstr ""
 
-#: includes/ai-assistant.php:294
+#: includes/ai-assistant.php:300
 msgid "Fit (no crop)"
-msgstr ""
-
-#: includes/ai-assistant.php:296
-#: build/blocks/video-gallery-block/index.js
-msgid "Thumbnail fit"
 msgstr ""
 
 #: includes/ai-assistant.php:302
 #: build/blocks/video-gallery-block/index.js
+msgid "Thumbnail fit"
+msgstr ""
+
+#: includes/ai-assistant.php:308
+#: build/blocks/video-gallery-block/index.js
 msgid "Left"
 msgstr ""
 
-#: includes/ai-assistant.php:303
+#: includes/ai-assistant.php:309
 #: build/blocks/video-gallery-block/index.js
 msgid "Center"
 msgstr ""
 
-#: includes/ai-assistant.php:304
+#: includes/ai-assistant.php:310
 #: build/blocks/video-gallery-block/index.js
 msgid "Right"
 msgstr ""
 
-#: includes/ai-assistant.php:306
+#: includes/ai-assistant.php:312
 #: build/blocks/video-gallery-block/index.js
 msgid "Row alignment"
 msgstr ""
 
-#: includes/ai-assistant.php:312
+#: includes/ai-assistant.php:318
 msgid "Open in a popup"
 msgstr ""
 
-#: includes/ai-assistant.php:313
+#: includes/ai-assistant.php:319
 #: build/blocks/video-gallery-block/index.js
 msgid "Play in place"
 msgstr ""
 
-#: includes/ai-assistant.php:315
+#: includes/ai-assistant.php:321
 #: build/blocks/video-gallery-block/index.js
 msgid "When a video is clicked"
 msgstr ""
 
-#: includes/ai-assistant.php:321
+#: includes/ai-assistant.php:327
 #: build/blocks/video-gallery-block/index.js
 msgid "Manual"
 msgstr ""
 
-#: includes/ai-assistant.php:322
+#: includes/ai-assistant.php:328
 msgid "Newest first"
 msgstr ""
 
-#: includes/ai-assistant.php:323
+#: includes/ai-assistant.php:329
 msgid "Oldest first"
 msgstr ""
 
-#: includes/ai-assistant.php:325
+#: includes/ai-assistant.php:331
 msgid "Video order"
 msgstr ""
 
-#: includes/ai-assistant.php:331
+#: includes/ai-assistant.php:337
 #: includes/patterns.php:135
 msgid "All videos"
 msgstr ""
 
-#: includes/ai-assistant.php:332
+#: includes/ai-assistant.php:338
 #: build/blocks/video-gallery-block/index.js
 msgid "Hide Shorts"
 msgstr ""
 
-#: includes/ai-assistant.php:333
+#: includes/ai-assistant.php:339
 #: build/blocks/video-gallery-block/index.js
 msgid "Only Shorts"
 msgstr ""
 
-#: includes/ai-assistant.php:335
+#: includes/ai-assistant.php:341
 #: build/blocks/video-gallery-block/index.js
 msgid "YouTube Shorts"
 msgstr ""
 
-#: includes/ai-assistant.php:340
+#: includes/ai-assistant.php:346
 msgid "Show album filter bar"
 msgstr ""
 
-#: includes/ai-assistant.php:345
+#: includes/ai-assistant.php:351
 msgid "Filter \"All\" label"
 msgstr ""
 
-#: includes/ai-assistant.php:350
+#: includes/ai-assistant.php:356
 msgid "Filter button text color"
 msgstr ""
 
-#: includes/ai-assistant.php:355
+#: includes/ai-assistant.php:361
 msgid "Filter button color"
 msgstr ""
 
-#: includes/ai-assistant.php:360
+#: includes/ai-assistant.php:366
 msgid "Videos per page"
 msgstr ""
 
-#: includes/ai-assistant.php:365
+#: includes/ai-assistant.php:371
 msgid "Videos per Load more click"
 msgstr ""
 
-#: includes/ai-assistant.php:370
+#: includes/ai-assistant.php:376
 msgid "YouTube / Vimeo channel or playlist"
 msgstr ""
 
-#: includes/ai-assistant.php:564
+#: includes/ai-assistant.php:570
 msgid "Text generation with Mistral AI models."
 msgstr ""
 
-#: includes/ai-assistant.php:565
+#: includes/ai-assistant.php:571
 msgid "Models from many providers through one Vercel API key."
 msgstr ""
 
-#: includes/ai-assistant.php:566
+#: includes/ai-assistant.php:572
 msgid "Text generation with DeepSeek models."
 msgstr ""
 
-#: includes/ai-assistant.php:567
+#: includes/ai-assistant.php:573
 msgid "Models from many providers through one OpenRouter key."
 msgstr ""
 
-#: includes/ai-assistant.php:622
-#: includes/ai-assistant.php:668
-#: includes/ai-assistant.php:732
+#: includes/ai-assistant.php:628
+#: includes/ai-assistant.php:674
+#: includes/ai-assistant.php:738
 msgid "Too many AI requests in a short time. Please wait a few minutes and try again."
 msgstr ""
 
-#: includes/ai-assistant.php:635
+#: includes/ai-assistant.php:641
 #: build/blocks/video-gallery-block/index.js
 msgid "Connected. AI is working."
 msgstr ""
 
-#: includes/ai-assistant.php:659
+#: includes/ai-assistant.php:665
 msgid "Write what you would like the gallery to look like."
 msgstr ""
 
-#: includes/ai-assistant.php:674
+#: includes/ai-assistant.php:680
 msgid "This block has no settings the AI can change."
 msgstr ""
 
-#: includes/ai-assistant.php:686
+#: includes/ai-assistant.php:692
 msgid "The AI answered in a way we could not use. Please try again, or word the request a little differently."
 msgstr ""
 
-#: includes/ai-assistant.php:785
+#: includes/ai-assistant.php:791
 msgid "Every video already has a title."
 msgstr ""
 
-#: includes/ai-assistant.php:833
-#: includes/ai-assistant.php:949
+#: includes/ai-assistant.php:839
+#: includes/ai-assistant.php:955
 msgid "The AI answered in a way we could not use. Please try again."
 msgstr ""
 
-#: includes/ai-assistant.php:873
+#: includes/ai-assistant.php:879
 msgid "Add titles to at least 4 videos first, so there is something to sort."
 msgstr ""
 
-#: includes/ai-assistant.php:1043
+#: includes/ai-assistant.php:1049
 msgid "AI needs WordPress 7.0 or newer."
 msgstr ""
 
-#: includes/ai-assistant.php:1045
+#: includes/ai-assistant.php:1051
 msgid "AI is switched off on this site."
 msgstr ""
 
-#: includes/ai-assistant.php:1047
-#: includes/ai-assistant.php:1199
+#: includes/ai-assistant.php:1053
+#: includes/ai-assistant.php:1205
 msgid "Your AI connector is waiting for approval. Approve it under Tools, Connector Approvals, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1049
+#: includes/ai-assistant.php:1055
 msgid "We could not reach your AI provider right now. Check the key under Settings, Connectors, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1051
+#: includes/ai-assistant.php:1057
 msgid "AI is not set up yet. Connect an AI provider under Settings, Connectors."
 msgstr ""
 
-#: includes/ai-assistant.php:1110
-#: includes/ai-assistant.php:1238
+#: includes/ai-assistant.php:1116
+#: includes/ai-assistant.php:1244
 msgid "The AI could not answer right now. Please try again in a moment."
 msgstr ""
 
-#: includes/ai-assistant.php:1207
+#: includes/ai-assistant.php:1213
 msgid "The AI provider took too long to answer. Please try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1215
+#: includes/ai-assistant.php:1221
 msgid "The AI provider is busy right now. Please try again in a moment."
 msgstr ""
 
 #. translators: %s: AI provider name, for example Google
-#: includes/ai-assistant.php:1226
+#: includes/ai-assistant.php:1232
 msgid "%s says its usage limit has been reached. Free keys allow very few requests: wait a few minutes, or turn on billing for the key, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1227
+#: includes/ai-assistant.php:1233
 msgid "The AI provider says its usage limit has been reached. Wait a few minutes, or check the plan or billing with your provider, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1234
+#: includes/ai-assistant.php:1240
 msgid "The AI provider did not accept the saved key. Check it under Settings, Connectors."
 msgstr ""
 
-#: includes/ai-assistant.php:1474
+#: includes/ai-assistant.php:1480
 msgid "On"
 msgstr ""
 
-#: includes/ai-assistant.php:1474
+#: includes/ai-assistant.php:1480
 msgid "Off"
 msgstr ""
 
-#: includes/ai-assistant.php:1480
+#: includes/ai-assistant.php:1486
 #: build/blocks/video-gallery-block/index.js
 msgid "None"
 msgstr ""
@@ -399,73 +399,73 @@ msgstr ""
 msgid "Setting saved successfully."
 msgstr ""
 
-#: includes/feed-alerts.php:216
+#: includes/feed-alerts.php:228
 msgid "A video feed on your site has stopped updating."
 msgstr ""
 
-#: includes/feed-alerts.php:220
+#: includes/feed-alerts.php:232
 msgid "Affected links:"
 msgstr ""
 
-#: includes/feed-alerts.php:223
+#: includes/feed-alerts.php:235
 msgid "Seen on:"
 msgstr ""
 
-#: includes/feed-alerts.php:226
+#: includes/feed-alerts.php:238
 msgid "Your galleries keep showing the videos they already have, so nothing looks broken to visitors -- but new uploads will not appear until this is fixed."
 msgstr ""
 
-#: includes/feed-alerts.php:228
+#: includes/feed-alerts.php:240
 msgid "Turn these emails off from the notice in your dashboard:"
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/feed-alerts.php:234
+#: includes/feed-alerts.php:246
 msgid "[%s] Video Gallery: a video feed needs attention"
 msgstr ""
 
-#: includes/feed-alerts.php:355
+#: includes/feed-alerts.php:367
 msgid "Video Gallery: a video feed has stopped updating."
 msgstr ""
 
-#: includes/feed-alerts.php:356
+#: includes/feed-alerts.php:368
 msgid "Your galleries still show the videos they already have, so visitors see nothing wrong -- but new uploads will not appear until this is fixed."
 msgstr ""
 
 #. translators: %s: links.
-#: includes/feed-alerts.php:369
+#: includes/feed-alerts.php:381
 msgid "Link: %s"
 msgid_plural "Links: %s"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: page link.
-#: includes/feed-alerts.php:377
+#: includes/feed-alerts.php:389
 msgid "Seen on %s"
 msgstr ""
 
 #. translators: %s: how long ago, e.g. "2 hours".
-#: includes/feed-alerts.php:385
+#: includes/feed-alerts.php:397
 msgid "Since %s ago"
 msgstr ""
 
-#: includes/feed-alerts.php:399
+#: includes/feed-alerts.php:411
 msgid "Where to fix the YouTube connection: edit any page with a video feed, select the block, then open Video Source > Connect YouTube and click Change key."
 msgstr ""
 
-#: includes/feed-alerts.php:403
+#: includes/feed-alerts.php:415
 msgid "This notice goes away by itself once the feeds load again."
 msgstr ""
 
-#: includes/feed-alerts.php:404
+#: includes/feed-alerts.php:416
 msgid "Hide for a day"
 msgstr ""
 
-#: includes/feed-alerts.php:407
+#: includes/feed-alerts.php:419
 msgid "Stop emailing me about feed problems"
 msgstr ""
 
-#: includes/feed-alerts.php:409
+#: includes/feed-alerts.php:421
 msgid "Email me about feed problems"
 msgstr ""
 
@@ -1132,6 +1132,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "It works."
+msgstr ""
+
+#: build/admin/dashboard.js build/blocks/video-gallery-block/index.js
+msgid "You checked the connection many times in the last hour, so we paused the checks. Try again in an hour."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2111,6 +2115,14 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Fix:</strong> Facebook links written in capital letters play, and the AI helper reads the gap you set per device."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> A damaged album list or All button label no longer stops the block in the editor, and YouTube links with a port number, like youtube.com:443, play."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> After many connection checks in one hour the AI panel says so instead of blaming the key, a feed alert mail names the page without what a visitor added to its address, and the message about two active copies also shows in the network dashboard."
 msgstr ""
 
 #: build/admin/dashboard.js

@@ -336,10 +336,15 @@ const AiAssistant = ({ attributes, setAttributes }) => {
         {unreachable ? (
           <>
             <p className="vgbAi__text">
-              {__(
-                "Your AI provider is connected, but we could not reach it right now. Check the key under Settings, Connectors, then test the connection.",
-                "video-gallery-block",
-              )}
+              {status.limited
+                ? __(
+                    "You checked the connection many times in the last hour, so we paused the checks. Try again in an hour.",
+                    "video-gallery-block",
+                  )
+                : __(
+                    "Your AI provider is connected, but we could not reach it right now. Check the key under Settings, Connectors, then test the connection.",
+                    "video-gallery-block",
+                  )}
             </p>
             <div className="vgbAi__actions">
               <Button variant="primary" href={status.connectors_url} target="_blank" rel="noopener noreferrer">

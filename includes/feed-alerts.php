@@ -109,7 +109,19 @@ function vidgalblk_feed_alert_record( $error, $url ) {
 		if ( '' !== $folder && 0 === strpos( $request, $folder . '/' ) ) {
 			$request = substr( $request, strlen( $folder ) );
 		}
-		$issue['page'] = home_url( $request );
+		// The mail names the page only: what a visitor added after "?" stays out,
+		// except the post id that plain permalinks need to find the page.
+		$parts = explode( '?', $request, 2 );
+		$keep  = array();
+		if ( isset( $parts[1] ) ) {
+			wp_parse_str( $parts[1], $query );
+			foreach ( array( 'p', 'page_id' ) as $var ) {
+				if ( isset( $query[ $var ] ) && is_string( $query[ $var ] ) && absint( $query[ $var ] ) ) {
+					$keep[ $var ] = absint( $query[ $var ] );
+				}
+			}
+		}
+		$issue['page'] = add_query_arg( $keep, home_url( $parts[0] ) );
 	}
 
 	$issues[ $key ] = $issue;

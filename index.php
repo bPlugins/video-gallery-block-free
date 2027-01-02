@@ -58,7 +58,7 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
     });
 
     // Says why the plugin is not active. Shown once, on the request that switches it off.
-    add_action('admin_notices', function () use ($vidgalblk_other_copy, &$vidgalblk_just_activated, &$vidgalblk_turned_off) {
+    $vidgalblk_off_notice = function () use ($vidgalblk_other_copy, &$vidgalblk_just_activated, &$vidgalblk_turned_off) {
         if (!$vidgalblk_turned_off || !current_user_can('activate_plugins')) {
             return;
         }
@@ -75,7 +75,9 @@ if ($vidgalblk_other_copy || vidgalblk_has_pro()) {
             $message = __('Video Gallery Block was turned off because Video Gallery Pro is active and already includes all of its features.', 'video-gallery-block');
         }
         echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html($message) . '</p></div>';
-    });
+    };
+    add_action('admin_notices', $vidgalblk_off_notice);
+    add_action('network_admin_notices', $vidgalblk_off_notice);
 } else {
     define('VIDGALBLK_PLUGIN_VERSION', '1.8.3');
     define('VIDGALBLK_DIR_URL', plugin_dir_url(__FILE__));

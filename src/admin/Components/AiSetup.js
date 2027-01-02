@@ -457,7 +457,12 @@ const AiSetup = ({ restUrl, adminUrl }) => {
       body: (
         <>
           <p>
-            {"unreachable" === state
+            {status?.limited
+              ? __(
+                  "You checked the connection many times in the last hour, so we paused the checks. Try again in an hour.",
+                  "video-gallery-block",
+                )
+              : "unreachable" === state
               ? __(
                   "We could not reach your AI provider. The key may be wrong or expired. Open Connectors to fix it, then check again.",
                   "video-gallery-block",

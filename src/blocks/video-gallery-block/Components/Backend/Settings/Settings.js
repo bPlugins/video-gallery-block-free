@@ -57,7 +57,7 @@ import AnimationPanel from "./AnimationPanel";
 import AlignOptions from "./AlignOptions";
 import { syncGoogleFonts } from "../../../utils/googleFonts";
 import { isVimeoFeedUrl } from "../../../utils/youtubeFeed";
-import { getYoutubeId, isYoutubeShort, albumNames } from "../../../utils/functions";
+import { getYoutubeId, isYoutubeShort, albumNames, albumText, filterLabel } from "../../../utils/functions";
 import { updateData } from "../../../../../../../bpl-tools/utils/functions";
 import AdvertiseCard from "../../../../../../../bpl-tools/Components/AdvertiseCard";
 import { pricingUrl } from "../../../utils/data";
@@ -125,7 +125,7 @@ const Settings = ({
   syncGoogleFonts();
   const attributes = useMemo(() => safeStyles(savedAttributes), [savedAttributes]);
   const {
-    albums,
+    albums: savedAlbums,
     videos,
     columns,
     columnGap,
@@ -154,6 +154,8 @@ const Settings = ({
     styles,
     feed,
   } = attributes;
+  // A damaged list (not an array, or an object inside) must not stop the editor.
+  const albums = Array.isArray(savedAlbums) ? savedAlbums.map(albumText) : [];
 
   // Videos come from a YouTube channel/playlist instead of the list below.
   const isFeed = !!feed?.enabled;
@@ -171,7 +173,7 @@ const Settings = ({
   const showTitle = !!options?.showCaptionOnThumbnail;
   const showPlayIcon = false !== options?.showPlayIcon;
   const showFilterBar =
-    !isFeed && false !== filter?.show && !!albumNames(albums).length && !!filter?.commonLabel;
+    !isFeed && false !== filter?.show && !!albumNames(albums).length && !!filterLabel(filter);
 
   /*
    * Platform-only options are shown only where they do something. The Shorts
@@ -569,7 +571,7 @@ const Settings = ({
                                 setAttributes({ filter: { ...filter, show: val } })
                               }
                               help={
-                                false !== filter?.show && !filter?.commonLabel
+                                false !== filter?.show && !filterLabel(filter)
                                   ? __(
                                       "Hidden now, because the 'All' button label is empty.",
                                       "video-gallery-block",
@@ -584,7 +586,7 @@ const Settings = ({
                             {false !== filter?.show && (
                               <TextControl
                                 label={__("'All' button label", "video-gallery-block")}
-                                value={filter?.commonLabel}
+                                value={filterLabel(filter)}
                                 onChange={(val) =>
                                   setAttributes({
                                     filter: { ...filter, commonLabel: val },

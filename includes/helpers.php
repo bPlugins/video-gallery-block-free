@@ -119,10 +119,10 @@ function vidgalblk_youtube_id( $url ) {
 	}
 
 	$patterns = array(
-		'#youtu\.be/([\w-]{11})#i',
-		'#youtube(?:-nocookie)?\.com/watch\?(?:.*&)?v=([\w-]{11})#i',
-		'#youtube(?:-nocookie)?\.com/(?:embed|v|shorts|live)/(?!videoseries)([\w-]{11})#i',
-		'#youtube\.com/u/\w+/([\w-]{11})#',
+		'#youtu\.be(?::\d+)?/([\w-]{11})#i',
+		'#youtube(?:-nocookie)?\.com(?::\d+)?/watch\?(?:.*&)?v=([\w-]{11})#i',
+		'#youtube(?:-nocookie)?\.com(?::\d+)?/(?:embed|v|shorts|live)/(?!videoseries)([\w-]{11})#i',
+		'#youtube\.com(?::\d+)?/u/\w+/([\w-]{11})#',
 	);
 
 	foreach ( $patterns as $pattern ) {
@@ -166,7 +166,7 @@ function vidgalblk_facebook_embed_url( $url ) {
 
 
 function vidgalblk_is_youtube_short( $url ) {
-	return is_string( $url ) && (bool) preg_match( '#youtube\.com/shorts/#i', $url );
+	return is_string( $url ) && (bool) preg_match( '#youtube\.com(?::\d+)?/shorts/#i', $url );
 }
 
 

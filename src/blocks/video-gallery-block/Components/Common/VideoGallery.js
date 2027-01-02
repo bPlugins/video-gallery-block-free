@@ -15,6 +15,7 @@ import {
   isFacebookVideo,
   isYoutubeShort,
   albumNames,
+  filterLabel,
   videoProviderId,
   providerOf,
   safeLightboxSrc,
@@ -722,7 +723,7 @@ const VideoGallery = ({
   const pendingVideo = null !== pendingIndex ? videos[pendingIndex] : null;
 
   const showFilter =
-    false !== filter?.show && !!albumNames(albums).length && !!filter?.commonLabel;
+    false !== filter?.show && !!albumNames(albums).length && !!filterLabel(filter);
 
   return (
     <>

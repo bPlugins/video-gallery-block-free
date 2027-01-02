@@ -104,6 +104,8 @@ Full change list of every Video Gallery Block release. The readme.txt shows only
 * Fix: The settings now say that Only Shorts hides every other video, also MP4 and Vimeo, and Show channel name appears only where there are channel names.
 * Fix: An album name that is only a number, like 2025, is no longer lost when the AI helper sorts videos into albums.
 * Fix: Facebook links written in capital letters play, and the AI helper reads the gap you set per device.
+* Fix: A damaged album list or All button label no longer stops the block in the editor, and YouTube links with a port number, like youtube.com:443, play.
+* Fix: After many connection checks in one hour the AI panel says so instead of blaming the key, a feed alert mail names the page without what a visitor added to its address, and the message about two active copies also shows in the network dashboard.
 
 = 1.8.2 - 7 December 2026 =
 * Improvement: The lightbox now runs on PeekBox (MIT licence). It keeps the same toolbar as before: counter, share, slideshow, full screen, thumbnails and close, plus zoom on pictures. The slideshow now plays each video to its end before moving to the next one. As before, theme and other plugin styles cannot change how the lightbox looks.

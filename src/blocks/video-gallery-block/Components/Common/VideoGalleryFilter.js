@@ -1,5 +1,5 @@
 import { __ } from "@wordpress/i18n";
-import { albumClass, albumNames } from "../../utils/functions";
+import { albumClass, albumNames, filterLabel } from "../../utils/functions";
 
 /**
  * The album filter bar.
@@ -12,7 +12,7 @@ import { albumClass, albumNames } from "../../utils/functions";
  */
 const VideoGalleryFilter = ({ attributes, id, activeAlbum, setActiveAlbum }) => {
   const { albums, filter } = attributes;
-  const commonLabel = filter?.commonLabel;
+  const commonLabel = filterLabel(filter);
 
   return (
     <div id={`${id}-filter`} className="filter" role="group">

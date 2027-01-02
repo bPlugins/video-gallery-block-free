@@ -82,7 +82,8 @@ class VidGalBlk_AI_Assistant {
 
 		$supported = false;
 		try {
-			$supported = (bool) self::prompt( 'ping' )->is_supported_for_text_generation();
+			// At most 60 checks an hour for each person, "Check again" included.
+			$supported = ! vidgalblk_throttled( 'ai_status', 60 ) && (bool) self::prompt( 'ping' )->is_supported_for_text_generation();
 		} catch ( \Throwable $e ) { 
 			$supported = false;
 		}
@@ -476,6 +477,10 @@ class VidGalBlk_AI_Assistant {
 		return vidgalblk_can_use_remote();
 	}
 	public static function rest_status( WP_REST_Request $request ) {
+		// Only people who may use the AI helper make WordPress ask the provider.
+		if ( ! self::can_spend() ) {
+			return rest_ensure_response( array( 'state' => 'not_allowed' ) );
+		}
 		// "Check again" asks for a fresh look.
 		if ( $request->get_param( 'refresh' ) ) {
 			self::flush_status();
@@ -640,13 +645,7 @@ class VidGalBlk_AI_Assistant {
 		if ( $max <= 0 ) {
 			return false;
 		}
-		$key   = 'vidgalblk_ai_rate_' . get_current_user_id();
-		$count = (int) get_transient( $key );
-		if ( $count >= $max ) {
-			return true;
-		}
-		set_transient( $key, $count + 1, self::RATE_WINDOW );
-		return false;
+		return vidgalblk_over_limit( 'vidgalblk_ai_rate_' . get_current_user_id(), $max, self::RATE_WINDOW );
 	}
 
 	public static function rest_gallery( WP_REST_Request $request ) {

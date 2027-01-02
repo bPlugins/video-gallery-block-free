@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "@wordpress/element";
+import { createInterpolateElement, useEffect, useRef, useState } from "@wordpress/element";
 import { select } from "@wordpress/data";
 import { __, _n, sprintf } from "@wordpress/i18n";
 import apiFetch from "@wordpress/api-fetch";
@@ -72,7 +72,7 @@ export const loadStatus = (force = false) => {
   if (force || !statusRequest) {
     statusRequest = apiFetch({ path: "/vidgalblk/v1/ai/status" + (force ? "?refresh=1" : "") })
       .then((value) => {
-        if ("ready" !== value.state) statusRequest = null;
+        if (!["ready", "not_allowed"].includes(value.state)) statusRequest = null;
         return value;
       })
       .catch(() => {
@@ -276,9 +276,9 @@ const AiAssistant = ({ attributes, setAttributes }) => {
     };
   }, [state]);
 
-  // WordPress older than 7.0, or AI switched off on the site: show nothing,
-  // the plugin works exactly as before.
-  if (!status) {
+  // WordPress older than 7.0, AI switched off on the site, or a role that
+  // cannot use it: show nothing, the plugin works exactly as before.
+  if (!status || "not_allowed" === status.state) {
     return null;
   }
   if (["unsupported", "disabled"].includes(status.state)) {
@@ -670,7 +670,11 @@ const AiAssistant = ({ attributes, setAttributes }) => {
                 <li key={change.key}>
                   <span>{change.label}</span>
                   <span className="vgbAi__value">
-                    {change.from} to <strong>{change.to}</strong>
+                    {createInterpolateElement(
+                      /* translators: a setting before and after the change. Keep <from/> and <to/> as they are. */
+                      __("<from/> to <to/>", "video-gallery-block"),
+                      { from: <>{change.from}</>, to: <strong>{change.to}</strong> },
+                    )}
                   </span>
                 </li>
               ))}

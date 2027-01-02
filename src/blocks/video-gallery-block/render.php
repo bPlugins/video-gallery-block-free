@@ -202,9 +202,9 @@ if ( 'zoom' === ( $vidgalblk_animation['hover'] ?? '' ) ) {
 				$vidgalblk_channel = vidgalblk_item_details( $vidgalblk_video, $vidgalblk_show_channel, $vidgalblk_show_time );
 				if ( '' !== $vidgalblk_channel ) :
 					?>
-					<div class="galleryItemCaption"><?php if ( $vidgalblk_show_caption && '' !== $vidgalblk_caption ) : ?><span class="galleryItemCaption__text"><?php echo wp_kses( $vidgalblk_caption, vidgalblk_caption_tags() ); ?></span><?php endif; ?><span class="vgbItemDetails"><?php echo wp_kses( $vidgalblk_channel, vidgalblk_details_tags() ); ?></span></div>
+					<div class="galleryItemCaption"><?php if ( $vidgalblk_show_caption && '' !== $vidgalblk_caption ) : ?><span class="galleryItemCaption__text"><?php echo vidgalblk_no_shortcode( wp_kses( $vidgalblk_caption, vidgalblk_caption_tags() ) ); ?></span><?php endif; ?><span class="vgbItemDetails"><?php echo vidgalblk_no_shortcode( wp_kses( $vidgalblk_channel, vidgalblk_details_tags() ) ); ?></span></div>
 				<?php elseif ( $vidgalblk_show_caption && '' !== $vidgalblk_caption ) : ?>
-					<div class="galleryItemCaption"><?php echo wp_kses( $vidgalblk_caption, vidgalblk_caption_tags() ); ?></div>
+					<div class="galleryItemCaption"><?php echo vidgalblk_no_shortcode( wp_kses( $vidgalblk_caption, vidgalblk_caption_tags() ) ); ?></div>
 				<?php endif; ?>
 
 				<?php if ( $vidgalblk_show_play_icon ) : ?>

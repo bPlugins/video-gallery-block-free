@@ -295,6 +295,14 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
+          "<strong>Security:</strong> Translated words in the player menu show as plain text.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Security:</strong> The limits for new feed links and for the AI helper also count calls sent at the same time, and a forced refresh of a new link counts too.",
+          "video-gallery-block",
+        ),
+        __(
           "<strong>Security:</strong> Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures, save video pictures or load and keep new feeds.",
           "video-gallery-block",
         ),
@@ -319,7 +327,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> More texts can be translated: the player buttons, the Video label, the fit options, Start Now, Buy Now, the All Videos and Load More defaults, and the dashboard texts.",
+          "<strong>Fix:</strong> More texts can be translated: the player buttons, the Video label, the fit options, Start Now, Buy Now, the All Videos and Load More defaults, the dashboard texts, the AI preview and the feed link field.",
           "video-gallery-block",
         ),
         __(
@@ -331,7 +339,15 @@ export const welcomeInfo = (adminUrl = "") => ({
           "video-gallery-block",
         ),
         __(
-          "<strong>Fix:</strong> A YouTube picture saved by version 1.5 or 1.6 is kept when a post or page uses it.",
+          "<strong>Fix:</strong> Unlisted Vimeo videos play in the lightbox. A YouTube link with a start time (t= or start=) now starts there. youtube-nocookie links and links with capital letters play too.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A Google font chosen only for the Load More button loads.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Fix:</strong> A YouTube picture saved by version 1.5 or 1.6 is no longer deleted when someone opens the gallery. With \"Delete data on uninstall\" on, a picture that the site still uses anywhere is kept.",
           "video-gallery-block",
         ),
         __(
@@ -340,6 +356,10 @@ export const welcomeInfo = (adminUrl = "") => ({
         ),
         __(
           "<strong>Fix:</strong> A block with a damaged saved value opens in the editor.",
+          "video-gallery-block",
+        ),
+        __(
+          "<strong>Tweak:</strong> The Edit with AI panel is shown only to users who can use it, and it checks the AI provider at most 60 times an hour per user.",
           "video-gallery-block",
         ),
         __(

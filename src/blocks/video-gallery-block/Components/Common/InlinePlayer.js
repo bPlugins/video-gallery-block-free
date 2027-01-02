@@ -3,8 +3,10 @@ import { useEffect, useRef } from "react";
 
 import {
   facebookEmbedUrl,
+  getVimeoHash,
   getVimeoId,
   getYoutubeId,
+  getYoutubeStart,
   isFacebookVideo,
 } from "../../utils/functions";
 
@@ -24,19 +26,18 @@ export const inlineSource = (url) => {
 
   const youtubeId = getYoutubeId(url);
   if (youtubeId) {
+    const start = getYoutubeStart(url);
     return {
       kind: "iframe",
       // `enablejsapi` lets the play tracking hear the player, as in the lightbox.
-      src: `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1&enablejsapi=1`,
+      src: `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${start ? `&start=${start}` : ""}`,
     };
   }
 
   const vimeoId = getVimeoId(url);
   if (vimeoId) {
     // An unlisted video only plays with the hash its link carries.
-    const hash =
-      url.match(/vimeo\.com\/(?:video\/)?\d{6,}\/([0-9a-f]{6,})/i)?.[1] ||
-      url.match(/[?&]h=([0-9a-f]+)/i)?.[1];
+    const hash = getVimeoHash(url);
     return {
       kind: "iframe",
       src: `https://player.vimeo.com/video/${vimeoId}?autoplay=1&dnt=1${hash ? `&h=${hash}` : ""}`,

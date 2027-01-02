@@ -13,16 +13,21 @@ Full change list of every Video Gallery Block release. The readme.txt shows only
 * Security: Galleries can be read through the REST API only by users who can edit posts.
 * Security: A video link with a hidden character before "javascript:" no longer runs a script when a visitor clicks the tile.
 * Security: A gallery typed by hand in the page code can no longer change the styles of other parts of the page.
+* Security: Translated words in the player menu show as plain text.
+* Security: The limits for new feed links and for the AI helper also count calls sent at the same time, and a forced refresh of a new link counts too.
 * Security: Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures, save video pictures or load and keep new feeds.
 * Fix: With Ask before loading on, a video link typed in the poster field also waits for the visitor's consent.
 * Fix: The line under the album filter bar takes theme colors too.
 * Fix: The lightbox styles and the sidebar spacing of this block no longer reach other elements and blocks.
 * Fix: Video Gallery Pro is found when the plugin folder is a link to another place.
 * Fix: With Ask before loading on, youtube-nocookie, playlist, showcase and other YouTube, Vimeo and Facebook links also wait for the visitor's consent, in the video field and in the poster field.
-* Fix: More texts can be translated: the player buttons, the Video label, the fit options, Start Now, Buy Now, the All Videos and Load More defaults, and the dashboard texts.
+* Fix: More texts can be translated: the player buttons, the Video label, the fit options, Start Now, Buy Now, the All Videos and Load More defaults, the dashboard texts, the AI preview and the feed link field.
 * Fix: With Show upload time on, videos from your own site no longer add a database query each.
 * Fix: YouTube Shorts and live links, and Vimeo channel and group links, play in the lightbox.
-* Fix: A YouTube picture saved by version 1.5 or 1.6 is kept when a post or page uses it.
+* Fix: Unlisted Vimeo videos play in the lightbox. A YouTube link with a start time (t= or start=) now starts there. youtube-nocookie links and links with capital letters play too.
+* Fix: A Google font chosen only for the Load More button loads.
+* Fix: A YouTube picture saved by version 1.5 or 1.6 is no longer deleted when someone opens the gallery. With "Delete data on uninstall" on, a picture that the site still uses anywhere is kept.
+* Tweak: The Edit with AI panel is shown only to users who can use it, and it checks the AI provider at most 60 times an hour per user.
 * Fix: Deleting a second copy of the plugin in another folder no longer removes the galleries of the copy you use.
 * Fix: A block with a damaged saved value opens in the editor.
 * Tweak: Smaller editor and dashboard files: unused styles and code are left out.

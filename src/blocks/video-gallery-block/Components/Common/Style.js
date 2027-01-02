@@ -334,6 +334,7 @@ const Style = ({ attributes: savedAttributes, id: rawId, isEditor, galleryRef })
 		${googleFontLink(filterBtnTypo)}
 		${googleFontLink(styles?.caption?.typography)}
 		${googleFontLink(styles?.lightBoxCaption?.typography)}
+		${loadMoreLook.fonts}
 
 		${getTypoCSS(buttonSl, filterBtnTypo)?.styles}
 		${getTypoCSS(itemCaption, styles?.caption?.typography)?.styles}
@@ -377,7 +378,6 @@ const Style = ({ attributes: savedAttributes, id: rawId, isEditor, galleryRef })
 
 		${filterBarCSS(attributes.filterBar, `${videoGallerySl} .filter`, filterButtonSl)}
 
-		${loadMoreLook.fonts}
 		${loadMoreLook.css}
 
 		${playIconSl}{

@@ -140,7 +140,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 
 = AI provider =
 * **Key page links.** The AI setup screen links to the key pages of Google (`aistudio.google.com`), OpenAI (`platform.openai.com`) and Anthropic (`console.anthropic.com`). They open in a new tab only if an administrator clicks them. Nothing is sent from your site. Terms and privacy: [Google](https://policies.google.com/terms) / [Privacy](https://policies.google.com/privacy), [OpenAI](https://openai.com/policies/terms-of-use/) / [Privacy](https://openai.com/policies/privacy-policy/), [Anthropic](https://www.anthropic.com/legal/consumer-terms) / [Privacy](https://www.anthropic.com/legal/privacy).
-* **AI provider you connect (optional).** The Edit with AI panel sends your request to the provider you connected in WordPress, only when you press a button. What is sent: the text you typed and the gallery's settings; for titles, the page title and the video links with their file names; for albums, the video titles and your album names. When the panel opens, WordPress may also check that the provider is reachable, sending only your key.
+* **AI provider you connect (optional).** The Edit with AI panel sends your request to the provider you connected in WordPress, only when you press a button. What is sent: the text you typed and the gallery's settings; for titles, the page title and the video links with their file names; for albums, the video titles and your album names. Only Authors, Editors and Administrators can use it. When one of them selects a gallery block in the editor, WordPress may also check that the provider can be reached, sending only your key.
 
 = Plugin dashboard (Help & Demos) =
 The Help & Demos and Upgrade pages are shown only to administrators. They make no requests on their own. The sites below are opened only when you click a link to them. No data about your site is sent.
@@ -186,16 +186,21 @@ This plugin uses the following third-party libraries. The licence texts are in `
 * Security: Galleries can be read through the REST API only by users who can edit posts.
 * Security: A video link with a hidden character before "javascript:" no longer runs a script when a visitor clicks the tile.
 * Security: A gallery typed by hand in the page code can no longer change the styles of other parts of the page.
+* Security: Translated words in the player menu show as plain text.
+* Security: The limits for new feed links and for the AI helper also count calls sent at the same time, and a forced refresh of a new link counts too.
 * Security: Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures, save video pictures or load and keep new feeds.
 * Fix: With Ask before loading on, a video link typed in the poster field also waits for the visitor's consent.
 * Fix: The line under the album filter bar takes theme colors too.
 * Fix: The lightbox styles and the sidebar spacing of this block no longer reach other elements and blocks.
 * Fix: Video Gallery Pro is found when the plugin folder is a link to another place.
 * Fix: With Ask before loading on, youtube-nocookie, playlist, showcase and other YouTube, Vimeo and Facebook links also wait for the visitor's consent, in the video field and in the poster field.
-* Fix: More texts can be translated: the player buttons, the Video label, the fit options, Start Now, Buy Now, the All Videos and Load More defaults, and the dashboard texts.
+* Fix: More texts can be translated: the player buttons, the Video label, the fit options, Start Now, Buy Now, the All Videos and Load More defaults, the dashboard texts, the AI preview and the feed link field.
 * Fix: With Show upload time on, videos from your own site no longer add a database query each.
 * Fix: YouTube Shorts and live links, and Vimeo channel and group links, play in the lightbox.
-* Fix: A YouTube picture saved by version 1.5 or 1.6 is kept when a post or page uses it.
+* Fix: Unlisted Vimeo videos play in the lightbox. A YouTube link with a start time (t= or start=) now starts there. youtube-nocookie links and links with capital letters play too.
+* Fix: A Google font chosen only for the Load More button loads.
+* Fix: A YouTube picture saved by version 1.5 or 1.6 is no longer deleted when someone opens the gallery. With "Delete data on uninstall" on, a picture that the site still uses anywhere is kept.
+* Tweak: The Edit with AI panel is shown only to users who can use it, and it checks the AI provider at most 60 times an hour per user.
 * Fix: Deleting a second copy of the plugin in another folder no longer removes the galleries of the copy you use.
 * Fix: A block with a damaged saved value opens in the editor.
 * Tweak: Smaller editor and dashboard files: unused styles and code are left out.

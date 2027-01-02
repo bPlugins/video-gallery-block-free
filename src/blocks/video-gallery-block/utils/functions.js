@@ -11,6 +11,10 @@ export const controlsHandler = (controls) => {
   return newControls;
 };
 
+// Plyr writes a few labels into its menus as HTML: those must be plain text.
+const asText = (text) =>
+  String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 /**
  * The Plyr options used for every lightbox video, in the editor and on the
  * front end. Kept in one place so the two call sites cannot drift apart.
@@ -72,11 +76,11 @@ export const plyrOptions = {
     settings: __("Settings", "video-gallery-block"),
     menuBack: __("Go back to previous menu", "video-gallery-block"),
     speed: __("Speed", "video-gallery-block"),
-    normal: __("Normal", "video-gallery-block"),
+    normal: asText(__("Normal", "video-gallery-block")),
     quality: __("Quality", "video-gallery-block"),
     reset: __("Reset", "video-gallery-block"),
-    disabled: __("Disabled", "video-gallery-block"),
-    enabled: __("Enabled", "video-gallery-block"),
+    disabled: asText(__("Disabled", "video-gallery-block")),
+    enabled: asText(__("Enabled", "video-gallery-block")),
   },
 };
 
@@ -91,9 +95,9 @@ export const getYoutubeId = (url) => {
   if (!url || typeof url !== "string") return false;
 
   const patterns = [
-    /youtu\.be\/([\w-]{11})/,
-    /youtube\.com\/watch\?(?:.*&)?v=([\w-]{11})/,
-    /youtube\.com\/(?:embed|v|shorts|live)\/([\w-]{11})/,
+    /youtu\.be\/([\w-]{11})/i,
+    /youtube(?:-nocookie)?\.com\/watch\?(?:.*&)?v=([\w-]{11})/i,
+    /youtube(?:-nocookie)?\.com\/(?:embed|v|shorts|live)\/(?!videoseries)([\w-]{11})/i,
     /youtube\.com\/u\/\w+\/([\w-]{11})/,
   ];
 
@@ -110,7 +114,7 @@ export const getYoutubeId = (url) => {
  * `vidgalblk_is_youtube_short()` in the PHP.
  */
 export const isYoutubeShort = (url) =>
-  typeof url === "string" && /youtube\.com\/shorts\//.test(url);
+  typeof url === "string" && /youtube\.com\/shorts\//i.test(url);
 
 /**
  * Thumbnails YouTube can be asked for, best first.
@@ -135,8 +139,20 @@ export const getYoutubeThumbnail = (url) => getYoutubeThumbnails(url)[0] || fals
 
 export const getVimeoId = (url) => {
   if (!url || typeof url !== "string") return false;
-  const match = url.match(/vimeo\.com\/(?:video\/|channels\/[\w-]+\/|groups\/[\w-]+\/videos\/)?(\d{6,})/);
+  const match = url.match(/vimeo\.com\/(?:video\/|channels\/[\w-]+\/|groups\/[\w-]+\/videos\/)?(\d{6,})/i);
   return match ? match[1] : false;
+};
+
+/** The key of an unlisted Vimeo video, from /<id>/<key> or ?h=<key>. Without it the video does not play. */
+export const getVimeoHash = (url) => {
+  if (!getVimeoId(url)) return "";
+  return url.match(/\/\d{6,}\/([0-9a-f]{6,})/i)?.[1] || url.match(/[?&]h=([0-9a-f]+)/i)?.[1] || "";
+};
+
+/** Where a YouTube link asks to start, in seconds: t=42, t=42s, t=1h2m3s or start=42. */
+export const getYoutubeStart = (url) => {
+  const [, h, m, s] = String(url).match(/[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?(?=[&#]|$)/) || [];
+  return (+h || 0) * 3600 + (+m || 0) * 60 + (+s || 0);
 };
 
 /**

@@ -7,8 +7,10 @@ import {
   albumClasses,
   captionText,
   facebookEmbedUrl,
+  getVimeoHash,
   getVimeoId,
   getYoutubeId,
+  getYoutubeStart,
   getYoutubeThumbnails,
   isFacebookVideo,
   isYoutubeShort,
@@ -120,13 +122,13 @@ const lightboxItem = (item, thumb) => {
   const youtubeId = getYoutubeId(rawSrc);
   if (youtubeId) {
     const plyrReads = /(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)[\w-]{11}/.test(rawSrc);
-    return { ...base, href: plyrReads ? href : `https://www.youtube.com/watch?v=${youtubeId}`, type: "video", videoProvider: "youtube" };
+    return { ...base, href: plyrReads ? href : `https://www.youtube.com/watch?v=${youtubeId}`, type: "video", videoProvider: "youtube", start: getYoutubeStart(rawSrc) };
   }
 
   const vimeoId = getVimeoId(rawSrc);
   if (vimeoId) {
     const plyrReads = /(vimeo.com\/|video\/)\d+/.test(rawSrc);
-    return { ...base, href: plyrReads ? href : `https://vimeo.com/${vimeoId}`, type: "video", videoProvider: "vimeo" };
+    return { ...base, href: plyrReads ? href : `https://vimeo.com/${vimeoId}`, type: "video", videoProvider: "vimeo", embedHash: getVimeoHash(rawSrc) };
   }
 
   return { ...base, href, ...(item.video ? {} : { type: "image" }) };

@@ -119,9 +119,9 @@ function vidgalblk_youtube_id( $url ) {
 	}
 
 	$patterns = array(
-		'#youtu\.be/([\w-]{11})#',
-		'#youtube\.com/watch\?(?:.*&)?v=([\w-]{11})#',
-		'#youtube\.com/(?:embed|v|shorts|live)/([\w-]{11})#',
+		'#youtu\.be/([\w-]{11})#i',
+		'#youtube(?:-nocookie)?\.com/watch\?(?:.*&)?v=([\w-]{11})#i',
+		'#youtube(?:-nocookie)?\.com/(?:embed|v|shorts|live)/(?!videoseries)([\w-]{11})#i',
 		'#youtube\.com/u/\w+/([\w-]{11})#',
 	);
 
@@ -140,7 +140,7 @@ function vidgalblk_vimeo_id( $url ) {
 		return '';
 	}
 
-	if ( preg_match( '#vimeo\.com/(?:video/|channels/[\w-]+/|groups/[\w-]+/videos/)?(\d{6,})#', $url, $matches ) ) {
+	if ( preg_match( '#vimeo\.com/(?:video/|channels/[\w-]+/|groups/[\w-]+/videos/)?(\d{6,})#i', $url, $matches ) ) {
 		return $matches[1];
 	}
 
@@ -166,7 +166,7 @@ function vidgalblk_facebook_embed_url( $url ) {
 
 
 function vidgalblk_is_youtube_short( $url ) {
-	return is_string( $url ) && (bool) preg_match( '#youtube\.com/shorts/#', $url );
+	return is_string( $url ) && (bool) preg_match( '#youtube\.com/shorts/#i', $url );
 }
 
 
@@ -262,13 +262,36 @@ function vidgalblk_throttled( $bucket, $max, $window = HOUR_IN_SECONDS ) {
 	if ( $max <= 0 ) {
 		return false;
 	}
-	$key   = 'vidgalblk_rl_' . sanitize_key( $bucket ) . '_' . get_current_user_id();
-	$count = (int) get_transient( $key );
-	if ( $count >= $max ) {
-		return true;
+	return vidgalblk_over_limit( 'vidgalblk_rl_' . sanitize_key( $bucket ) . '_' . get_current_user_id(), $max, $window );
+}
+
+/**
+ * Counts one call on a counter, one request at a time, so calls sent together are all counted.
+ * True when the limit was reached already, or when the counter stays busy for two seconds.
+ */
+function vidgalblk_over_limit( $key, $max, $window ) {
+	$lock = 'vidgalblk_rlock_' . $key;
+	for ( $try = 0; ! vidgalblk_take_lock( $lock ); $try++ ) {
+		if ( $try >= 40 ) {
+			return true;
+		}
+		usleep( 50000 );
 	}
-	set_transient( $key, $count + 1, $window );
-	return false;
+
+	try {
+		if ( ! wp_using_ext_object_cache() ) {
+			// Read the counter from the database, not as this request saw it earlier.
+			wp_cache_delete_multiple( array( '_transient_' . $key, '_transient_timeout_' . $key, 'notoptions' ), 'options' );
+		}
+		$count = (int) get_transient( $key );
+		if ( $count >= $max ) {
+			return true;
+		}
+		set_transient( $key, $count + 1, $window );
+		return false;
+	} finally {
+		vidgalblk_release_lock( $lock );
+	}
 }
 
 /**
@@ -453,7 +476,6 @@ function vidgalblk_youtube_thumbnail( $id ) {
 		$attachment = get_option( 'vidgalblk_cthumb_yt_' . $size . '_' . $id );
 		$cached     = $attachment ? wp_get_attachment_url( (int) $attachment ) : '';
 		if ( $cached ) {
-			vidgalblk_forget_legacy_youtube_thumbnail( $id );
 			return $cached;
 		}
 	}
@@ -467,40 +489,6 @@ function vidgalblk_youtube_thumbnail( $id ) {
 	}
 
 	return 'https://img.youtube.com/vi/' . $id . '/hqdefault.jpg';
-}
-
-
-function vidgalblk_forget_legacy_youtube_thumbnail( $id ) {
-	$option     = 'vidgalblk_cthumb_yt_' . $id;
-	$attachment = (int) get_option( $option );
-
-	if ( $attachment ) {
-		// The owner may have picked the old picture for a post or as a featured image: then it stays.
-		if ( ! vidgalblk_attachment_in_use( $attachment ) ) {
-			wp_delete_attachment( $attachment, true );
-		}
-		delete_option( $option );
-	}
-}
-
-
-/** Whether a picture is used outside the cache: in a post, page, widget or template, as a featured image, site logo or site icon. */
-function vidgalblk_attachment_in_use( $attachment ) {
-	global $wpdb;
-
-	$name = pathinfo( (string) get_post_meta( $attachment, '_wp_attached_file', true ), PATHINFO_FILENAME );
-	if ( '' === $name ) {
-		return false;
-	}
-	$like = '%' . $wpdb->esc_like( $name ) . '%';
-
-	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API finds where a picture is used, and it runs once per old picture.
-	return (int) get_option( 'site_logo' ) === $attachment
-		|| (int) get_option( 'site_icon' ) === $attachment
-		|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->posts} WHERE post_type NOT IN ( 'revision', 'attachment' ) AND post_content LIKE %s LIMIT 1", $like ) )
-		|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->postmeta} WHERE post_id <> %d AND ( meta_value = %s OR meta_value LIKE %s ) LIMIT 1", $attachment, (string) $attachment, $like ) )
-		|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->options} WHERE option_name LIKE %s AND option_value LIKE %s LIMIT 1", 'widget\\_%', $like ) );
-	// phpcs:enable
 }
 
 
@@ -758,9 +746,10 @@ function vidgalblk_clean_caption( $caption ) {
 /** A link to a YouTube, Vimeo or Facebook video page, which is never a picture. */
 function vidgalblk_is_video_page( $url ) {
 	// Any page of these sites: a playlist, a showcase or an embed link too. Their pictures come from
-	// other hosts (i.ytimg.com, i.vimeocdn.com, fbcdn.net), and img.youtube.com only has pictures.
+	// other hosts (i.ytimg.com, i.vimeocdn.com, fbcdn.net); img.youtube.com and graph.facebook.com/<id>/picture only have pictures.
 	$host = strtolower( rtrim( (string) wp_parse_url( trim( (string) $url ), PHP_URL_HOST ), '.' ) );
-	if ( 'img.youtube.com' !== $host && preg_match( '#(^|\.)(youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com|facebook\.com|fb\.com|fb\.watch)$#', $host ) ) {
+	$picture = 'img.youtube.com' === $host || ( 'graph.facebook.com' === $host && preg_match( '#/picture/?$#', (string) wp_parse_url( trim( (string) $url ), PHP_URL_PATH ) ) );
+	if ( ! $picture && preg_match( '#(^|\.)(youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com|facebook\.com|fb\.com|fb\.watch)$#', $host ) ) {
 		return true;
 	}
 

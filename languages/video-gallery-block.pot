@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T04:44:57+00:00\n"
+"POT-Creation-Date: 2027-01-02T06:10:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: video-gallery-block\n"
@@ -104,283 +104,283 @@ msgstr ""
 msgid "That page was not found."
 msgstr ""
 
-#: includes/ai-assistant.php:129
+#: includes/ai-assistant.php:130
 msgid "That provider is not ready. Connect it under Settings, Connectors first."
 msgstr ""
 
-#: includes/ai-assistant.php:224
+#: includes/ai-assistant.php:225
 msgid "Columns (desktop)"
 msgstr ""
 
-#: includes/ai-assistant.php:229
+#: includes/ai-assistant.php:230
 msgid "Columns (tablet)"
 msgstr ""
 
-#: includes/ai-assistant.php:234
+#: includes/ai-assistant.php:235
 msgid "Columns (mobile)"
 msgstr ""
 
-#: includes/ai-assistant.php:239
+#: includes/ai-assistant.php:240
 msgid "Space between videos"
 msgstr ""
 
-#: includes/ai-assistant.php:244
+#: includes/ai-assistant.php:245
 msgid "Corner roundness"
 msgstr ""
 
-#: includes/ai-assistant.php:249
+#: includes/ai-assistant.php:250
 msgid "Background color"
 msgstr ""
 
-#: includes/ai-assistant.php:255
+#: includes/ai-assistant.php:256
 msgid "Fixed height"
 msgstr ""
 
-#: includes/ai-assistant.php:261
+#: includes/ai-assistant.php:262
 #: build/blocks/video-gallery-block/index.js
 msgid "Thumbnail shape"
 msgstr ""
 
-#: includes/ai-assistant.php:266
+#: includes/ai-assistant.php:267
 msgid "Play icon color"
 msgstr ""
 
-#: includes/ai-assistant.php:271
+#: includes/ai-assistant.php:272
 msgid "Play button background"
 msgstr ""
 
-#: includes/ai-assistant.php:276
+#: includes/ai-assistant.php:277
 msgid "Play button size"
 msgstr ""
 
-#: includes/ai-assistant.php:281
+#: includes/ai-assistant.php:282
 msgid "Show play button"
 msgstr ""
 
-#: includes/ai-assistant.php:286
+#: includes/ai-assistant.php:287
 msgid "Show video titles"
 msgstr ""
 
-#: includes/ai-assistant.php:292
+#: includes/ai-assistant.php:293
 msgid "Fill (crop)"
 msgstr ""
 
-#: includes/ai-assistant.php:293
+#: includes/ai-assistant.php:294
 msgid "Fit (no crop)"
 msgstr ""
 
-#: includes/ai-assistant.php:295
+#: includes/ai-assistant.php:296
 #: build/blocks/video-gallery-block/index.js
 msgid "Thumbnail fit"
 msgstr ""
 
-#: includes/ai-assistant.php:301
+#: includes/ai-assistant.php:302
 #: build/blocks/video-gallery-block/index.js
 msgid "Left"
 msgstr ""
 
-#: includes/ai-assistant.php:302
+#: includes/ai-assistant.php:303
 #: build/blocks/video-gallery-block/index.js
 msgid "Center"
 msgstr ""
 
-#: includes/ai-assistant.php:303
+#: includes/ai-assistant.php:304
 #: build/blocks/video-gallery-block/index.js
 msgid "Right"
 msgstr ""
 
-#: includes/ai-assistant.php:305
+#: includes/ai-assistant.php:306
 #: build/blocks/video-gallery-block/index.js
 msgid "Row alignment"
 msgstr ""
 
-#: includes/ai-assistant.php:311
+#: includes/ai-assistant.php:312
 msgid "Open in a popup"
 msgstr ""
 
-#: includes/ai-assistant.php:312
+#: includes/ai-assistant.php:313
 #: build/blocks/video-gallery-block/index.js
 msgid "Play in place"
 msgstr ""
 
-#: includes/ai-assistant.php:314
+#: includes/ai-assistant.php:315
 #: build/blocks/video-gallery-block/index.js
 msgid "When a video is clicked"
 msgstr ""
 
-#: includes/ai-assistant.php:320
+#: includes/ai-assistant.php:321
 #: build/blocks/video-gallery-block/index.js
 msgid "Manual"
 msgstr ""
 
-#: includes/ai-assistant.php:321
+#: includes/ai-assistant.php:322
 msgid "Newest first"
 msgstr ""
 
-#: includes/ai-assistant.php:322
+#: includes/ai-assistant.php:323
 msgid "Oldest first"
 msgstr ""
 
-#: includes/ai-assistant.php:324
+#: includes/ai-assistant.php:325
 msgid "Video order"
 msgstr ""
 
-#: includes/ai-assistant.php:330
+#: includes/ai-assistant.php:331
 #: includes/patterns.php:135
 msgid "All videos"
 msgstr ""
 
-#: includes/ai-assistant.php:331
+#: includes/ai-assistant.php:332
 #: build/blocks/video-gallery-block/index.js
 msgid "Hide Shorts"
 msgstr ""
 
-#: includes/ai-assistant.php:332
+#: includes/ai-assistant.php:333
 #: build/blocks/video-gallery-block/index.js
 msgid "Only Shorts"
 msgstr ""
 
-#: includes/ai-assistant.php:334
+#: includes/ai-assistant.php:335
 #: build/blocks/video-gallery-block/index.js
 msgid "YouTube Shorts"
 msgstr ""
 
-#: includes/ai-assistant.php:339
+#: includes/ai-assistant.php:340
 msgid "Show album filter bar"
 msgstr ""
 
-#: includes/ai-assistant.php:344
+#: includes/ai-assistant.php:345
 msgid "Filter \"All\" label"
 msgstr ""
 
-#: includes/ai-assistant.php:349
+#: includes/ai-assistant.php:350
 msgid "Filter button text color"
 msgstr ""
 
-#: includes/ai-assistant.php:354
+#: includes/ai-assistant.php:355
 msgid "Filter button color"
 msgstr ""
 
-#: includes/ai-assistant.php:359
+#: includes/ai-assistant.php:360
 msgid "Videos per page"
 msgstr ""
 
-#: includes/ai-assistant.php:364
+#: includes/ai-assistant.php:365
 msgid "Videos per Load more click"
 msgstr ""
 
-#: includes/ai-assistant.php:369
+#: includes/ai-assistant.php:370
 msgid "YouTube / Vimeo channel or playlist"
 msgstr ""
 
-#: includes/ai-assistant.php:559
+#: includes/ai-assistant.php:564
 msgid "Text generation with Mistral AI models."
 msgstr ""
 
-#: includes/ai-assistant.php:560
+#: includes/ai-assistant.php:565
 msgid "Models from many providers through one Vercel API key."
 msgstr ""
 
-#: includes/ai-assistant.php:561
+#: includes/ai-assistant.php:566
 msgid "Text generation with DeepSeek models."
 msgstr ""
 
-#: includes/ai-assistant.php:562
+#: includes/ai-assistant.php:567
 msgid "Models from many providers through one OpenRouter key."
 msgstr ""
 
-#: includes/ai-assistant.php:617
-#: includes/ai-assistant.php:669
-#: includes/ai-assistant.php:733
+#: includes/ai-assistant.php:622
+#: includes/ai-assistant.php:668
+#: includes/ai-assistant.php:732
 msgid "Too many AI requests in a short time. Please wait a few minutes and try again."
 msgstr ""
 
-#: includes/ai-assistant.php:630
+#: includes/ai-assistant.php:635
 #: build/blocks/video-gallery-block/index.js
 msgid "Connected. AI is working."
 msgstr ""
 
-#: includes/ai-assistant.php:660
+#: includes/ai-assistant.php:659
 msgid "Write what you would like the gallery to look like."
 msgstr ""
 
-#: includes/ai-assistant.php:675
+#: includes/ai-assistant.php:674
 msgid "This block has no settings the AI can change."
 msgstr ""
 
-#: includes/ai-assistant.php:687
+#: includes/ai-assistant.php:686
 msgid "The AI answered in a way we could not use. Please try again, or word the request a little differently."
 msgstr ""
 
-#: includes/ai-assistant.php:786
+#: includes/ai-assistant.php:785
 msgid "Every video already has a title."
 msgstr ""
 
-#: includes/ai-assistant.php:834
-#: includes/ai-assistant.php:950
+#: includes/ai-assistant.php:833
+#: includes/ai-assistant.php:949
 msgid "The AI answered in a way we could not use. Please try again."
 msgstr ""
 
-#: includes/ai-assistant.php:874
+#: includes/ai-assistant.php:873
 msgid "Add titles to at least 4 videos first, so there is something to sort."
 msgstr ""
 
-#: includes/ai-assistant.php:1042
+#: includes/ai-assistant.php:1041
 msgid "AI needs WordPress 7.0 or newer."
 msgstr ""
 
-#: includes/ai-assistant.php:1044
+#: includes/ai-assistant.php:1043
 msgid "AI is switched off on this site."
 msgstr ""
 
-#: includes/ai-assistant.php:1046
-#: includes/ai-assistant.php:1198
+#: includes/ai-assistant.php:1045
+#: includes/ai-assistant.php:1197
 msgid "Your AI connector is waiting for approval. Approve it under Tools, Connector Approvals, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1048
+#: includes/ai-assistant.php:1047
 msgid "We could not reach your AI provider right now. Check the key under Settings, Connectors, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1050
+#: includes/ai-assistant.php:1049
 msgid "AI is not set up yet. Connect an AI provider under Settings, Connectors."
 msgstr ""
 
-#: includes/ai-assistant.php:1109
-#: includes/ai-assistant.php:1237
+#: includes/ai-assistant.php:1108
+#: includes/ai-assistant.php:1236
 msgid "The AI could not answer right now. Please try again in a moment."
 msgstr ""
 
-#: includes/ai-assistant.php:1206
+#: includes/ai-assistant.php:1205
 msgid "The AI provider took too long to answer. Please try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1214
+#: includes/ai-assistant.php:1213
 msgid "The AI provider is busy right now. Please try again in a moment."
 msgstr ""
 
 #. translators: %s: AI provider name, for example Google
-#: includes/ai-assistant.php:1225
+#: includes/ai-assistant.php:1224
 msgid "%s says its usage limit has been reached. Free keys allow very few requests: wait a few minutes, or turn on billing for the key, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1226
+#: includes/ai-assistant.php:1225
 msgid "The AI provider says its usage limit has been reached. Wait a few minutes, or check the plan or billing with your provider, then try again."
 msgstr ""
 
-#: includes/ai-assistant.php:1233
+#: includes/ai-assistant.php:1232
 msgid "The AI provider did not accept the saved key. Check it under Settings, Connectors."
 msgstr ""
 
-#: includes/ai-assistant.php:1469
+#: includes/ai-assistant.php:1468
 msgid "On"
 msgstr ""
 
-#: includes/ai-assistant.php:1469
+#: includes/ai-assistant.php:1468
 msgid "Off"
 msgstr ""
 
-#: includes/ai-assistant.php:1475
+#: includes/ai-assistant.php:1474
 #: build/blocks/video-gallery-block/index.js
 msgid "None"
 msgstr ""
@@ -470,7 +470,7 @@ msgid "Email me about feed problems"
 msgstr ""
 
 #. translators: %s: a number of years.
-#: includes/helpers.php:990
+#: includes/helpers.php:979
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s year ago"
 msgid_plural "%s years ago"
@@ -478,7 +478,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of months.
-#: includes/helpers.php:992
+#: includes/helpers.php:981
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s month ago"
 msgid_plural "%s months ago"
@@ -486,7 +486,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of weeks.
-#: includes/helpers.php:994
+#: includes/helpers.php:983
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
@@ -494,7 +494,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of days.
-#: includes/helpers.php:996
+#: includes/helpers.php:985
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s day ago"
 msgid_plural "%s days ago"
@@ -502,7 +502,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of hours.
-#: includes/helpers.php:998
+#: includes/helpers.php:987
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s hour ago"
 msgid_plural "%s hours ago"
@@ -510,14 +510,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: a number of minutes.
-#: includes/helpers.php:1000
+#: includes/helpers.php:989
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "%s minute ago"
 msgid_plural "%s minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/helpers.php:1008
+#: includes/helpers.php:997
 #: build/blocks/video-gallery-block/index.js build/blocks/video-gallery-block/view.js
 msgid "Just now"
 msgstr ""
@@ -1758,6 +1758,14 @@ msgid "<strong>Security:</strong> A gallery typed by hand in the page code can n
 msgstr ""
 
 #: build/admin/dashboard.js
+msgid "<strong>Security:</strong> Translated words in the player menu show as plain text."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Security:</strong> The limits for new feed links and for the AI helper also count calls sent at the same time, and a forced refresh of a new link counts too."
+msgstr ""
+
+#: build/admin/dashboard.js
 msgid "<strong>Security:</strong> Block previews in the editor, and previews by users who cannot use the remote services, no longer ask Vimeo for pictures, save video pictures or load and keep new feeds."
 msgstr ""
 
@@ -1782,7 +1790,7 @@ msgid "<strong>Fix:</strong> With Ask before loading on, youtube-nocookie, playl
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> More texts can be translated: the player buttons, the Video label, the fit options, Start Now, Buy Now, the All Videos and Load More defaults, and the dashboard texts."
+msgid "<strong>Fix:</strong> More texts can be translated: the player buttons, the Video label, the fit options, Start Now, Buy Now, the All Videos and Load More defaults, the dashboard texts, the AI preview and the feed link field."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1794,7 +1802,15 @@ msgid "<strong>Fix:</strong> YouTube Shorts and live links, and Vimeo channel an
 msgstr ""
 
 #: build/admin/dashboard.js
-msgid "<strong>Fix:</strong> A YouTube picture saved by version 1.5 or 1.6 is kept when a post or page uses it."
+msgid "<strong>Fix:</strong> Unlisted Vimeo videos play in the lightbox. A YouTube link with a start time (t= or start=) now starts there. youtube-nocookie links and links with capital letters play too."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> A Google font chosen only for the Load More button loads."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Fix:</strong> A YouTube picture saved by version 1.5 or 1.6 is no longer deleted when someone opens the gallery. With \"Delete data on uninstall\" on, a picture that the site still uses anywhere is kept."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -1803,6 +1819,10 @@ msgstr ""
 
 #: build/admin/dashboard.js
 msgid "<strong>Fix:</strong> A block with a damaged saved value opens in the editor."
+msgstr ""
+
+#: build/admin/dashboard.js
+msgid "<strong>Tweak:</strong> The Edit with AI panel is shown only to users who can use it, and it checks the AI provider at most 60 times an hour per user."
 msgstr ""
 
 #: build/admin/dashboard.js
@@ -2802,6 +2822,11 @@ msgstr ""
 msgid "Preview: nothing has changed yet. Check the list, then press Apply."
 msgstr ""
 
+#. translators: a setting before and after the change. Keep <from/> and <to/> as they are.
+#: build/blocks/video-gallery-block/index.js
+msgid "<from/> to <to/>"
+msgstr ""
+
 #. translators: %d: number of settings that will change
 #: build/blocks/video-gallery-block/index.js
 msgid "Apply %d changes"
@@ -3044,6 +3069,10 @@ msgstr ""
 
 #: build/blocks/video-gallery-block/index.js
 msgid "YouTube or Vimeo link"
+msgstr ""
+
+#: build/blocks/video-gallery-block/index.js
+msgid "youtube.com/@name  or  vimeo.com/name"
 msgstr ""
 
 #: build/blocks/video-gallery-block/index.js

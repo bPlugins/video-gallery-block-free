@@ -78,12 +78,28 @@ $vidgalblk_uninstall_site = function () {
 		"SELECT option_value FROM {$wpdb->options} WHERE option_name LIKE 'vidgalblk_cthumb_%'"
 	);
 	foreach ( $vidgalblk_cached_attachment_ids as $vidgalblk_attachment_id ) {
-		// Also used outside the galleries, as a featured image or in a post: keep it.
-		$vidgalblk_name = pathinfo( (string) get_post_meta( (int) $vidgalblk_attachment_id, '_wp_attached_file', true ), PATHINFO_FILENAME );
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API finds where a picture is used, and uninstall runs once.
-		$vidgalblk_in_use = $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->postmeta} WHERE meta_value = %s LIMIT 1", (string) (int) $vidgalblk_attachment_id ) )
-			|| ( '' !== $vidgalblk_name && $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->posts} WHERE post_type NOT IN ( 'revision', 'attachment' ) AND post_content LIKE %s LIMIT 1", '%' . $wpdb->esc_like( $vidgalblk_name ) . '%' ) ) );
-		// phpcs:enable
+		// Maybe used outside the galleries: in a post, a featured image, an image or product gallery saved
+		// as a list of numbers, a category, a user, a widget, a header or a logo. When unsure, it stays.
+		$vidgalblk_id   = (int) $vidgalblk_attachment_id;
+		$vidgalblk_name = pathinfo( (string) get_post_meta( $vidgalblk_id, '_wp_attached_file', true ), PATHINFO_FILENAME );
+		$vidgalblk_like = '%' . $wpdb->esc_like( '' !== $vidgalblk_name ? $vidgalblk_name : 'vidgalblk-no-file' ) . '%';
+		$vidgalblk_num  = '(^|[^0-9a-z])' . $vidgalblk_id . '([^0-9a-z]|$)'; // The number on its own, also inside a list.
+		$vidgalblk_ids  = 'ids?["\']?[=:] ?["\']?\\[?["\']?([0-9]+["\']?, ?["\']?)*' . $vidgalblk_id . '([^0-9]|$)'; // ids="1,2", "id":1 and "ids":[1,2] in blocks and shortcodes.
+		$vidgalblk_uses = array(
+			$wpdb->prepare( "SELECT 1 FROM {$wpdb->posts} WHERE post_type NOT IN ( 'revision', 'attachment' ) AND ( post_content LIKE %s OR post_content REGEXP %s ) LIMIT 1", $vidgalblk_like, $vidgalblk_ids ),
+			$wpdb->prepare( "SELECT 1 FROM {$wpdb->postmeta} WHERE post_id <> %d AND meta_key <> '_wp_attachment_metadata' AND ( meta_value LIKE %s OR meta_value REGEXP %s ) LIMIT 1", $vidgalblk_id, $vidgalblk_like, $vidgalblk_num ),
+			$wpdb->prepare( "SELECT 1 FROM {$wpdb->termmeta} WHERE meta_value LIKE %s OR meta_value REGEXP %s LIMIT 1", $vidgalblk_like, $vidgalblk_num ),
+			$wpdb->prepare( "SELECT 1 FROM {$wpdb->usermeta} WHERE meta_key <> 'session_tokens' AND ( meta_value LIKE %s OR meta_value REGEXP %s ) LIMIT 1", $vidgalblk_like, $vidgalblk_num ),
+			$wpdb->prepare( "SELECT 1 FROM {$wpdb->options} WHERE option_name NOT LIKE %s AND option_name NOT LIKE %s AND option_name NOT IN ( 'cron', 'rewrite_rules' ) AND ( option_value LIKE %s OR option_value REGEXP %s ) LIMIT 1", 'vidgalblk\\_%', '%\\_transient\\_%', $vidgalblk_like, $vidgalblk_num ),
+		);
+		$vidgalblk_in_use = false;
+		foreach ( $vidgalblk_uses as $vidgalblk_sql ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- prepared above; no API finds where a picture is used, and uninstall runs once.
+			if ( $wpdb->get_var( $vidgalblk_sql ) || '' !== $wpdb->last_error ) { // A failed search keeps the picture too.
+				$vidgalblk_in_use = true;
+				break;
+			}
+		}
 		if ( $vidgalblk_in_use ) {
 			continue;
 		}

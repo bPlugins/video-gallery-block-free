@@ -434,8 +434,8 @@ function vidgalblk_feed_get( $url, $shorts, $refresh = 6, $force = false, $pages
 		return new WP_Error( $failed[0], $failed[1] );
 	}
 
-	// A forced refresh has its own cap, in the REST route.
-	if ( $editor && ! $force && ! is_wp_error( $parsed ) && vidgalblk_throttled( 'feed_lookup', 30 ) ) {
+	// A forced refresh of a saved feed has its own cap, in the REST route. On a new link it counts here too.
+	if ( $editor && ( ! $force || ! $has ) && ! is_wp_error( $parsed ) && vidgalblk_throttled( 'feed_lookup', 30 ) ) {
 		return new WP_Error( 'vidgalblk_rate', __( 'Too many new links in a short time. Please wait a little and try again.', 'video-gallery-block' ), array( 'status' => 429 ) );
 	}
 

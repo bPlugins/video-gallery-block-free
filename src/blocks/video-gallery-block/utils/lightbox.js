@@ -37,7 +37,7 @@ export const closeLightbox = () => {
 
 /** The PeekBox item for one gallery item. */
 const toItem = (item) => {
-  const { href, type, videoProvider, description, alt, thumb } = item;
+  const { href, type, videoProvider, embedHash, description, alt, thumb } = item;
   const common = { caption: description, thumb: thumb || undefined, alt };
 
   if (videoProvider) {
@@ -45,7 +45,7 @@ const toItem = (item) => {
       ...common,
       html: `<div class="vgbLightboxMedia"><div data-plyr-provider="${videoProvider}" data-plyr-embed-id="${escAttr(
         href,
-      )}"></div></div>`,
+      )}"${embedHash ? ` data-plyr-embed-hash="${escAttr(embedHash)}"` : ""}></div></div>`,
     };
   }
   if (type === "external") return { ...common, src: href, type: "iframe" };
@@ -189,7 +189,11 @@ export const openLightbox = (items, options = {}) => {
       return;
     }
 
-    player = new Plyr(media, plyrConfig);
+    // A YouTube link with t= or start= starts there.
+    player = new Plyr(
+      media,
+      item.start ? { ...plyrConfig, youtube: { ...plyrConfig.youtube, start: item.start } } : plyrConfig,
+    );
     playerIndex = index;
     const own = player;
     if ("VIDEO" === media.tagName) {

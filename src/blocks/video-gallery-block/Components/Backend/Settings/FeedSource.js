@@ -136,7 +136,7 @@ export const FeedLinkForm = ({ url, onSubmit, disabled, autoFocus }) => {
         label={__("YouTube or Vimeo link", "video-gallery-block")}
         hideLabelFromVision={false}
         value={value}
-        placeholder="youtube.com/@name  or  vimeo.com/name"
+        placeholder={__("youtube.com/@name  or  vimeo.com/name", "video-gallery-block")}
         onChange={setValue}
         onKeyDown={(e) => {
           if ("Enter" === e.key) {
